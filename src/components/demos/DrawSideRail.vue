@@ -22,7 +22,7 @@ const tools: { tool: DrawTool; icon: string; label: string }[] = [
       :variant="draw.tool.value === t.tool ? 'filled' : 'standard'"
       @click="draw.tool.value = t.tool"
     />
-    <div class="h-28 py-2">
+    <div class="h-52 py-2">
       <MSlider v-model="draw.size.value" :min="1" :max="24" orientation="vertical" label="Size" class="h-full" />
     </div>
     <MIconButton icon="note_add" :label="`Add a page (${draw.pages.value})`" @click="draw.addPage()" />

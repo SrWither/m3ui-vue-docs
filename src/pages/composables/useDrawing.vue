@@ -43,7 +43,7 @@ const draw = useDrawing()
 // draw.tool.value = 'brush', draw.size.value = 12, draw.addPage(), draw.undo()…`"
     >
       <div class="p-4 sm:p-6">
-        <MDrawCanvas v-model="items" mode="pages" :page-size="{ width: 420, height: 594 }" background="grid" class="h-[460px] rounded-xl">
+        <MDrawCanvas v-model="items" mode="pages" :page-size="{ width: 420, height: 594 }" background="grid" class="h-[540px] rounded-xl">
           <DrawSideRail />
         </MDrawCanvas>
       </div>
