@@ -170,7 +170,7 @@ function apply() {
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Helpers</h3>
     <div class="mb-8 overflow-x-auto rounded-xl border border-outline-variant">
-      <table class="w-full text-left text-body-medium">
+      <table class="w-full text-start text-body-medium">
         <tbody>
           <tr v-for="[fn, what] in helpers" :key="fn" class="border-b border-outline-variant last:border-b-0">
             <td class="whitespace-nowrap px-4 py-2 font-mono text-primary">{{ fn }}</td>

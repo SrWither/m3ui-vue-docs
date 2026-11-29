@@ -4,3 +4,11 @@
 @import '@m3ui-vue/m3ui-vue/palettes';
 @import '@m3ui-vue/m3ui-vue/palettes-contrast';
 @import '@m3ui-vue/m3ui-vue/styles';
+
+/* Code reads left to right in the right-to-left preview too (the docs toggle) */
+@layer base {
+  [dir='rtl'] pre {
+    direction: ltr;
+    text-align: left;
+  }
+}

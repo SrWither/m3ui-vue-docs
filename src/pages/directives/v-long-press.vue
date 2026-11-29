@@ -116,7 +116,7 @@ import { vLongPress } from '@m3ui-vue/m3ui-vue'`"
             @click="tap(i)"
           >
             <MIcon :name="p" :size="32" />
-            <MIcon v-if="selected.has(i)" name="check_circle" filled class="absolute left-1.5 top-1.5 text-primary" />
+            <MIcon v-if="selected.has(i)" name="check_circle" filled class="absolute start-1.5 top-1.5 text-primary" />
           </div>
         </div>
       </div>
@@ -125,7 +125,7 @@ import { vLongPress } from '@m3ui-vue/m3ui-vue'`"
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>Only the primary button counts (left click, touch, pen). The handler gets the <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">pointerdown</code> that started the press, for its position</li>

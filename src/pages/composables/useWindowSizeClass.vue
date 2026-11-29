@@ -96,7 +96,7 @@ const { widthClass } = useWindowSizeClass(card)
     <h3 class="mb-3 mt-6 text-title-large font-medium">Width classes</h3>
     <div class="mb-6 overflow-x-auto rounded-xl border border-outline-variant">
       <table class="w-full text-body-medium">
-        <thead class="bg-surface-container text-left text-label-large text-on-surface-variant">
+        <thead class="bg-surface-container text-start text-label-large text-on-surface-variant">
           <tr><th class="px-4 py-2">Class</th><th class="px-4 py-2">Width</th><th class="px-4 py-2">Typical use</th></tr>
         </thead>
         <tbody>
@@ -112,7 +112,7 @@ const { widthClass } = useWindowSizeClass(card)
     <h3 class="mb-3 mt-6 text-title-large font-medium">Height classes</h3>
     <div class="mb-6 overflow-x-auto rounded-xl border border-outline-variant">
       <table class="w-full text-body-medium">
-        <thead class="bg-surface-container text-left text-label-large text-on-surface-variant">
+        <thead class="bg-surface-container text-start text-label-large text-on-surface-variant">
           <tr><th class="px-4 py-2">Class</th><th class="px-4 py-2">Height</th><th class="px-4 py-2">Typical use</th></tr>
         </thead>
         <tbody>

@@ -73,6 +73,11 @@ const router = createRouter({
       meta: { title: 'Internationalization (i18n)' },
     },
     {
+      path: '/getting-started/rtl',
+      component: () => import('./pages/RtlPage.vue'),
+      meta: { title: 'Right to left (RTL)' },
+    },
+    {
       path: '/components/buttons',
       component: () => import('./pages/ButtonsPage.vue'),
       meta: { title: 'Buttons components' },

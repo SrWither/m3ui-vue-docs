@@ -105,7 +105,7 @@ const shopCode = `<MSupportingPane v-model:open="cartOpen" single-pane="sheet" s
               class="relative mb-4 flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-tertiary"
             >
               <MIcon name="play_circle" :size="64" class="text-on-primary" />
-              <span class="absolute right-3 bottom-3 rounded-md bg-scrim/60 px-2 py-0.5 text-label-medium text-on-primary">
+              <span class="absolute end-3 bottom-3 rounded-md bg-scrim/60 px-2 py-0.5 text-label-medium text-on-primary">
                 {{ lessons[lesson]!.min }}:00
               </span>
             </div>

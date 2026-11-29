@@ -55,7 +55,7 @@ const selectedEmoji = ref('')
           <MEmojiButton emoji="😊" :size="32" :random-on-hover="false" @click="(e: string) => selectedEmoji = e" />
           <span class="text-label-small text-on-surface-variant">No random</span>
         </div>
-        <p v-if="selectedEmoji" class="ml-4 text-body-large">
+        <p v-if="selectedEmoji" class="ms-4 text-body-large">
           Picked: <span class="text-headline-medium">{{ selectedEmoji }}</span>
         </p>
       </div>

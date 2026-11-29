@@ -112,7 +112,7 @@ const iconButtonEvents: EventDef[] = [
           <MIconButton icon="send" label="Send (disabled)" color="primary" disabled />
         </div>
         <div class="relative flex h-40 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-amber-300 via-rose-400 to-indigo-700">
-          <MIconButton icon="close" label="Close" color="#fff" class="absolute top-2 right-2" />
+          <MIconButton icon="close" label="Close" color="#fff" class="absolute top-2 end-2" />
           <div class="flex items-center gap-4">
             <MIconButton icon="replay_10" label="Back 10 seconds" variant="filled" color="rgb(0 0 0 / 0.3)" />
             <MIconButton icon="play_arrow" label="Play" variant="filled" color="rgb(0 0 0 / 0.3)" size="md" icon-filled />

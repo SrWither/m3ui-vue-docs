@@ -160,7 +160,7 @@ const chartProps: PropDef[] = [
               @click="setPalette(p.id)"
             />
           </div>
-          <MSegmentedButton v-model="theme" :options="themeOptions" class="sm:ml-auto" />
+          <MSegmentedButton v-model="theme" :options="themeOptions" class="sm:ms-auto" />
         </div>
         <div class="grid gap-4 md:grid-cols-[2fr_1fr]">
           <MChart type="line" :data="themedData" height="300px" />

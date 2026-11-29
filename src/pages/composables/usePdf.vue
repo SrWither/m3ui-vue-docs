@@ -93,7 +93,7 @@ watch([query, pdf.doc], async ([q]) => (results.value = await pdf.search(q)))`"
         <MSearchField v-model="query" placeholder="Search the guide" class="max-w-sm" />
         <ol class="flex flex-col gap-2">
           <li v-for="m in results.slice(0, 8)" :key="`${m.page}-${m.index}`" class="rounded-lg bg-surface-container px-3 py-2 text-body-medium">
-            <span class="mr-2 text-label-large text-primary">Page {{ m.page }}</span>{{ m.context }}
+            <span class="me-2 text-label-large text-primary">Page {{ m.page }}</span>{{ m.context }}
           </li>
           <li v-if="!results.length && query" class="text-body-medium text-on-surface-variant">No matches</li>
         </ol>

@@ -120,7 +120,7 @@ const animation = ref('pulse')`"
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>The content stays in the layout, only invisible: it's what gives the placeholder its size. An empty element has none, so give it stand-in text or a size</li>

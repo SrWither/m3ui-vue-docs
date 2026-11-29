@@ -10,6 +10,7 @@ import App from './App.vue'
 import router from './router'
 import { siteLocale } from './composables/useSiteLocale'
 import './composables/useSiteFont' // applies the saved font before mount
+import './composables/useSiteDirection' // applies the saved reading direction before mount
 
 const app = createApp(App)
 app.use(router)

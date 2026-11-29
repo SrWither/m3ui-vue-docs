@@ -122,7 +122,7 @@ const bars = (t: number) => Array.from({ length: 24 }, (_, i) => 20 + 70 * Math.
         <div class="flex items-center gap-2">
           <MIconButton :icon="clock.playing.value ? 'pause' : 'play_arrow'" :label="clock.playing.value ? 'Pause' : 'Play'" variant="filled" icon-filled @click="clock.toggle()" />
           <MIconButton icon="speed" label="Speed" :checked="clock.rate.value === 2" @update:checked="clock.rate.value = clock.rate.value === 1 ? 2 : 1" />
-          <span class="flex-1 text-right text-body-medium tabular-nums text-on-surface-variant">{{ clock.currentTime.value.toFixed(1) }}s · {{ clock.rate.value }}×</span>
+          <span class="flex-1 text-end text-body-medium tabular-nums text-on-surface-variant">{{ clock.currentTime.value.toFixed(1) }}s · {{ clock.rate.value }}×</span>
         </div>
       </div>
     </ComponentDemo>

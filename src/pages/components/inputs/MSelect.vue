@@ -106,7 +106,7 @@ const selectTypes: TypeDef[] = [
       <div class="grid w-full gap-4 sm:grid-cols-2">
         <MSelect v-model="objectSelectVal" :options="objectOptions" label="Country" variant="outlined" leading-icon="public" />
         <div v-if="objectSelectVal" class="flex items-center text-body-medium text-on-surface-variant">
-          Selected: <code class="ml-2 rounded bg-surface-container-high px-2 py-1 text-primary">{{ JSON.stringify(objectSelectVal) }}</code>
+          Selected: <code class="ms-2 rounded bg-surface-container-high px-2 py-1 text-primary">{{ JSON.stringify(objectSelectVal) }}</code>
         </div>
       </div>
     </ComponentDemo>

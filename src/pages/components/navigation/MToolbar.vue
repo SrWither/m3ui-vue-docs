@@ -190,7 +190,7 @@ const scroller = ref<HTMLElement | null>(null)
         <div ref="scroller" class="h-full overflow-y-auto px-4 pb-28 pt-2">
           <div v-for="n in 40" :key="n" class="border-b border-outline-variant py-3 text-body-large text-on-surface">Item {{ n }}</div>
         </div>
-        <MToolbar :collapse-on-scroll="scroller" variant="floating" fab-position="end" class="absolute bottom-4 right-4">
+        <MToolbar :collapse-on-scroll="scroller" variant="floating" fab-position="end" class="absolute bottom-4 end-4">
           <MIconButton icon="search" label="Search" />
           <MIconButton icon="filter_list" label="Filter" />
           <MIconButton icon="sort" label="Sort" />
@@ -281,7 +281,7 @@ const scroller = ref<HTMLElement | null>(null)
         </MToolbar>
 
         <div class="flex" style="height: 420px">
-          <div class="flex items-center border-r border-outline-variant bg-surface px-1 py-3">
+          <div class="flex items-center border-e border-outline-variant bg-surface px-1 py-3">
             <MToolbar variant="floating" orientation="vertical" color="surface">
               <MIconButton icon="crop" label="Crop" variant="tonal" />
               <MIconButton icon="rotate_right" label="Rotate" />

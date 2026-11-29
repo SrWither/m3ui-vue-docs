@@ -308,7 +308,7 @@ function addComment() {
 
             <span class="flex-1" />
 
-            <MMenu align="right">
+            <MMenu align="end">
               <template #trigger>
                 <MTooltip text="Story points (difficulty)">
                   <button

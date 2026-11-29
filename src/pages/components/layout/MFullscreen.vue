@@ -18,7 +18,7 @@ const fullscreenProps: PropDef[] = [
       Useful for loading screens, splash pages, or modal backdrops.
     </p>
 
-    <MCard class="overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Usage</p>
       <p class="mb-3 text-body-medium text-on-surface-variant">
         Not rendered live on this page — a truly fixed, viewport-filling element would cover the rest of the docs.

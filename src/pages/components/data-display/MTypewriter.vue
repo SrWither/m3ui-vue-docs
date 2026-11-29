@@ -87,7 +87,7 @@ const props: PropDef[] = [
     <PropsTable :props="props" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events, Slots and Methods</h3>
-    <ul class="mb-6 list-disc space-y-1 pl-6 text-body-medium text-on-surface-variant">
+    <ul class="mb-6 list-disc space-y-1 ps-6 text-body-medium text-on-surface-variant">
       <li><code>typed</code>: a phrase fully typed, with its index</li>
       <li><code>done</code>: the last phrase typed, with <code>loop</code> off</li>
       <li><code>#cursor</code>: replaces the caret</li>

@@ -30,11 +30,11 @@ const orders = ref<Order[]>([
 // Each status tints its whole panel: a container-colored background and an accent stripe on the left. Theme roles
 // (error, primary, success) follow the palette and dark mode; Paused uses a color of its own, outside the theme
 const STATUS: Record<Status, { icon: string; label: string; bubble: string; ring: string; panel: string; style?: Record<string, string> }> = {
-  late: { icon: 'warning', label: 'Late', bubble: 'bg-error text-on-error', ring: 'error', panel: 'bg-error-container/35 border-l-4 border-l-error' },
-  active: { icon: 'construction', label: 'In progress', bubble: 'bg-primary text-on-primary', ring: 'primary', panel: 'bg-primary-container/30 border-l-4 border-l-primary' },
-  done: { icon: 'task_alt', label: 'Done', bubble: 'bg-success text-on-success', ring: 'var(--color-success)', panel: 'bg-success-container/35 border-l-4 border-l-success' },
+  late: { icon: 'warning', label: 'Late', bubble: 'bg-error text-on-error', ring: 'error', panel: 'bg-error-container/35 border-s-4 border-s-error' },
+  active: { icon: 'construction', label: 'In progress', bubble: 'bg-primary text-on-primary', ring: 'primary', panel: 'bg-primary-container/30 border-s-4 border-s-primary' },
+  done: { icon: 'task_alt', label: 'Done', bubble: 'bg-success text-on-success', ring: 'var(--color-success)', panel: 'bg-success-container/35 border-s-4 border-s-success' },
   paused: {
-    icon: 'pause_circle', label: 'Paused', bubble: 'text-[#fff]', ring: '#7c4dff', panel: 'border-l-4',
+    icon: 'pause_circle', label: 'Paused', bubble: 'text-[#fff]', ring: '#7c4dff', panel: 'border-s-4',
     style: { background: 'color-mix(in srgb, #7c4dff 16%, transparent)', borderLeftColor: '#7c4dff' },
   },
 }

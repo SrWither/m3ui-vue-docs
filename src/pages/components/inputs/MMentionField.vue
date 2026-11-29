@@ -94,7 +94,7 @@ const keys = [
     </p>
 
     <div class="mb-8 overflow-x-auto rounded-xl border border-outline-variant">
-      <table class="w-full text-left text-body-medium">
+      <table class="w-full text-start text-body-medium">
         <tbody>
           <tr v-for="[k, what] in keys" :key="k" class="border-b border-outline-variant last:border-b-0">
             <td class="whitespace-nowrap px-4 py-2 font-medium text-on-surface">{{ k }}</td>
@@ -155,7 +155,7 @@ async function searchPeople(query, signal) {
     >
       <MCard variant="outlined" class="flex w-full max-w-xl flex-col gap-3 p-4">
         <div class="flex max-h-56 flex-col gap-2 overflow-y-auto">
-          <p v-for="(m, i) in messages" :key="i" class="self-start rounded-2xl rounded-bl-sm bg-surface-container-high px-3 py-2 text-body-medium">
+          <p v-for="(m, i) in messages" :key="i" class="self-start rounded-2xl rounded-es-sm bg-surface-container-high px-3 py-2 text-body-medium">
             <template v-for="(p, j) in parts(m)" :key="j">
               <span v-if="p.mention" class="font-medium text-primary">{{ p.text }}</span>
               <template v-else>{{ p.text }}</template>

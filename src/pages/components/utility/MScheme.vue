@@ -233,7 +233,7 @@ async function pick(e) {
           :key="p.id"
           :palette="p.id"
           as="button"
-          class="flex flex-col gap-2 rounded-2xl bg-surface-container p-3 text-left transition-shadow"
+          class="flex flex-col gap-2 rounded-2xl bg-surface-container p-3 text-start transition-shadow"
           :class="appPalette === p.id && 'ring-2 ring-primary'"
           @click="setPalette(p.id)"
         >

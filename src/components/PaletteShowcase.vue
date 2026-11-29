@@ -88,10 +88,10 @@ const surfaces = [
         </div>
       </div>
       <p class="mt-3 text-label-small text-on-surface-variant">
-        Outline colors: <span class="ml-2 inline-flex items-center gap-1.5">
+        Outline colors: <span class="ms-2 inline-flex items-center gap-1.5">
           <span class="inline-block h-3 w-3 rounded-full border border-outline" :style="{ background: 'var(--color-outline)' }" /> outline
         </span>
-        <span class="ml-3 inline-flex items-center gap-1.5">
+        <span class="ms-3 inline-flex items-center gap-1.5">
           <span class="inline-block h-3 w-3 rounded-full border border-outline-variant" :style="{ background: 'var(--color-outline-variant)' }" /> outline-variant
         </span>
       </p>
@@ -208,7 +208,7 @@ const surfaces = [
           </div>
         </div>
         <p class="text-body-medium text-on-surface-variant">Card with elevation shadow and surface background.</p>
-        <div class="mt-3"><MButton variant="text" class="-ml-2">Learn more</MButton></div>
+        <div class="mt-3"><MButton variant="text" class="-ms-2">Learn more</MButton></div>
       </MCard>
       <MCard variant="filled" class="p-4">
         <div class="mb-3 flex items-center gap-3">
@@ -219,7 +219,7 @@ const surfaces = [
           </div>
         </div>
         <p class="text-body-medium text-on-surface-variant">Card with filled container using surface-container token.</p>
-        <div class="mt-3"><MButton variant="text" class="-ml-2">Learn more</MButton></div>
+        <div class="mt-3"><MButton variant="text" class="-ms-2">Learn more</MButton></div>
       </MCard>
       <MCard variant="outlined" class="p-4">
         <div class="mb-3 flex items-center gap-3">
@@ -230,7 +230,7 @@ const surfaces = [
           </div>
         </div>
         <p class="text-body-medium text-on-surface-variant">Card with outline-variant border, no shadow.</p>
-        <div class="mt-3"><MButton variant="text" class="-ml-2">Learn more</MButton></div>
+        <div class="mt-3"><MButton variant="text" class="-ms-2">Learn more</MButton></div>
       </MCard>
     </div>
 

@@ -163,7 +163,7 @@ const text = ref('Hello world')`"
       <div class="w-full sm:w-80">
         <MTextField v-model="textTrailing" label="Tweet" variant="outlined">
           <template #trailing>
-            <span class="pr-1 text-label-small text-on-surface-variant">{{ textTrailing.length }}/280</span>
+            <span class="pe-1 text-label-small text-on-surface-variant">{{ textTrailing.length }}/280</span>
           </template>
         </MTextField>
       </div>

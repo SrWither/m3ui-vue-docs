@@ -33,7 +33,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
       </div>
     </ComponentDemo>
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">No Props</p>
       <p class="text-body-medium text-on-surface-variant">MSpacer renders a simple flex-1 div with no configurable props.</p>
     </MCard>

@@ -154,8 +154,8 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
     <!-- ══ HERO ══════════════════════════════════════════════════ -->
     <section class="relative overflow-hidden rounded-2xl bg-primary-container px-6 py-16 text-center md:px-12 md:py-20">
       <div class="absolute inset-0 opacity-10">
-        <div ref="blob1" class="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-primary" />
-        <div ref="blob2" class="absolute -right-16 -bottom-16 h-80 w-80 rounded-full bg-tertiary" />
+        <div ref="blob1" class="absolute -top-20 -start-20 h-64 w-64 rounded-full bg-primary" />
+        <div ref="blob2" class="absolute -end-16 -bottom-16 h-80 w-80 rounded-full bg-tertiary" />
         <div ref="blob3" class="absolute top-1/2 left-1/2 h-48 w-48 rounded-full bg-secondary" style="transform: translate(-50%, -50%)" />
       </div>
 
@@ -242,7 +242,7 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
           <div class="mt-4 flex justify-center">
             <button
               type="button"
-              class="flex cursor-pointer items-center gap-3 rounded-full py-1 pr-4 pl-1 text-label-large text-on-surface transition-colors hover:bg-on-surface/8"
+              class="flex cursor-pointer items-center gap-3 rounded-full py-1 pe-4 ps-1 text-label-large text-on-surface transition-colors hover:bg-on-surface/8"
               @click="openSeedPicker"
             >
               <span
@@ -283,7 +283,7 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
               v-for="l in localeOptions"
               :key="l.id"
               type="button"
-              class="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-left text-body-medium transition-colors hover:bg-on-surface/8"
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-start text-body-medium transition-colors hover:bg-on-surface/8"
               @click="setSiteLocale(l.id)"
             >
               <span>{{ l.label }}</span>

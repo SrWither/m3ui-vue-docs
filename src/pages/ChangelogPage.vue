@@ -15,6 +15,20 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.9.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'Right-to-left support: put dir="rtl" on the page and the components mirror, from spacing and alignment to icons, sliders, switches, drawers, menus, swipes and arrow keys. Code, maps, charts and media controls stay as they are. See the new Right to left page',
+        'Arabic locale (arLocale)',
+        'MIcon mirror prop, start/end values for MNavigationDrawer side, MBadge position and MMenu align, and an m3-rtl: variant in the theme',
+      ],
+      changed: [
+        'MNavigationDrawer side, MBadge position and MMenu align default to start/end: nothing changes left to right, and they mirror right to left',
+      ],
+    },
+  },
+  {
     version: '1.8.1',
     date: '2026-11-28',
     changes: {
@@ -709,7 +723,7 @@ const versions: Version[] = [
         'Dialogs, sheets, date and time pickers, the command palette, spotlight search, tours, the lightbox, the modal navigation drawer and loading overlays now animate in even when they open the moment they appear on the page',
         'MCodeEditor, MJsonEditor and code in MMarkdown: lines now have the more relaxed spacing they were meant to have, instead of a tighter default that slipped through',
         'Palettes you pass in createM3UI({ customPalettes }) now show up in useColorPalette().palettes, so palette pickers built from that list include them. Before, the option did nothing. The Color Palettes page shows how',
-        'A class, style, id or other attribute you put on MMenu, MContextMenu, MTooltip, MFab, MSplitButton, MLightbox, MBarcode, a fullscreen MLoadingOverlay, MNavigationDrawer or MNavigationRail was ignored. It now applies, for example to place a FAB with class="fixed bottom-4 right-4"',
+        'A class, style, id or other attribute you put on MMenu, MContextMenu, MTooltip, MFab, MSplitButton, MLightbox, MBarcode, a fullscreen MLoadingOverlay, MNavigationDrawer or MNavigationRail was ignored. It now applies, for example to place a FAB with class="fixed bottom-4 end-4"',
       ],
     },
   },
@@ -1543,18 +1557,18 @@ function isMajorMinor(v: Version) {
       <div
         v-for="(entry, i) in versions"
         :key="entry.version"
-        class="relative pl-8"
+        class="relative ps-8"
         :class="{ 'pb-10': i < versions.length - 1 }"
       >
         <!-- Timeline line -->
         <div
           v-if="i < versions.length - 1"
-          class="absolute left-[11px] top-6 bottom-0 w-px bg-outline-variant"
+          class="absolute start-[11px] top-6 bottom-0 w-px bg-outline-variant"
         />
 
         <!-- Timeline dot -->
         <div
-          class="absolute left-0 top-1 flex h-6 w-6 items-center justify-center rounded-full"
+          class="absolute start-0 top-1 flex h-6 w-6 items-center justify-center rounded-full"
           :class="isLatest(entry) ? 'bg-primary' : isMajorMinor(entry) ? 'bg-secondary-container' : 'bg-surface-variant'"
         >
           <MIcon
@@ -1595,7 +1609,7 @@ function isMajorMinor(v: Version) {
                 <MIcon name="add_circle" :size="16" class="text-tertiary" />
                 <span class="text-label-medium font-medium text-tertiary">Added</span>
               </MFlex>
-              <ul class="space-y-1 pl-1">
+              <ul class="space-y-1 ps-1">
                 <li
                   v-for="item in entry.changes.added"
                   :key="item"
@@ -1613,7 +1627,7 @@ function isMajorMinor(v: Version) {
                 <MIcon name="swap_horiz" :size="16" class="text-primary" />
                 <span class="text-label-medium font-medium text-primary">Changed</span>
               </MFlex>
-              <ul class="space-y-1 pl-1">
+              <ul class="space-y-1 ps-1">
                 <li
                   v-for="item in entry.changes.changed"
                   :key="item"
@@ -1631,7 +1645,7 @@ function isMajorMinor(v: Version) {
                 <MIcon name="bug_report" :size="16" class="text-error" />
                 <span class="text-label-medium font-medium text-error">Fixed</span>
               </MFlex>
-              <ul class="space-y-1 pl-1">
+              <ul class="space-y-1 ps-1">
                 <li
                   v-for="item in entry.changes.fixed"
                   :key="item"

@@ -473,7 +473,7 @@ function tokenColor(key: string, dark: boolean): string {
             <template v-else>
               <button
                 type="button"
-                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-left"
+                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-start"
                 @click="showPrimaryModal = true"
               >
                 <div class="h-9 w-9 shrink-0 rounded-full border border-outline-variant/50 shadow-sm" :style="{ backgroundColor: primaryHex }" />
@@ -481,7 +481,7 @@ function tokenColor(key: string, dark: boolean): string {
                   <p class="text-label-large font-medium">Primary (seed)</p>
                   <p class="font-mono text-label-small text-on-surface-variant">{{ primaryHex }}</p>
                 </div>
-                <MIcon name="colorize" :size="18" class="ml-auto shrink-0 text-on-surface-variant" />
+                <MIcon name="colorize" :size="18" class="ms-auto shrink-0 text-on-surface-variant" />
               </button>
               <MColorPickerModal v-model="primaryHex" v-model:show="showPrimaryModal" title="Primary (seed)" />
             </template>
@@ -500,7 +500,7 @@ function tokenColor(key: string, dark: boolean): string {
             <template v-else>
               <button
                 type="button"
-                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-left"
+                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-start"
                 :class="autoSecondary ? 'opacity-50 pointer-events-none' : ''"
                 @click="showSecondaryModal = true"
               >
@@ -509,7 +509,7 @@ function tokenColor(key: string, dark: boolean): string {
                   <p class="text-label-large font-medium">{{ autoSecondary ? 'Secondary (auto)' : 'Secondary' }}</p>
                   <p class="font-mono text-label-small text-on-surface-variant">{{ effectiveSecondaryHex }}</p>
                 </div>
-                <MIcon name="colorize" :size="18" class="ml-auto shrink-0 text-on-surface-variant" />
+                <MIcon name="colorize" :size="18" class="ms-auto shrink-0 text-on-surface-variant" />
               </button>
               <MColorPickerModal v-model="secondaryHex" v-model:show="showSecondaryModal" title="Secondary" />
             </template>
@@ -529,7 +529,7 @@ function tokenColor(key: string, dark: boolean): string {
             <template v-else>
               <button
                 type="button"
-                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-left"
+                class="flex w-full items-center gap-3 rounded-lg border border-outline-variant bg-surface-container p-3 text-start"
                 :class="autoTertiary ? 'opacity-50 pointer-events-none' : ''"
                 @click="showTertiaryModal = true"
               >
@@ -538,7 +538,7 @@ function tokenColor(key: string, dark: boolean): string {
                   <p class="text-label-large font-medium">{{ autoTertiary ? 'Tertiary (auto)' : 'Tertiary' }}</p>
                   <p class="font-mono text-label-small text-on-surface-variant">{{ effectiveTertiaryHex }}</p>
                 </div>
-                <MIcon name="colorize" :size="18" class="ml-auto shrink-0 text-on-surface-variant" />
+                <MIcon name="colorize" :size="18" class="ms-auto shrink-0 text-on-surface-variant" />
               </button>
               <MColorPickerModal v-model="tertiaryHex" v-model:show="showTertiaryModal" title="Tertiary" />
             </template>
@@ -557,13 +557,13 @@ function tokenColor(key: string, dark: boolean): string {
                   <div class="flex">
                     <MTooltip :text="`${t.key} · ${tokenColor(t.key, false)}`" placement="top" :delay="200">
                       <div
-                        class="h-8 w-7 cursor-default rounded-l-full border border-outline-variant/50"
+                        class="h-8 w-7 cursor-default rounded-s-full border border-outline-variant/50"
                         :style="{ backgroundColor: tokenColor(t.key, false) }"
                       />
                     </MTooltip>
                     <MTooltip :text="`${t.key} (dark) · ${tokenColor(t.key, true)}`" placement="top" :delay="200">
                       <div
-                        class="h-8 w-7 cursor-default rounded-r-full border border-outline-variant/50"
+                        class="h-8 w-7 cursor-default rounded-e-full border border-outline-variant/50"
                         :style="{ backgroundColor: tokenColor(t.key, true) }"
                       />
                     </MTooltip>
@@ -616,7 +616,7 @@ function tokenColor(key: string, dark: boolean): string {
                   v-for="token in group.tokens"
                   :key="token + themeMode"
                   type="button"
-                  class="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container px-3 py-2 text-left"
+                  class="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-container px-3 py-2 text-start"
                   @click="openManualModal(token)"
                 >
                   <div class="h-7 w-7 shrink-0 rounded-full border border-outline-variant/50" :style="{ backgroundColor: getManualToken(token) }" />

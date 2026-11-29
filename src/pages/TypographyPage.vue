@@ -125,7 +125,7 @@ document.documentElement.style.removeProperty('--font-sans')`
           v-for="f in fontOptions"
           :key="f.id"
           type="button"
-          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-left transition-colors"
+          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-start transition-colors"
           :class="activeFontId === f.id
             ? 'border-primary bg-primary-container/30'
             : 'border-outline-variant bg-surface-container hover:bg-surface-container-high'"
@@ -150,7 +150,7 @@ document.documentElement.style.removeProperty('--font-sans')`
           v-for="f in monoFontOptions"
           :key="f.id"
           type="button"
-          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-left transition-colors"
+          class="cursor-pointer rounded-xl border-2 px-3 py-2 text-start transition-colors"
           :class="activeMonoFontId === f.id
             ? 'border-primary bg-primary-container/30'
             : 'border-outline-variant bg-surface-container hover:bg-surface-container-high'"
@@ -206,7 +206,7 @@ document.documentElement.style.removeProperty('--font-sans')`
       >
         <div class="w-72 shrink-0">
           <code class="text-label-medium text-primary">{{ typeStyle === 'emphasized' ? t.emphasized : t.cls }}</code>
-          <span class="ml-2 text-label-small text-on-surface-variant">{{ t.size }}{{ typeStyle === 'emphasized' ? ` · weight ${t.weight}` : '' }}</span>
+          <span class="ms-2 text-label-small text-on-surface-variant">{{ t.size }}{{ typeStyle === 'emphasized' ? ` · weight ${t.weight}` : '' }}</span>
         </div>
         <span :class="typeStyle === 'emphasized' ? t.emphasized : t.cls" class="min-w-0 truncate">Material Design 3</span>
       </div>

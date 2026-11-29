@@ -111,7 +111,7 @@ const splitItems = [
                 v-for="item in ['Copy link', 'Duplicate', 'Move to folder', 'Archive']"
                 :key="item"
                 type="button"
-                class="flex w-full cursor-pointer items-center px-4 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                class="flex w-full cursor-pointer items-center px-4 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                 @click="close()"
               >
                 {{ item }}

@@ -11,7 +11,7 @@ import ComponentPager from '@/components/ComponentPager.vue'
       Use it as the positioning parent for MAbsolute children.
     </p>
 
-    <MCard class="mb-8 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mb-8 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">No Props</p>
       <p class="text-body-medium text-on-surface-variant">
         MRelative has no props — it renders <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">&lt;div class="relative"&gt;&lt;slot /&gt;&lt;/div&gt;</code>, simply creating a relative positioning context. See the MAbsolute page for a full example combining the two.

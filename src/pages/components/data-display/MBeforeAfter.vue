@@ -130,7 +130,7 @@ const edited = photo`"
           </div>
         </template>
         <template #after>
-          <div class="flex h-full flex-col items-end gap-3 bg-primary-container p-6 pt-14 text-right text-on-primary-container">
+          <div class="flex h-full flex-col items-end gap-3 bg-primary-container p-6 pt-14 text-end text-on-primary-container">
             <div class="flex items-center gap-2">
               <MIcon name="directions_walk" :size="28" />
               <p class="text-title-large">42,180 steps</p>

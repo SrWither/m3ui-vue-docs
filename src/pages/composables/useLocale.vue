@@ -87,7 +87,7 @@ app.use(createM3UI({ locale: { lang: 'it', cancel: 'Annulla', confirm: 'Conferma
     <h3 class="mb-3 mt-6 text-title-large font-medium">API</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>Call it inside <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">setup</code>: it reads the locale <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">createM3UI()</code> provides to the app</li>

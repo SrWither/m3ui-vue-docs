@@ -71,7 +71,7 @@ const types: TypeDef[] = [
       title="A field of your own"
       description="Give it the field's container; use var(--field-bg) as the label's background."
       :code="`<div ref=&quot;field&quot; class=&quot;relative rounded-sm border border-outline px-4 py-3&quot;>
-  <span class=&quot;absolute -top-2.5 left-3 bg-[var(--field-bg)] px-1 text-label-small text-primary&quot;>
+  <span class=&quot;absolute -top-2.5 start-3 bg-[var(--field-bg)] px-1 text-label-small text-primary&quot;>
     Notes
   </span>
   <textarea class=&quot;w-full bg-transparent outline-none&quot; />
@@ -87,7 +87,7 @@ const { resolvedFieldBg } = useFieldBg(field, () => props.fieldBg)`"
       <div class="grid w-full gap-3 sm:grid-cols-3">
         <div v-for="(s, i) in surfaces" :key="s.cls" :class="s.cls" class="rounded-xl border border-outline-variant p-4">
           <div :ref="(el) => { customFields[i]!.value = el as HTMLElement | null }" class="relative mt-2 rounded-sm border border-outline px-4 py-3">
-            <span class="absolute -top-2.5 left-3 bg-[var(--field-bg)] px-1 text-label-small text-primary">Notes</span>
+            <span class="absolute -top-2.5 start-3 bg-[var(--field-bg)] px-1 text-label-small text-primary">Notes</span>
             <textarea rows="2" class="w-full resize-none bg-transparent text-body-large text-on-surface outline-none" />
           </div>
         </div>
@@ -97,7 +97,7 @@ const { resolvedFieldBg } = useFieldBg(field, () => props.fieldBg)`"
     <h3 class="mb-3 mt-6 text-title-large font-medium">API</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>It walks up from the container's parent. A theme utility class (<code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">bg-surface-container-high</code>, <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">bg-primary-container</code>, …) is picked up as its CSS variable, so the patch changes color together with the theme</li>

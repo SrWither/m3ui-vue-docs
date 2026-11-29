@@ -27,7 +27,7 @@ import { examples, exampleSource } from '@/examples/registry'
               <span class="flex-1 rounded-lg" :class="['bg-primary-container', 'bg-tertiary-container', 'bg-secondary-container'][n % 3]" />
               <span class="h-[10%] w-3/4 rounded-full bg-on-surface/15" />
             </div>
-            <span class="absolute -top-[6%] -right-[4%] flex h-[16%] w-[11%] items-center justify-center rounded-full bg-primary text-[10px] font-medium text-on-primary shadow-elevation-1">3</span>
+            <span class="absolute -top-[6%] -end-[4%] flex h-[16%] w-[11%] items-center justify-center rounded-full bg-primary text-[10px] font-medium text-on-primary shadow-elevation-1">3</span>
           </div>
           <!-- A tiny dashboard: stat cards over a bar chart -->
           <div v-else-if="e.id === 'dashboard'" class="absolute inset-[12%] flex flex-col gap-[6%] rounded-2xl bg-surface p-[4%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
@@ -57,7 +57,7 @@ import { examples, exampleSource } from '@/examples/registry'
             <div class="flex h-[10%] items-center gap-[3%]">
               <span class="aspect-square h-full rounded-md bg-primary" />
               <span class="h-[50%] w-[30%] rounded-full bg-on-surface/30" />
-              <span class="ml-auto h-[60%] w-[14%] rounded-full bg-tertiary-container" />
+              <span class="ms-auto h-[60%] w-[14%] rounded-full bg-tertiary-container" />
             </div>
             <div class="flex min-h-0 flex-1 gap-[3%]">
               <div class="flex w-[26%] flex-col gap-[7%] rounded-lg bg-surface-container-low p-[4%]">
@@ -92,13 +92,13 @@ import { examples, exampleSource } from '@/examples/registry'
           <!-- A tiny music player: a cover, frequency bars, a seek bar and a play button -->
           <div v-else-if="e.id === 'music'" class="absolute inset-y-[12%] left-1/2 flex w-[40%] -translate-x-1/2 flex-col gap-[5%] rounded-2xl bg-surface p-[4%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <span class="relative flex-1 overflow-hidden rounded-lg bg-tertiary-container">
-              <span class="absolute -right-[10%] -bottom-[25%] h-[80%] w-[60%] rounded-full bg-primary/50" />
-              <span class="absolute top-[15%] left-[15%] h-[35%] w-[30%] rounded-full bg-on-tertiary-container/30" />
+              <span class="absolute -end-[10%] -bottom-[25%] h-[80%] w-[60%] rounded-full bg-primary/50" />
+              <span class="absolute top-[15%] start-[15%] h-[35%] w-[30%] rounded-full bg-on-tertiary-container/30" />
             </span>
             <span class="flex h-[12%] items-end gap-[4%]">
               <span v-for="(h, i) in [50, 90, 70, 100, 60, 80, 40, 65, 30]" :key="i" class="flex-1 rounded-t-sm bg-primary/70" :style="{ height: `${h}%` }" />
             </span>
-            <span class="relative h-1 rounded-full bg-on-surface/15"><span class="absolute inset-y-0 left-0 w-[40%] rounded-full bg-primary" /></span>
+            <span class="relative h-1 rounded-full bg-on-surface/15"><span class="absolute inset-y-0 start-0 w-[40%] rounded-full bg-primary" /></span>
             <span class="flex items-center justify-center gap-[10%]">
               <span class="h-2 w-2 rounded-full bg-on-surface/30" />
               <span class="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-on-primary"><MIcon name="play_arrow" :size="18" /></span>
@@ -117,13 +117,13 @@ import { examples, exampleSource } from '@/examples/registry'
                 <span v-for="n in 4" :key="n" class="aspect-square w-[60%] rounded-full" :class="n === 2 ? 'bg-primary' : 'bg-on-surface/20'" />
               </span>
               <span class="relative flex-1 overflow-hidden rounded-lg bg-gradient-to-b from-tertiary/60 via-primary/40 to-secondary-container">
-                <span class="absolute top-[22%] right-[24%] aspect-square w-[14%] rounded-full bg-surface/80" />
-                <span class="absolute bottom-0 left-0 h-[48%] w-full bg-primary/50 [clip-path:polygon(0_100%,0_55%,22%_15%,45%_60%,68%_5%,100%_50%,100%_100%)]" />
+                <span class="absolute top-[22%] end-[24%] aspect-square w-[14%] rounded-full bg-surface/80" />
+                <span class="absolute bottom-0 start-0 h-[48%] w-full bg-primary/50 [clip-path:polygon(0_100%,0_55%,22%_15%,45%_60%,68%_5%,100%_50%,100%_100%)]" />
                 <span class="absolute bottom-[8%] left-1/2 h-[12%] w-[46%] -translate-x-1/2 rounded-full bg-surface-container shadow-elevation-2" />
               </span>
               <span class="flex w-[26%] flex-col gap-[7%] rounded-lg bg-surface-container-low p-[4%]">
                 <span class="h-[18%] rounded-md bg-on-surface/80" />
-                <span v-for="n in 5" :key="n" class="relative h-[3%] rounded-full bg-on-surface/15"><span class="absolute inset-y-0 left-0 rounded-full bg-primary" :style="{ width: `${[60, 35, 75, 50, 20][n - 1]}%` }" /></span>
+                <span v-for="n in 5" :key="n" class="relative h-[3%] rounded-full bg-on-surface/15"><span class="absolute inset-y-0 start-0 rounded-full bg-primary" :style="{ width: `${[60, 35, 75, 50, 20][n - 1]}%` }" /></span>
               </span>
             </span>
           </div>
@@ -134,7 +134,7 @@ import { examples, exampleSource } from '@/examples/registry'
               <span class="h-[12%] w-[70%] rounded-lg bg-primary-container" />
               <span v-for="n in 4" :key="n" class="h-[6%] rounded-full" :class="n === 1 ? 'bg-secondary-container' : 'bg-on-surface/10'" />
             </span>
-            <span class="m-[3%] ml-0 flex flex-1 flex-col gap-[5%] rounded-xl bg-surface p-[4%]">
+            <span class="m-[3%] ms-0 flex flex-1 flex-col gap-[5%] rounded-xl bg-surface p-[4%]">
               <span class="flex h-[14%] gap-[4%]">
                 <span v-for="c in ['#4CAF50', '#FFB300', '#29B6F6']" :key="c" class="flex flex-1 items-center gap-[8%] rounded-lg bg-surface-container px-[5%]"><span class="aspect-square h-1/2 rounded-sm" :style="{ background: c }" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
               </span>
@@ -155,17 +155,17 @@ import { examples, exampleSource } from '@/examples/registry'
               <path d="M58 30 C64 30 62 16 68 16" class="stroke-primary" stroke-width="0.8" stroke-dasharray="2 1.5" />
               <path d="M58 30 C64 30 62 44 68 44" class="stroke-outline" stroke-width="0.8" />
             </svg>
-            <span class="absolute top-[42%] left-[6%] h-[16%] w-[18%] rounded-md border border-outline-variant bg-surface p-[1.5%]"><span class="block aspect-square h-full rounded-sm bg-tertiary-container" /></span>
-            <span class="absolute top-[42%] left-[36%] h-[16%] w-[22%] rounded-md border border-outline-variant bg-surface p-[1.5%]"><span class="block aspect-square h-full rounded-sm bg-secondary-container" /></span>
-            <span class="absolute top-[19%] left-[68%] h-[16%] w-[24%] rounded-md border border-primary bg-surface p-[1.5%] transition-transform duration-300 group-hover:-translate-y-0.5"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
-            <span class="absolute top-[65%] left-[68%] h-[16%] w-[24%] rounded-md border border-outline-variant bg-surface p-[1.5%] opacity-50"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
+            <span class="absolute top-[42%] start-[6%] h-[16%] w-[18%] rounded-md border border-outline-variant bg-surface p-[1.5%]"><span class="block aspect-square h-full rounded-sm bg-tertiary-container" /></span>
+            <span class="absolute top-[42%] start-[36%] h-[16%] w-[22%] rounded-md border border-outline-variant bg-surface p-[1.5%]"><span class="block aspect-square h-full rounded-sm bg-secondary-container" /></span>
+            <span class="absolute top-[19%] start-[68%] h-[16%] w-[24%] rounded-md border border-primary bg-surface p-[1.5%] transition-transform duration-300 group-hover:-translate-y-0.5"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
+            <span class="absolute top-[65%] start-[68%] h-[16%] w-[24%] rounded-md border border-outline-variant bg-surface p-[1.5%] opacity-50"><span class="block aspect-square h-full rounded-sm bg-primary-container" /></span>
           </div>
           <div v-else-if="e.id === 'org'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <!-- A tree of people: one at the top, three below, a few under them, joined by right-angled lines -->
             <svg viewBox="0 0 100 60" class="absolute inset-0 size-full" preserveAspectRatio="none" fill="none">
               <path d="M50 16 V22 M18 22 H82 M18 22 V28 M50 22 V28 M82 22 V28 M50 38 V42 M38 42 H62 M38 42 V46 M62 42 V46" class="stroke-outline" stroke-width="0.6" />
             </svg>
-            <span class="absolute top-[8%] left-[38%] flex h-[18%] w-[24%] items-center gap-[6%] rounded-md border border-primary bg-surface px-[2%]"><span class="aspect-square h-[60%] rounded-full bg-primary" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/20" /></span>
+            <span class="absolute top-[8%] start-[38%] flex h-[18%] w-[24%] items-center gap-[6%] rounded-md border border-primary bg-surface px-[2%]"><span class="aspect-square h-[60%] rounded-full bg-primary" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/20" /></span>
             <span v-for="(x, i) in [6, 38, 70]" :key="x" class="absolute top-[46%] flex h-[18%] w-[24%] items-center gap-[6%] rounded-md border border-outline-variant bg-surface px-[2%] transition-transform duration-300" :class="i === 1 && 'group-hover:-translate-y-0.5'" :style="{ left: `${x}%` }"><span class="aspect-square h-[60%] rounded-full" :class="['bg-tertiary', 'bg-secondary', 'bg-error'][i]" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
             <span v-for="x in [28, 52]" :key="x" class="absolute top-[76%] flex h-[16%] w-[20%] items-center gap-[6%] rounded-md border border-outline-variant bg-surface px-[2%]" :style="{ left: `${x}%` }"><span class="aspect-square h-[55%] rounded-full bg-secondary/60" /><span class="h-[14%] flex-1 rounded-full bg-on-surface/15" /></span>
           </div>
@@ -229,19 +229,19 @@ import { examples, exampleSource } from '@/examples/registry'
           </div>
           <div v-else-if="e.id === 'roadmap'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <!-- A Gantt chart: a list on the left, bars stepping down to a milestone, today's line -->
-            <span class="absolute inset-y-0 left-0 w-[24%] border-r border-outline-variant bg-surface-container-low" />
-            <span v-for="i in 6" :key="i" class="absolute left-[4%] h-[3%] rounded-full bg-on-surface/20" :style="{ top: `${12 + i * 13}%`, width: `${10 + (i % 3) * 4}%` }" />
-            <span class="absolute top-0 bottom-0 left-[52%] w-[0.6%] bg-primary" />
-            <span class="absolute top-[22%] left-[28%] h-[7%] w-[22%] rounded-sm bg-tertiary-container" />
-            <span class="absolute top-[35%] left-[42%] h-[7%] w-[26%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
-            <span class="absolute top-[48%] left-[46%] h-[7%] w-[16%] rounded-sm bg-primary-container" />
-            <span class="absolute top-[61%] left-[66%] h-[7%] w-[18%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
-            <span class="absolute top-[73%] left-[86%] size-[5%] rotate-45 rounded-[1px] bg-error" />
+            <span class="absolute inset-y-0 start-0 w-[24%] border-e border-outline-variant bg-surface-container-low" />
+            <span v-for="i in 6" :key="i" class="absolute start-[4%] h-[3%] rounded-full bg-on-surface/20" :style="{ top: `${12 + i * 13}%`, width: `${10 + (i % 3) * 4}%` }" />
+            <span class="absolute top-0 bottom-0 start-[52%] w-[0.6%] bg-primary" />
+            <span class="absolute top-[22%] start-[28%] h-[7%] w-[22%] rounded-sm bg-tertiary-container" />
+            <span class="absolute top-[35%] start-[42%] h-[7%] w-[26%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
+            <span class="absolute top-[48%] start-[46%] h-[7%] w-[16%] rounded-sm bg-primary-container" />
+            <span class="absolute top-[61%] start-[66%] h-[7%] w-[18%] rounded-sm bg-error/80 transition-transform duration-300 group-hover:translate-x-1" />
+            <span class="absolute top-[73%] start-[86%] size-[5%] rotate-45 rounded-[1px] bg-error" />
           </div>
           <div v-else-if="e.id === 'shifts'" class="absolute inset-[12%] overflow-hidden rounded-2xl bg-surface shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <!-- A rota: people in rows with avatars, shifts as blocks along the week, one double booking -->
-            <span class="absolute inset-y-0 left-0 w-[22%] border-r border-outline-variant bg-surface-container-low" />
-            <span v-for="i in 5" :key="i" class="absolute left-[4%] flex h-[12%] w-[15%] items-center gap-[10%]" :style="{ top: `${4 + i * 17}%` }"><span class="aspect-square h-full rounded-full bg-secondary-container" /><span class="h-[25%] flex-1 rounded-full bg-on-surface/20" /></span>
+            <span class="absolute inset-y-0 start-0 w-[22%] border-e border-outline-variant bg-surface-container-low" />
+            <span v-for="i in 5" :key="i" class="absolute start-[4%] flex h-[12%] w-[15%] items-center gap-[10%]" :style="{ top: `${4 + i * 17}%` }"><span class="aspect-square h-full rounded-full bg-secondary-container" /><span class="h-[25%] flex-1 rounded-full bg-on-surface/20" /></span>
             <span
               v-for="(b, i) in [[1, 26, 14, 'bg-tertiary-container'], [1, 58, 14, 'bg-tertiary-container'], [2, 40, 16, 'bg-primary-container'], [2, 74, 16, 'bg-primary-container'], [3, 30, 10, 'bg-secondary-container'], [3, 62, 10, 'bg-secondary-container'], [4, 48, 18, 'bg-primary-container'], [5, 66, 20, 'bg-surface-container-highest']]"
               :key="i"
@@ -262,10 +262,10 @@ import { examples, exampleSource } from '@/examples/registry'
             <span class="absolute inset-0 grid grid-cols-6 gap-[3%] bg-surface-container p-[6%]">
               <span v-for="n in 24" :key="n" class="rounded-[2px]" :class="[3, 8, 9, 15].includes(n) ? 'bg-primary/45' : n === 14 ? 'bg-tertiary/50' : 'bg-on-surface/10'" />
             </span>
-            <span class="absolute top-[8%] left-[6%] flex w-[38%] flex-col gap-[6%] rounded-lg bg-surface p-[3%] shadow-elevation-2">
+            <span class="absolute top-[8%] start-[6%] flex w-[38%] flex-col gap-[6%] rounded-lg bg-surface p-[3%] shadow-elevation-2">
               <span v-for="n in 4" :key="n" class="flex items-center gap-[8%]"><span class="aspect-square w-[14%] rounded-full" :class="n < 3 ? 'bg-primary' : 'bg-on-surface/20'" /><span class="h-[3px] flex-1 rounded-full bg-on-surface/20" /></span>
             </span>
-            <span class="absolute bottom-[8%] left-[6%] flex gap-[4%]">
+            <span class="absolute bottom-[8%] start-[6%] flex gap-[4%]">
               <span class="aspect-square w-6 rounded-lg bg-primary-container shadow-elevation-2" />
               <span class="aspect-square w-6 rounded-lg bg-surface-container-high shadow-elevation-2" />
             </span>
@@ -277,7 +277,7 @@ import { examples, exampleSource } from '@/examples/registry'
             <span class="flex h-[44%] gap-[3%]">
               <span class="w-[9%] rounded-lg bg-tertiary/50" />
               <span class="relative flex-1 overflow-hidden rounded-xl bg-gradient-to-b from-secondary-container to-primary/60">
-                <span class="absolute bottom-0 left-[12%] h-[45%] w-[76%] bg-primary/50 [clip-path:polygon(0_100%,35%_20%,55%_60%,75%_0,100%_100%)]" />
+                <span class="absolute bottom-0 start-[12%] h-[45%] w-[76%] bg-primary/50 [clip-path:polygon(0_100%,35%_20%,55%_60%,75%_0,100%_100%)]" />
               </span>
               <span class="w-[9%] rounded-lg bg-tertiary/50" />
             </span>
@@ -290,10 +290,10 @@ import { examples, exampleSource } from '@/examples/registry'
           </div>
           <!-- A tiny chat: incoming and outgoing bubbles, one still typing -->
           <div v-else-if="e.id === 'chat'" class="absolute inset-y-[12%] left-1/2 flex w-[46%] -translate-x-1/2 flex-col justify-end gap-[5%] rounded-2xl bg-surface p-[4%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
-            <span class="h-[12%] w-[60%] rounded-2xl rounded-bl-sm bg-surface-container-high" />
-            <span class="h-[12%] w-[45%] self-end rounded-2xl rounded-br-sm bg-primary" />
-            <span class="h-[18%] w-[70%] rounded-2xl rounded-bl-sm bg-surface-container-high" />
-            <span class="flex h-[12%] w-[24%] items-center justify-center gap-[12%] rounded-2xl rounded-bl-sm bg-surface-container-high">
+            <span class="h-[12%] w-[60%] rounded-2xl rounded-es-sm bg-surface-container-high" />
+            <span class="h-[12%] w-[45%] self-end rounded-2xl rounded-ee-sm bg-primary" />
+            <span class="h-[18%] w-[70%] rounded-2xl rounded-es-sm bg-surface-container-high" />
+            <span class="flex h-[12%] w-[24%] items-center justify-center gap-[12%] rounded-2xl rounded-es-sm bg-surface-container-high">
               <span v-for="n in 3" :key="n" class="h-1.5 w-1.5 rounded-full bg-on-surface-variant/60" />
             </span>
           </div>
@@ -301,7 +301,7 @@ import { examples, exampleSource } from '@/examples/registry'
           <div v-else-if="e.id === 'flick'" class="absolute inset-[12%] flex flex-col gap-[5%] rounded-2xl bg-surface p-[4%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <span class="relative flex flex-[3] items-center justify-center overflow-hidden rounded-lg bg-linear-to-br from-primary/80 via-tertiary/60 to-secondary-container">
               <span class="flex h-7 w-7 items-center justify-center rounded-full bg-black/40 text-white"><MIcon name="play_arrow" :size="20" /></span>
-              <span class="absolute inset-x-[4%] bottom-[8%] h-1 rounded-full bg-white/40"><span class="absolute inset-y-0 left-0 w-[35%] rounded-full bg-primary" /></span>
+              <span class="absolute inset-x-[4%] bottom-[8%] h-1 rounded-full bg-white/40"><span class="absolute inset-y-0 start-0 w-[35%] rounded-full bg-primary" /></span>
             </span>
             <span class="flex flex-1 gap-[4%]">
               <span v-for="n in 3" :key="n" class="flex-1 rounded-md" :class="['bg-primary-container', 'bg-tertiary-container', 'bg-secondary-container'][n - 1]" />
@@ -309,17 +309,17 @@ import { examples, exampleSource } from '@/examples/registry'
           </div>
           <!-- A tiny desktop: two windows and a taskbar -->
           <template v-else>
-          <div class="absolute top-[18%] left-[12%] h-[46%] w-[42%] rounded-lg bg-surface shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-1">
+          <div class="absolute top-[18%] start-[12%] h-[46%] w-[42%] rounded-lg bg-surface shadow-elevation-1 transition-transform duration-300 group-hover:-translate-y-1">
             <div class="h-[14%] rounded-t-lg bg-surface-container" />
           </div>
-          <div class="absolute top-[30%] left-[40%] h-[46%] w-[46%] rounded-lg bg-surface shadow-elevation-3 transition-transform duration-300 group-hover:translate-y-1">
+          <div class="absolute top-[30%] start-[40%] h-[46%] w-[46%] rounded-lg bg-surface shadow-elevation-3 transition-transform duration-300 group-hover:translate-y-1">
             <div class="h-[14%] rounded-t-lg bg-surface-container-high" />
           </div>
           <div class="absolute bottom-[5%] left-1/2 flex h-[10%] w-[44%] -translate-x-1/2 items-center justify-center gap-[6%] rounded-full bg-surface-container-high/90">
             <span v-for="n in 4" :key="n" class="h-[44%] w-[8%] rounded-md" :class="n === 2 ? 'bg-primary' : 'bg-on-surface/20'" />
           </div>
           </template>
-          <MIcon :name="e.icon" :size="40" class="absolute top-4 left-4 text-on-primary-container/70" />
+          <MIcon :name="e.icon" :size="40" class="absolute top-4 start-4 text-on-primary-container/70" />
         </RouterLink>
 
         <div class="flex flex-1 flex-col gap-3 p-6">

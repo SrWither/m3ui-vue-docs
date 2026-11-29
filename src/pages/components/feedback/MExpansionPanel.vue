@@ -215,7 +215,7 @@ const panelSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Everything custom: work orders"
-      description="Every header slot at once. Search filters the orders and highlights the match in each title (#title); the status is a colored icon (#leading); client, due date and tags sit below (#subtitle); a progress ring follows the ticked tasks (#trailing). Each opens onto an edge-to-edge checklist (flush), one at a time (v-model), and an order with no tasks is a plain row (expandable false). Colors are yours too: each status tints its panel through class or style (bg-error-container/35 border-l-4 border-l-error, or any color: Paused is #7c4dff with color-mix), theme roles follow the palette and dark mode, and every tag has a color of its own."
+      description="Every header slot at once. Search filters the orders and highlights the match in each title (#title); the status is a colored icon (#leading); client, due date and tags sit below (#subtitle); a progress ring follows the ticked tasks (#trailing). Each opens onto an edge-to-edge checklist (flush), one at a time (v-model), and an order with no tasks is a plain row (expandable false). Colors are yours too: each status tints its panel through class or style (bg-error-container/35 border-s-4 border-l-error, or any color: Paused is #7c4dff with color-mix), theme roles follow the palette and dark mode, and every tag has a color of its own."
       :code="`<MExpansionPanel
   v-for=&quot;o in shown&quot;
   :key=&quot;o.id&quot;

@@ -103,7 +103,7 @@ const props: PropDef[] = [
     <PropsTable :props="props" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events and Slots</h3>
-    <ul class="mb-6 list-disc space-y-1 pl-6 text-body-medium text-on-surface-variant">
+    <ul class="mb-6 list-disc space-y-1 ps-6 text-body-medium text-on-surface-variant">
       <li><code>finished</code>: once when it reaches zero (not on mount if <code>to</code> is already past)</li>
       <li><code>tick</code>: every second, with the parts</li>
       <li><code>#default</code>: replaces the rendering; gets <code>{ days, hours, minutes, seconds, total, finished }</code></li>

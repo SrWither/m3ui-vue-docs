@@ -265,7 +265,7 @@ const optionalDeps = [
       The whole API (every component's props, events, slots and types, generated from the source) is available in
       formats made for LLMs, so an agent can look up exactly what it needs instead of guessing:
     </p>
-    <ul class="mb-4 list-disc space-y-2 pl-6 text-body-medium text-on-surface-variant">
+    <ul class="mb-4 list-disc space-y-2 ps-6 text-body-medium text-on-surface-variant">
       <li>
         <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">node_modules/@m3ui-vue/m3ui-vue/dist/API.md</code>:
         ships with the package, always matching the version you installed, and works offline.

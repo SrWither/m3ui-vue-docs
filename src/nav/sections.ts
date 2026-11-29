@@ -68,6 +68,7 @@ export const sections: DrawerSection[] = [
       { value: '/getting-started/setup', label: 'Setup', icon: 'build', to: '/getting-started/setup' },
       { value: '/getting-started/nuxt', label: 'Nuxt & SSR', icon: 'dns', to: '/getting-started/nuxt' },
       { value: '/getting-started/i18n', label: 'i18n', icon: 'translate', to: '/getting-started/i18n' },
+      { value: '/getting-started/rtl', label: 'Right to left', icon: 'format_textdirection_r_to_l', to: '/getting-started/rtl' },
     ],
   },
   {

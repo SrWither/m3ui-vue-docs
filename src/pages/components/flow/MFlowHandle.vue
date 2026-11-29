@@ -56,7 +56,7 @@ const props: PropDef[] = [
         {{ kind }}
         <MFlowHandle :id=&quot;\`in-\${i}\`&quot; type=&quot;target&quot; position=&quot;left&quot; />
       </div>
-      <div v-for=&quot;(kind, i) in data.outs&quot; :key=&quot;'out' + i&quot; class=&quot;relative px-3 text-right text-body-small&quot;>
+      <div v-for=&quot;(kind, i) in data.outs&quot; :key=&quot;'out' + i&quot; class=&quot;relative px-3 text-end text-body-small&quot;>
         {{ kind }}
         <MFlowHandle :id=&quot;\`out-\${i}\`&quot; position=&quot;right&quot; />
       </div>
@@ -75,7 +75,7 @@ const props: PropDef[] = [
                 {{ kind }}
                 <MFlowHandle :id="`in-${i}`" type="target" position="left" />
               </div>
-              <div v-for="(kind, i) in data.outs" :key="'out' + i" class="relative px-3 text-right text-body-small text-on-surface-variant">
+              <div v-for="(kind, i) in data.outs" :key="'out' + i" class="relative px-3 text-end text-body-small text-on-surface-variant">
                 {{ kind }}
                 <MFlowHandle :id="`out-${i}`" position="right" />
               </div>

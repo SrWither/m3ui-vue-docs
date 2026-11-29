@@ -96,7 +96,7 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
           <p class="mb-2 text-label-large text-on-surface-variant">Filter</p>
           <div class="flex flex-wrap gap-2">
             <MChip v-for="(_, name) in filters" :key="name" v-model:selected="filters[name]" type="filter">{{ name }}</MChip>
-            <MMenu align="left">
+            <MMenu align="start">
               <template #trigger>
                 <MChip type="filter" trailing-icon="arrow_drop_down" elevated :selected="!!cuisine">{{ cuisine ?? 'Cuisine' }}</MChip>
               </template>

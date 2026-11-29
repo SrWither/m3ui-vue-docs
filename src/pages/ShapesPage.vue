@@ -62,7 +62,7 @@ const usageCode = `<div class="rounded-xl-increased bg-surface-container-high p-
         <div class="min-w-0 flex-1">
           <p class="text-title-small">
             {{ s.token }}
-            <span v-if="s.expressive" class="ml-1 rounded-full bg-tertiary-container px-2 py-0.5 text-label-small text-on-tertiary-container">Expressive</span>
+            <span v-if="s.expressive" class="ms-1 rounded-full bg-tertiary-container px-2 py-0.5 text-label-small text-on-tertiary-container">Expressive</span>
           </p>
           <code class="text-label-medium text-primary">{{ s.cls }}</code>
         </div>

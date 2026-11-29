@@ -422,7 +422,7 @@ const wgsl = \`${sceneWgsl.replace(/`/g, '\\`')}\``"
     </div>
 
     <!-- controls sit in a frosted panel, not directly on the image, so normal M3 theming keeps its contrast -->
-    <div class=&quot;absolute bottom-4 right-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 pl-4 shadow-elevation-2 backdrop-blur-sm&quot;>
+    <div class=&quot;absolute bottom-4 end-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 ps-4 shadow-elevation-2 backdrop-blur-sm&quot;>
       <MSegmentedButton v-model=&quot;mode&quot; :options=&quot;modeOptions&quot; density=&quot;compact&quot; />
       <MIconButton icon=&quot;shuffle&quot; variant=&quot;filled&quot; label=&quot;Shuffle colors&quot; @click=&quot;heroHue = Math.random()&quot; />
     </div>
@@ -460,7 +460,7 @@ const swirl = \`${swirlGlsl.replace(/`/g, '\\`')}\``"
           </div>
         </div>
 
-        <div class="absolute bottom-4 right-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 pl-4 shadow-elevation-2 backdrop-blur-sm">
+        <div class="absolute bottom-4 end-4 z-10 flex items-center gap-3 rounded-full bg-surface/90 p-2 ps-4 shadow-elevation-2 backdrop-blur-sm">
           <span class="hidden text-label-medium text-on-surface-variant sm:inline">Mood</span>
           <MSegmentedButton v-model="heroMode" :options="heroModeOptions" density="compact" />
           <MIconButton icon="shuffle" variant="filled" label="Shuffle colors" @click="shuffleHeroHue" />

@@ -137,7 +137,7 @@ const playlist = [
       :script="`const open = ref(true)`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
-        <MButton v-if="!windowBasic" variant="tonal" class="absolute left-4 top-4" @click="windowBasic = true">Open Window</MButton>
+        <MButton v-if="!windowBasic" variant="tonal" class="absolute start-4 top-4" @click="windowBasic = true">Open Window</MButton>
         <MWindow
           v-model="windowBasic"
           title="My Window"
@@ -166,7 +166,7 @@ const playlist = [
 </MWindow>`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
-        <MButton v-if="!windowCustom" variant="tonal" class="absolute left-4 top-4" @click="windowCustom = true">Open Window</MButton>
+        <MButton v-if="!windowCustom" variant="tonal" class="absolute start-4 top-4" @click="windowCustom = true">Open Window</MButton>
         <MWindow
           v-model="windowCustom"
           title="Settings"
@@ -197,7 +197,7 @@ const playlist = [
 </MWindow>`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
-        <div class="absolute left-4 top-4 flex gap-2">
+        <div class="absolute start-4 top-4 flex gap-2">
           <MButton v-if="!windowMulti1" variant="tonal" size="small" @click="windowMulti1 = true">Notes</MButton>
           <MButton v-if="!windowMulti2" variant="tonal" size="small" @click="windowMulti2 = true">Calculator</MButton>
         </div>
@@ -241,7 +241,7 @@ const playlist = [
 />`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
-        <MButton v-if="!windowReset" variant="tonal" class="absolute left-4 top-4" @click="windowReset = true">Open Window</MButton>
+        <MButton v-if="!windowReset" variant="tonal" class="absolute start-4 top-4" @click="windowReset = true">Open Window</MButton>
         <MWindow
           v-model="windowReset"
           title="Reset Demo"
@@ -276,7 +276,7 @@ const playlist = [
 />`"
     >
       <div class="relative h-96 w-full overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low">
-        <MButton v-if="!windowConstrained" variant="tonal" class="absolute left-4 top-4" @click="windowConstrained = true">Open Window</MButton>
+        <MButton v-if="!windowConstrained" variant="tonal" class="absolute start-4 top-4" @click="windowConstrained = true">Open Window</MButton>
         <MWindow
           v-model="windowConstrained"
           title="Constrained"
@@ -397,7 +397,7 @@ const playlist = [
             Drag a title bar to the top or a side
           </span>
         </div>
-        <MButton v-if="!snapA || !snapB" variant="tonal" class="absolute bottom-4 left-4" @click="snapA = true; snapB = true">Reopen</MButton>
+        <MButton v-if="!snapA || !snapB" variant="tonal" class="absolute bottom-4 start-4" @click="snapA = true; snapB = true">Reopen</MButton>
         <MWindow v-model="snapA" title="Mail" icon="mail" width="300px" height="220px" :x="40" :y="60" snap offscreen :reset-position="true">
           <div class="p-2">
             <div v-for="m in ['Design review moved', 'Release notes draft', 'Your boarding pass']" :key="m" class="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-on-surface/5">
@@ -431,7 +431,7 @@ const playlist = [
   @maximize=&quot;maximized = $event&quot;
 >
   <div class=&quot;flex h-full&quot;>
-    <aside v-if=&quot;maximized&quot; class=&quot;w-44 border-r border-outline-variant&quot;>
+    <aside v-if=&quot;maximized&quot; class=&quot;w-44 border-e border-outline-variant&quot;>
       <!-- file list -->
     </aside>
     <pre class=&quot;flex-1&quot;>...</pre>
@@ -440,7 +440,7 @@ const playlist = [
       :script="`const maximized = ref(false)`"
     >
       <div class="relative h-[420px] w-full overflow-hidden rounded-b-md bg-surface-container-low">
-        <MButton v-if="!windowEditor" variant="tonal" icon="code" class="absolute left-4 top-4" @click="windowEditor = true">Open editor</MButton>
+        <MButton v-if="!windowEditor" variant="tonal" icon="code" class="absolute start-4 top-4" @click="windowEditor = true">Open editor</MButton>
         <MWindow
           v-model="windowEditor"
           :title="`Editor — ${editorFile}`"
@@ -452,13 +452,13 @@ const playlist = [
           @maximize="editorMaximized = $event"
         >
           <div class="flex h-full">
-            <aside v-if="editorMaximized" class="w-44 shrink-0 border-r border-outline-variant p-2">
+            <aside v-if="editorMaximized" class="w-44 shrink-0 border-e border-outline-variant p-2">
               <p class="px-2 pb-2 text-label-medium text-on-surface-variant">Files</p>
               <button
                 v-for="f in editorFiles"
                 :key="f"
                 type="button"
-                class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-body-medium"
+                class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-start text-body-medium"
                 :class="f === editorFile ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface hover:bg-on-surface/5'"
                 @click="editorFile = f"
               >
@@ -526,7 +526,7 @@ const playlist = [
           :minimizable="false"
         >
           <template #actions>
-            <span class="mr-1 rounded-full bg-error px-2 py-0.5 text-label-small font-medium text-on-error">LIVE</span>
+            <span class="me-1 rounded-full bg-error px-2 py-0.5 text-label-small font-medium text-on-error">LIVE</span>
           </template>
           <div class="relative flex h-full items-center justify-center bg-gradient-to-br from-inverse-surface to-primary">
             <MIcon name="podium" :size="56" class="text-inverse-on-surface/70" />
@@ -610,11 +610,11 @@ function send() {
             <p class="text-body-medium opacity-40">Desktop workspace</p>
           </div>
         </div>
-        <MButton v-if="!windowApp" variant="tonal" class="absolute left-4 top-4 z-10" @click="windowApp = true">
+        <MButton v-if="!windowApp" variant="tonal" class="absolute start-4 top-4 z-10" @click="windowApp = true">
           <MBadge :count="1" color="error">
             <MIcon name="chat" :size="18" />
           </MBadge>
-          <span class="ml-2">Open Chat</span>
+          <span class="ms-2">Open Chat</span>
         </MButton>
         <MWindow
           v-model="windowApp"
@@ -739,9 +739,9 @@ const playlist = [
             <p class="text-body-medium opacity-40">Desktop workspace</p>
           </div>
         </div>
-        <MButton v-if="!windowPlayer" variant="tonal" class="absolute left-4 top-4 z-10" @click="windowPlayer = true">
+        <MButton v-if="!windowPlayer" variant="tonal" class="absolute start-4 top-4 z-10" @click="windowPlayer = true">
           <MIcon name="headphones" :size="18" />
-          <span class="ml-2">Open Player</span>
+          <span class="ms-2">Open Player</span>
         </MButton>
         <MWindow
           v-model="windowPlayer"

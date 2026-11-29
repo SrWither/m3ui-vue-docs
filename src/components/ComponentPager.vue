@@ -39,7 +39,7 @@ const next = computed(() =>
     <RouterLink
       v-if="next"
       :to="next.to"
-      class="group flex flex-1 flex-col items-end gap-0.5 rounded-xl border border-outline-variant p-4 text-right transition-colors hover:bg-surface-container"
+      class="group flex flex-1 flex-col items-end gap-0.5 rounded-xl border border-outline-variant p-4 text-end transition-colors hover:bg-surface-container"
     >
       <span class="flex items-center gap-1 text-body-small text-on-surface-variant">
         {{ next.section }}

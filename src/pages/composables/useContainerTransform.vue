@@ -128,7 +128,7 @@ const album = useContainerTransform()
             <MAvatar :name="item.name" :size="96" />
             <p class="mt-2 text-headline-small">{{ item.name }}</p>
             <p class="text-body-medium text-on-surface-variant">{{ item.role }}</p>
-            <MList class="mt-2 w-full text-left">
+            <MList class="mt-2 w-full text-start">
               <MListItem icon="call" :title="item.phone" subtitle="Mobile" />
               <MListItem icon="mail" :title="item.mail" subtitle="Work" />
             </MList>

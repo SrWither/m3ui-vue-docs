@@ -335,7 +335,7 @@ const place = useContainerTransform()
       :code="`<MContainerTransform
   mode=&quot;custom&quot;
   :scrim=&quot;false&quot;
-  class=&quot;bottom-6 right-6 h-[min(480px,calc(100%-48px))] w-[min(360px,calc(100%-48px))] rounded-3xl bg-surface-container shadow-elevation-3&quot;
+  class=&quot;bottom-6 end-6 h-[min(480px,calc(100%-48px))] w-[min(360px,calc(100%-48px))] rounded-3xl bg-surface-container shadow-elevation-3&quot;
 >
   <template #default=&quot;{ open }&quot;>
     <MFab icon=&quot;support_agent&quot; label=&quot;Help&quot; @click=&quot;open&quot; />
@@ -347,13 +347,13 @@ const place = useContainerTransform()
         mode="custom"
         :scrim="false"
         label="Support chat"
-        class="bottom-6 right-6 flex h-[min(480px,calc(100%-48px))] w-[min(360px,calc(100%-48px))] flex-col rounded-3xl bg-surface-container shadow-elevation-3"
+        class="bottom-6 end-6 flex h-[min(480px,calc(100%-48px))] w-[min(360px,calc(100%-48px))] flex-col rounded-3xl bg-surface-container shadow-elevation-3"
       >
         <template #default="{ open }">
           <MFab icon="support_agent" label="Help" @click="open" />
         </template>
         <template #expanded="{ close }">
-          <div class="flex items-center gap-3 bg-primary-container p-3 pl-4 text-on-primary-container">
+          <div class="flex items-center gap-3 bg-primary-container p-3 ps-4 text-on-primary-container">
             <MIcon name="support_agent" />
             <div class="flex-1">
               <p class="text-title-medium">Support</p>
@@ -362,9 +362,9 @@ const place = useContainerTransform()
             <MIconButton icon="close" label="Close" @click="close" />
           </div>
           <div class="flex flex-1 flex-col gap-2 p-4">
-            <p class="max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-surface-container-highest px-4 py-2 text-body-medium">Hi! How can we help you today?</p>
-            <p class="max-w-[80%] self-end rounded-2xl rounded-tr-sm bg-primary px-4 py-2 text-body-medium text-on-primary">My order hasn't arrived yet</p>
-            <p class="max-w-[80%] self-start rounded-2xl rounded-tl-sm bg-surface-container-highest px-4 py-2 text-body-medium">Sorry about that! Could you share the order number?</p>
+            <p class="max-w-[80%] self-start rounded-2xl rounded-ss-sm bg-surface-container-highest px-4 py-2 text-body-medium">Hi! How can we help you today?</p>
+            <p class="max-w-[80%] self-end rounded-2xl rounded-se-sm bg-primary px-4 py-2 text-body-medium text-on-primary">My order hasn't arrived yet</p>
+            <p class="max-w-[80%] self-start rounded-2xl rounded-ss-sm bg-surface-container-highest px-4 py-2 text-body-medium">Sorry about that! Could you share the order number?</p>
           </div>
           <div class="p-3"><MTextField label="Message" /></div>
         </template>
@@ -378,7 +378,7 @@ const place = useContainerTransform()
 <MContainerTransform
   :controller=&quot;file&quot;
   mode=&quot;custom&quot;
-  class=&quot;inset-y-0 right-0 w-[min(400px,100%)] rounded-l-3xl bg-surface-container-low&quot;
+  class=&quot;inset-y-0 end-0 w-[min(400px,100%)] rounded-s-3xl bg-surface-container-low&quot;
 >…</MContainerTransform>`"
     >
       <MList class="w-full max-w-md rounded-xl bg-surface-container-low">
@@ -388,7 +388,7 @@ const place = useContainerTransform()
         :controller="file"
         mode="custom"
         :label="file.item.value?.name"
-        class="inset-y-0 right-0 w-[min(400px,100%)] rounded-l-3xl bg-surface-container-low"
+        class="inset-y-0 end-0 w-[min(400px,100%)] rounded-s-3xl bg-surface-container-low"
       >
         <template #expanded="{ item, close }">
           <div v-if="item" class="flex flex-col gap-4 p-4">

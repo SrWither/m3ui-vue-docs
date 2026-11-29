@@ -18,6 +18,7 @@ import {
   localeOptions,
   setSiteLocale,
 } from "@/composables/useSiteLocale";
+import { siteDirection, toggleSiteDirection } from "@/composables/useSiteDirection";
 import {
   activeFontId,
   fontOptions,
@@ -93,7 +94,7 @@ const themeLabel = computed(() => {
       <!-- Search -->
       <button
         type="button"
-        class="mr-1 hidden w-64 items-center justify-between gap-2 rounded-full border border-outline-variant bg-surface-container px-3 py-1.5 text-label-medium text-on-surface-variant transition-colors hover:bg-surface-container-high sm:flex"
+        class="me-1 hidden w-64 items-center justify-between gap-2 rounded-full border border-outline-variant bg-surface-container px-3 py-1.5 text-label-medium text-on-surface-variant transition-colors hover:bg-surface-container-high sm:flex"
         @click="spotlightOpen = true"
       >
         <span class="flex items-center gap-2">
@@ -121,6 +122,15 @@ const themeLabel = computed(() => {
         <!-- Theme -->
         <MTooltip :text="`Theme: ${themeLabel}`">
           <MIconButton :icon="themeIcon" label="Toggle theme" @click="cycle" />
+        </MTooltip>
+
+        <!-- Reading direction -->
+        <MTooltip :text="siteDirection === 'rtl' ? 'Direction: right to left' : 'Direction: left to right'">
+          <MIconButton
+            :icon="siteDirection === 'rtl' ? 'format_textdirection_r_to_l' : 'format_textdirection_l_to_r'"
+            label="Toggle right-to-left layout"
+            @click="toggleSiteDirection"
+          />
         </MTooltip>
 
         <!-- Color palette -->
@@ -163,7 +173,7 @@ const themeLabel = computed(() => {
             </div>
             <button
               type="button"
-              class="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+              class="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
               @click="openSeedPicker"
             >
               <span
@@ -207,7 +217,7 @@ const themeLabel = computed(() => {
                 v-for="f in fontOptions"
                 :key="f.id"
                 type="button"
-                class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-body-large transition-colors hover:bg-on-surface/8"
+                class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-start text-body-large transition-colors hover:bg-on-surface/8"
                 :style="{ fontFamily: fontStack(f) }"
                 @click="setSiteFont(f.id)"
               >
@@ -233,7 +243,7 @@ const themeLabel = computed(() => {
                 v-for="f in monoFontOptions"
                 :key="f.id"
                 type="button"
-                class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-body-medium transition-colors hover:bg-on-surface/8"
+                class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-start text-body-medium transition-colors hover:bg-on-surface/8"
                 :style="{ fontFamily: fontStack(f, 'mono') }"
                 @click="setSiteMonoFont(f.id)"
               >
@@ -273,7 +283,7 @@ const themeLabel = computed(() => {
               v-for="l in localeOptions"
               :key="l.id"
               type="button"
-              class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-left text-body-medium transition-colors hover:bg-on-surface/8"
+              class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-start text-body-medium transition-colors hover:bg-on-surface/8"
               @click="setSiteLocale(l.id)"
             >
               <span>{{ l.label }}</span>
@@ -321,7 +331,7 @@ const themeLabel = computed(() => {
             <!-- Theme -->
             <button
               type="button"
-              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
               @click="cycle"
             >
               <MIcon :name="themeIcon" :size="20" />
@@ -333,12 +343,27 @@ const themeLabel = computed(() => {
               </span>
             </button>
 
+            <!-- Reading direction -->
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+              @click="toggleSiteDirection"
+            >
+              <MIcon :name="siteDirection === 'rtl' ? 'format_textdirection_r_to_l' : 'format_textdirection_l_to_r'" :size="20" />
+
+              <span class="flex-1"> Direction </span>
+
+              <span class="text-label-medium text-on-surface-variant">
+                {{ siteDirection === 'rtl' ? 'RTL' : 'LTR' }}
+              </span>
+            </button>
+
             <!-- Language -->
             <MMenu>
               <template #trigger="{ open }">
                 <button
                   type="button"
-                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                   :class="open && 'bg-on-surface/8'"
                 >
                   <MIcon name="translate" :size="20" />
@@ -367,7 +392,7 @@ const themeLabel = computed(() => {
                   v-for="l in localeOptions"
                   :key="l.id"
                   type="button"
-                  class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-left text-body-medium transition-colors hover:bg-on-surface/8"
+                  class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-2 py-2 text-start text-body-medium transition-colors hover:bg-on-surface/8"
                   @click="setSiteLocale(l.id)"
                 >
                   <span>{{ l.label }}</span>
@@ -387,7 +412,7 @@ const themeLabel = computed(() => {
               <template #trigger="{ open }">
                 <button
                   type="button"
-                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                   :class="open && 'bg-on-surface/8'"
                 >
                   <MIcon name="palette" :size="20" />
@@ -436,7 +461,7 @@ const themeLabel = computed(() => {
                 </div>
                 <button
                   type="button"
-                  class="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                  class="mt-3 flex w-full cursor-pointer items-center gap-3 rounded-lg px-1 py-1.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                   @click="openSeedPicker"
                 >
                   <span
@@ -458,7 +483,7 @@ const themeLabel = computed(() => {
               <template #trigger="{ open }">
                 <button
                   type="button"
-                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                  class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                   :class="open && 'bg-on-surface/8'"
                   @click="loadFontPreviews"
                 >
@@ -484,7 +509,7 @@ const themeLabel = computed(() => {
                     v-for="f in fontOptions"
                     :key="f.id"
                     type="button"
-                    class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-body-large transition-colors hover:bg-on-surface/8"
+                    class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-start text-body-large transition-colors hover:bg-on-surface/8"
                     :style="{ fontFamily: fontStack(f) }"
                     @click="setSiteFont(f.id)"
                   >
@@ -510,7 +535,7 @@ const themeLabel = computed(() => {
                     v-for="f in monoFontOptions"
                     :key="f.id"
                     type="button"
-                    class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-left text-body-medium transition-colors hover:bg-on-surface/8"
+                    class="flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-2 text-start text-body-medium transition-colors hover:bg-on-surface/8"
                     :style="{ fontFamily: fontStack(f, 'mono') }"
                     @click="setSiteMonoFont(f.id)"
                   >

@@ -13,7 +13,7 @@ const tools: { tool: DrawTool; icon: string; label: string }[] = [
 </script>
 
 <template>
-  <div class="absolute top-4 left-4 flex flex-col items-center gap-1 rounded-2xl bg-surface-container p-1.5 shadow-elevation-2">
+  <div class="absolute top-4 start-4 flex flex-col items-center gap-1 rounded-2xl bg-surface-container p-1.5 shadow-elevation-2">
     <MIconButton
       v-for="t in tools"
       :key="t.tool"

@@ -50,7 +50,7 @@ async function send({ blob, duration, peaks }) {
 }`"
     >
       <MCard variant="outlined" class="flex w-full max-w-md flex-col gap-3 p-4">
-        <div v-for="(n, i) in sent" :key="i" class="flex items-center gap-2 self-end rounded-2xl rounded-br-sm bg-primary-container px-3 py-2 text-on-primary-container">
+        <div v-for="(n, i) in sent" :key="i" class="flex items-center gap-2 self-end rounded-2xl rounded-ee-sm bg-primary-container px-3 py-2 text-on-primary-container">
           <audio :src="n.url" controls class="h-8 w-48" />
           <span class="font-mono text-label-small">{{ fmt(n.duration) }}</span>
         </div>

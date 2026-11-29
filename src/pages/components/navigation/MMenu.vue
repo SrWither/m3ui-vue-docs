@@ -37,7 +37,7 @@ function toggleFilter(key: keyof typeof filters) {
 }
 
 const menuProps: PropDef[] = [
-  { name: 'align', type: "'left' | 'right'", default: "'right'", description: 'Which edge of the trigger the dropdown aligns to' },
+  { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
   { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: "'standard' is M3's baseline menu (4dp corners). 'expressive' is M3's rounder 'vertical menu' styling (16dp corners) — combine with <MMenuDivider gap /> to split the panel into independently-rounded groups with a visible gap, instead of a plain divider line." },
 ]
@@ -93,7 +93,7 @@ const menuItemSlots: SlotDef[] = [
   </MMenu>
 </template>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined" icon="expand_more">Options</MButton>
         </template>
@@ -103,7 +103,7 @@ const menuItemSlots: SlotDef[] = [
         <MMenuItem icon="delete">Delete</MMenuItem>
       </MMenu>
 
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MIconButton icon="more_vert" label="More" variant="tonal" />
         </template>
@@ -183,7 +183,7 @@ const menuItemSlots: SlotDef[] = [
   <MMenuItem icon=&quot;delete&quot; shortcut=&quot;Del&quot; danger>Delete</MMenuItem>
 </MMenu>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined" icon="edit">Edit</MButton>
         </template>
@@ -214,7 +214,7 @@ const menuItemSlots: SlotDef[] = [
   Share with Ana
 </MMenuItem>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined" icon="palette">Format</MButton>
         </template>
@@ -266,7 +266,7 @@ const menuItemSlots: SlotDef[] = [
   <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
 </MMenu>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined">Standard</MButton>
         </template>
@@ -277,7 +277,7 @@ const menuItemSlots: SlotDef[] = [
         <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
       </MMenu>
 
-      <MMenu align="left" variant="expressive">
+      <MMenu align="start" variant="expressive">
         <template #trigger>
           <MButton variant="tonal">Expressive</MButton>
         </template>
@@ -288,7 +288,7 @@ const menuItemSlots: SlotDef[] = [
         <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
       </MMenu>
 
-      <MMenu align="left" variant="expressive">
+      <MMenu align="start" variant="expressive">
         <template #trigger>
           <MButton variant="tonal" icon="dashboard">Expressive (grouped)</MButton>
         </template>
@@ -385,7 +385,7 @@ const showExtensions = ref(true)
 const showPreview = ref(true)`"
     >
       <div class="flex items-center gap-4">
-        <MMenu align="left" variant="expressive">
+        <MMenu align="start" variant="expressive">
           <template #trigger>
             <MButton variant="outlined" icon="tune">View</MButton>
           </template>
@@ -420,7 +420,7 @@ const showPreview = ref(true)`"
   <MMenuItem icon=&quot;check_box_outline_blank&quot; keep-open>Phone</MMenuItem>
 </MMenu>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined" icon="view_column">Columns</MButton>
         </template>
@@ -473,7 +473,7 @@ const showPreview = ref(true)`"
   <MMenuItem icon=&quot;clear&quot;>Clear filters</MMenuItem>
 </MMenu>`"
     >
-      <MMenu align="left">
+      <MMenu align="start">
         <template #trigger>
           <MButton variant="outlined" icon="filter_list">Filters</MButton>
         </template>

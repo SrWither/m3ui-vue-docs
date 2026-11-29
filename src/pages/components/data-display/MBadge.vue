@@ -10,7 +10,7 @@ const badgeProps: PropDef[] = [
   { name: 'dot', type: 'boolean', default: 'false', description: 'Show a small dot instead of a number' },
   { name: 'color', type: "'primary' | 'error' | 'secondary' | 'tertiary'", default: "'error'", description: 'Badge color' },
   { name: 'max', type: 'number', default: '99', description: 'Max value before showing "N+"' },
-  { name: 'position', type: "'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-right'", description: 'Corner where the badge is placed' },
+  { name: 'position', type: "'top-end' | 'top-start' | 'bottom-end' | 'bottom-start' | 'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'", default: "'top-end'", description: 'Corner where the badge is placed. start/end follow the reading direction (top-end is the top right, or the top left right to left); left/right are always that corner' },
   { name: 'overlap', type: "'inside' | 'outside' | 'edge'", default: "'edge'", description: 'How much the badge overlaps the content' },
 ]
 </script>

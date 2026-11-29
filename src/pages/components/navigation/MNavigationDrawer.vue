@@ -21,7 +21,7 @@ const drawerProps: PropDef[] = [
   { name: 'collapsed', type: 'boolean', default: 'false', description: 'Compact mode (72px) showing only icons — inline variant only. Badges sit on the icon there (a number as a count, text as a dot)' },
   { name: 'collapsedLabels', type: 'boolean', default: 'false', description: 'In collapsed mode, shows each item\'s label under its icon, with the selection on a pill around the icon, like MNavigationRail — nested items included' },
   { name: 'width', type: 'string', description: 'Custom drawer width (e.g. "320px", "25rem"). Defaults to 22.5rem (360px)' },
-  { name: 'side', type: "'left' | 'right' | 'top' | 'bottom'", default: "'left'", description: 'Which side the drawer opens from. Top/bottom are only available for the modal variant — the inline variant always renders on left or right.' },
+  { name: 'side', type: "'start' | 'end' | 'left' | 'right' | 'top' | 'bottom'", default: "'start'", description: 'Which side the drawer opens from. start is the left edge, or the right one in a right-to-left page, and end the other; left/right are always that edge. Top/bottom are only available for the modal variant — the inline variant always renders on one side.' },
   { name: 'expandSelected', type: 'boolean', default: 'true', description: "Opens the groups that hold the selected item (and the selected item, if it's a group) whenever selected changes" },
   { name: 'accordion', type: 'boolean', default: 'false', description: 'Keeps one group open per level: opening a group, by hand or through expandSelected, closes its siblings' },
   { name: 'swipeEnabled', type: 'boolean', default: 'true', description: 'Lets the modal drawer be swiped closed toward its edge; with false it only closes through v-model or the scrim' },
@@ -534,7 +534,7 @@ const selected = ref('security')`"
           <MButton variant="tonal" size="sm" @click="followSelected = 'sms-notif'">Settings › Notifications › SMS</MButton>
           <MButton variant="tonal" size="sm" @click="followSelected = 'media'">Content › Media</MButton>
           <MButton variant="tonal" size="sm" @click="followSelected = 'dashboard'">Dashboard</MButton>
-          <MSwitch v-model="followAccordion" label="accordion" class="ml-2" />
+          <MSwitch v-model="followAccordion" label="accordion" class="ms-2" />
         </div>
         <div class="flex h-96 w-full overflow-hidden rounded-xl border border-outline-variant">
           <MNavigationDrawer
@@ -598,7 +598,7 @@ const selected = ref('security')`"
   <template #header>
     <div class=&quot;relative h-40 bg-gradient-to-br from-primary via-tertiary to-secondary&quot;>
       <div class=&quot;absolute inset-0 bg-black/20&quot; />
-      <div class=&quot;absolute bottom-0 left-0 p-4&quot;>
+      <div class=&quot;absolute bottom-0 start-0 p-4&quot;>
         <MAvatar fallback=&quot;AJ&quot; :size=&quot;56&quot; class=&quot;mb-2 ring-2 ring-white/30&quot; />
         <p class=&quot;text-title-medium font-medium text-white&quot;>Alex Johnson</p>
         <p class=&quot;text-body-small text-white/80&quot;>alex.johnson@gmail.com</p>
@@ -620,7 +620,7 @@ const selected = ref('security')`"
         <template #header>
           <div class="relative h-40 bg-gradient-to-br from-primary via-tertiary to-secondary">
             <div class="absolute inset-0 bg-black/20" />
-            <div class="absolute bottom-0 left-0 p-4">
+            <div class="absolute bottom-0 start-0 p-4">
               <MAvatar fallback="AJ" :size="56" class="mb-2 ring-2 ring-white/30" />
               <p class="text-title-medium font-medium text-white">Alex Johnson</p>
               <p class="text-body-small text-white/80">alex.johnson@gmail.com</p>

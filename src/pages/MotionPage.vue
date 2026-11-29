@@ -118,7 +118,7 @@ ease(0.5)                              // progress through the curve at half tim
     </p>
     <MCard class="mb-10 overflow-hidden">
       <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div v-for="d in durationRows" :key="d.name" class="flex items-center justify-between border-b border-outline-variant px-4 py-2 sm:odd:border-r">
+        <div v-for="d in durationRows" :key="d.name" class="flex items-center justify-between border-b border-outline-variant px-4 py-2 sm:odd:border-e">
           <code class="text-label-medium text-primary">{{ d.name }}</code>
           <span class="text-label-large text-on-surface-variant">{{ d.ms }}ms</span>
         </div>

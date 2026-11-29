@@ -137,7 +137,7 @@ const props: PropDef[] = [
     <PropsTable :props="props" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events and Slots</h3>
-    <ul class="mb-6 list-disc space-y-1 pl-6 text-body-medium text-on-surface-variant">
+    <ul class="mb-6 list-disc space-y-1 ps-6 text-body-medium text-on-surface-variant">
       <li><code>update:modelValue</code>: the date picked (YYYY-MM-DD)</li>
       <li><code>select</code>: the picked day as <code>{ date, value, level }</code></li>
       <li><code>#tooltip</code>: replaces the tooltip's text; gets <code>{ date, value, level }</code></li>

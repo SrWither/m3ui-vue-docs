@@ -143,7 +143,7 @@ const sparkEvents: EventDef[] = [
         <div v-for="s in stocks" :key="s.symbol" class="flex items-center gap-4 px-4 py-3">
           <span class="w-16 text-title-medium">{{ s.symbol }}</span>
           <MSparkline :data="s.data" :baseline="s.close" :color="last(s.data) >= s.close ? 'success' : 'error'" :show-last="false" class="h-8 flex-1" />
-          <div class="w-20 text-right">
+          <div class="w-20 text-end">
             <p class="text-body-large tabular-nums">{{ last(s.data).toFixed(2) }}</p>
             <p class="text-label-small tabular-nums" :class="last(s.data) >= s.close ? 'text-success' : 'text-error'">
               {{ ((last(s.data) - s.close) / s.close * 100).toFixed(2) }}%
@@ -168,7 +168,7 @@ const sparkEvents: EventDef[] = [
           <span class="text-body-medium text-on-surface-variant">
             {{ hovered === null ? 'sign-ups today' : `sign-ups on day ${hovered + 1}` }}
           </span>
-          <MIcon name="trending_up" label="Trending up" class="ml-auto text-success" />
+          <MIcon name="trending_up" label="Trending up" class="ms-auto text-success" />
         </div>
         <MSparkline :data="month" :type="type" interactive class="h-24 w-full" @hover="hovered = $event" />
       </div>

@@ -35,7 +35,7 @@ const results = shallowRef<MapIdentifyResult[]>([])
       </template>
       <template #panel="{ close }">
         <div class="flex max-h-96 w-72 max-w-[calc(100vw-5rem)] flex-col">
-          <div class="flex items-center gap-2 py-1 pr-1 pl-4">
+          <div class="flex items-center gap-2 py-1 pe-1 ps-4">
             <span class="flex-1 text-title-small">Layers</span>
             <MIconButton icon="close" label="Close" size="xs" @click="close" />
           </div>

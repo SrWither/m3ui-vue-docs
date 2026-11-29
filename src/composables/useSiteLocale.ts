@@ -1,6 +1,7 @@
 import { ref } from 'vue'
-import { esLocale, frLocale, ptLocale, deLocale, jaLocale, zhLocale, koLocale } from '@m3ui-vue/m3ui-vue/locales'
+import { esLocale, frLocale, ptLocale, deLocale, jaLocale, zhLocale, koLocale, arLocale } from '@m3ui-vue/m3ui-vue/locales'
 import type { M3Locale } from '@m3ui-vue/m3ui-vue'
+import { setSiteDirection } from './useSiteDirection'
 
 export interface LocaleOption {
   id: string
@@ -17,6 +18,7 @@ export const localeOptions: LocaleOption[] = [
   { id: 'ja', label: '日本語', locale: jaLocale },
   { id: 'zh', label: '中文', locale: zhLocale },
   { id: 'ko', label: '한국어', locale: koLocale },
+  { id: 'ar', label: 'العربية', locale: arLocale },
 ]
 
 const STORAGE_KEY = 'm3ui-docs-locale'
@@ -45,6 +47,9 @@ export const siteLocale = ref<Partial<M3Locale>>(initial.locale)
 export function setSiteLocale(id: string) {
   const option = localeOptions.find(l => l.id === id)
   if (!option) return
+  // Arabic reads right to left: switching to it (or away from it) flips the page too
+  if (option.id === 'ar') setSiteDirection('rtl')
+  else if (activeLocaleId.value === 'ar') setSiteDirection('ltr')
   activeLocaleId.value = option.id
   siteLocale.value = option.locale
   try { localStorage.setItem(STORAGE_KEY, option.id) } catch { /* localStorage unavailable */ }

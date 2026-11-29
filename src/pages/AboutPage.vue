@@ -14,9 +14,9 @@ let timer: ReturnType<typeof setInterval> | undefined
 // They also drift, like the home hero's blobs: continuous sine/cosine on a rAF loop (no keyframe
 // waypoints to stutter at), written to a wrapper so it doesn't touch MShape's own root.
 const heroFloaters = [
-  { offset: 0, box: '-top-16 -right-10 h-56 w-56 md:h-72 md:w-72', color: 'text-primary opacity-20' },
-  { offset: 3, box: '-bottom-14 left-1/3 h-40 w-40', color: 'text-tertiary opacity-25' },
-  { offset: 5, box: 'top-8 -left-12 h-32 w-32', color: 'text-secondary opacity-20' },
+  { offset: 0, box: '-top-16 -end-10 h-56 w-56 md:h-72 md:w-72', color: 'text-primary opacity-20' },
+  { offset: 3, box: '-bottom-14 start-1/3 h-40 w-40', color: 'text-tertiary opacity-25' },
+  { offset: 5, box: 'top-8 -start-12 h-32 w-32', color: 'text-secondary opacity-20' },
 ]
 const floaters = ref<HTMLElement[]>([])
 const drift = [
@@ -249,7 +249,7 @@ const history: TimelineItem[] = [
 
     <!-- ══ FREE ═══════════════════════════════════════════════════ -->
     <section class="relative overflow-hidden rounded-xl bg-tertiary-container px-6 py-10 md:px-12">
-      <MShape shape="Heart" class="pointer-events-none absolute -right-8 -bottom-10 h-48 w-48 text-tertiary opacity-15" aria-hidden="true" />
+      <MShape shape="Heart" class="pointer-events-none absolute -end-8 -bottom-10 h-48 w-48 text-tertiary opacity-15" aria-hidden="true" />
       <div class="relative max-w-2xl">
         <MIcon name="volunteer_activism" :size="32" class="mb-3 text-on-tertiary-container" />
         <h2 class="mb-3 text-headline-medium font-medium text-on-tertiary-container">Free, for everyone</h2>

@@ -152,7 +152,7 @@ function onLine(input: string) {
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="terminalEvents" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Instance methods (via template ref)</p>
       <p class="mb-3 text-body-medium text-on-surface-variant">
         MTerminal exposes a handful of imperative methods for driving output from the outside — used above to

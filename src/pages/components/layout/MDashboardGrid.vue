@@ -105,7 +105,7 @@ watch(layout, (l) => localStorage.setItem('dashboard', JSON.stringify(l)))`"
   <template #item=&quot;{ item }&quot;>
     <!-- @container: each widget lays out by its own size -->
     <div class=&quot;@container relative h-full rounded-lg bg-surface-container-high&quot;>
-      <MIconButton icon=&quot;close&quot; label=&quot;Remove&quot; data-dashboard-action class=&quot;absolute right-1 top-1&quot; @click=&quot;remove(item.id)&quot; />
+      <MIconButton icon=&quot;close&quot; label=&quot;Remove&quot; data-dashboard-action class=&quot;absolute end-1 top-1&quot; @click=&quot;remove(item.id)&quot; />
       <WeatherWidget v-if=&quot;item.kind === 'weather'&quot; />  <!-- forecast: hidden @[28rem]:flex -->
       <TasksWidget v-else-if=&quot;item.kind === 'tasks'&quot; />  <!-- MCheckbox inside: no drag from controls -->
       …

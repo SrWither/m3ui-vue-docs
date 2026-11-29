@@ -19,16 +19,16 @@ defineProps<{ types: TypeDef[] }>()
   <div v-for="t in types" :key="t.name" class="mb-4 last:mb-0">
     <p class="mb-2">
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">{{ t.name }}</code>
-      <span v-if="t.description" class="ml-2 text-body-small text-on-surface-variant">{{ t.description }}</span>
+      <span v-if="t.description" class="ms-2 text-body-small text-on-surface-variant">{{ t.description }}</span>
     </p>
     <div class="overflow-x-auto rounded-xl border border-outline-variant">
       <table class="w-full text-body-medium">
         <thead>
           <tr class="border-b border-outline-variant bg-surface-container">
-            <th class="px-4 py-3 text-left text-label-large font-medium">Field</th>
-            <th class="px-4 py-3 text-left text-label-large font-medium">Type</th>
-            <th class="px-4 py-3 text-left text-label-large font-medium">Required</th>
-            <th class="px-4 py-3 text-left text-label-large font-medium">Description</th>
+            <th class="px-4 py-3 text-start text-label-large font-medium">Field</th>
+            <th class="px-4 py-3 text-start text-label-large font-medium">Type</th>
+            <th class="px-4 py-3 text-start text-label-large font-medium">Required</th>
+            <th class="px-4 py-3 text-start text-label-large font-medium">Description</th>
           </tr>
         </thead>
         <tbody>

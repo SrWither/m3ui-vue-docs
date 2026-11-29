@@ -78,7 +78,7 @@ const focusGoal = 25
     <div class="flex flex-wrap items-center gap-2">
       <span class="text-label-large text-on-surface-variant">Add:</span>
       <MChip v-for="k in missing" :key="k" type="assist" @click="add(k)">
-        <MIcon :name="CATALOG[k].icon" :size="18" class="mr-1" />{{ CATALOG[k].label }}
+        <MIcon :name="CATALOG[k].icon" :size="18" class="me-1" />{{ CATALOG[k].label }}
       </MChip>
       <span v-if="!missing.length" class="text-body-small text-on-surface-variant">every widget is on the board</span>
       <span class="flex-1" />
@@ -88,19 +88,19 @@ const focusGoal = 25
     <MDashboardGrid v-model="layout" :row-height="88" :gap="12" class="w-full">
       <template #item="{ item }">
         <div class="@container relative flex h-full flex-col overflow-hidden rounded-lg bg-surface-container-high text-on-surface">
-          <span class="absolute right-1 top-1 z-[1] opacity-60 hover:opacity-100">
+          <span class="absolute end-1 top-1 z-[1] opacity-60 hover:opacity-100">
             <MIconButton icon="close" label="Remove" size="sm" data-dashboard-action @click="remove(item.id)" />
           </span>
 
           <!-- Weather: the forecast shows when there's room -->
-          <div v-if="(item as Widget).kind === 'weather'" class="flex h-full items-center gap-6 bg-gradient-to-br from-primary-container to-tertiary-container p-4 pr-12 text-on-primary-container">
+          <div v-if="(item as Widget).kind === 'weather'" class="flex h-full items-center gap-6 bg-gradient-to-br from-primary-container to-tertiary-container p-4 pe-12 text-on-primary-container">
             <div class="flex flex-col">
               <span class="text-label-large opacity-80">Córdoba</span>
               <span class="text-display-small font-medium">26°</span>
               <span class="text-body-medium">Partly cloudy</span>
             </div>
             <MIcon name="partly_cloudy_day" :size="56" class="hidden @[14rem]:block" />
-            <div class="ml-auto hidden gap-4 @[28rem]:flex">
+            <div class="ms-auto hidden gap-4 @[28rem]:flex">
               <div v-for="f in FORECAST" :key="f.d" class="flex flex-col items-center gap-1">
                 <span class="text-label-medium">{{ f.d }}</span>
                 <MIcon :name="f.i" :size="24" />
@@ -129,7 +129,7 @@ const focusGoal = 25
 
           <!-- Tasks: a checklist that fills the widget, with progress and a field to add more -->
           <div v-else-if="(item as Widget).kind === 'tasks'" class="flex h-full flex-col p-3">
-            <span class="flex items-center gap-2 pr-8 text-title-small"><MIcon name="checklist" :size="20" />Tasks<span class="ml-auto text-label-medium text-on-surface-variant">{{ tasks.filter((t) => t.d).length }}/{{ tasks.length }}</span></span>
+            <span class="flex items-center gap-2 pe-8 text-title-small"><MIcon name="checklist" :size="20" />Tasks<span class="ms-auto text-label-medium text-on-surface-variant">{{ tasks.filter((t) => t.d).length }}/{{ tasks.length }}</span></span>
             <div class="mb-1 mt-2 h-1 overflow-hidden rounded-full bg-surface-container-highest">
               <div class="h-full rounded-full bg-primary transition-[width] duration-300" :style="{ width: `${tasks.length ? (tasks.filter((t) => t.d).length / tasks.length) * 100 : 0}%` }" />
             </div>
@@ -148,7 +148,7 @@ const focusGoal = 25
           </div>
 
           <!-- Notes: a text field inside -->
-          <div v-else-if="(item as Widget).kind === 'notes'" class="flex h-full flex-col gap-1 bg-tertiary-container/50 p-3 pr-10 text-on-tertiary-container">
+          <div v-else-if="(item as Widget).kind === 'notes'" class="flex h-full flex-col gap-1 bg-tertiary-container/50 p-3 pe-10 text-on-tertiary-container">
             <span class="flex items-center gap-2 text-title-small"><MIcon name="sticky_note_2" :size="20" />Notes</span>
             <!-- A sticky note: the text fills the widget, whatever its size -->
             <textarea
@@ -160,13 +160,13 @@ const focusGoal = 25
           </div>
 
           <!-- Team: more people as it grows -->
-          <div v-else-if="(item as Widget).kind === 'team'" class="flex h-full flex-col p-3 pr-10">
+          <div v-else-if="(item as Widget).kind === 'team'" class="flex h-full flex-col p-3 pe-10">
             <span class="mb-2 flex items-center gap-2 text-title-small"><MIcon name="groups" :size="20" />Team · {{ TEAM.filter((p) => p.s === 'online').length }} online</span>
             <div class="flex flex-wrap gap-3">
               <div v-for="p in TEAM" :key="p.n" class="flex items-center gap-2">
                 <span class="relative">
                   <MAvatar :name="p.n" :size="32" />
-                  <span class="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-surface-container-high" :class="p.s === 'online' ? 'bg-success' : p.s === 'away' ? 'bg-tertiary' : 'bg-outline'" />
+                  <span class="absolute -bottom-0.5 -end-0.5 size-3 rounded-full border-2 border-surface-container-high" :class="p.s === 'online' ? 'bg-success' : p.s === 'away' ? 'bg-tertiary' : 'bg-outline'" />
                 </span>
                 <span class="hidden text-body-small @[22rem]:inline">{{ p.n.split(' ')[0] }}</span>
               </div>

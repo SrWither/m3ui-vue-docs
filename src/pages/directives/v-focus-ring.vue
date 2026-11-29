@@ -140,7 +140,7 @@ import { vFocusRing } from '@m3ui-vue/m3ui-vue'`"
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>It's an outline, so it follows the element's rounded corners and takes no space in the layout</li>

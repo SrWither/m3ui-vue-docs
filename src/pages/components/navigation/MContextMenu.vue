@@ -69,7 +69,7 @@ const contextMenuSlots: SlotDef[] = [
           <div
             class="flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10"
           >
-            <MIcon name="mouse" :size="20" class="mr-2" />
+            <MIcon name="mouse" :size="20" class="me-2" />
             Right-click anywhere in this area
           </div>
         </template>
@@ -129,7 +129,7 @@ const contextMenuSlots: SlotDef[] = [
           <div
             class="flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10"
           >
-            <MIcon name="mouse" :size="20" class="mr-2" />
+            <MIcon name="mouse" :size="20" class="me-2" />
             Right-click anywhere in this area
           </div>
         </template>
@@ -167,7 +167,7 @@ const contextMenuSlots: SlotDef[] = [
           <div
             class="flex w-full cursor-default items-center justify-center rounded-lg border-2 border-dashed border-outline-variant p-8 text-body-medium text-on-surface-variant transition-colors hover:border-primary hover:bg-primary-container/10"
           >
-            <MIcon name="mouse" :size="20" class="mr-2" />
+            <MIcon name="mouse" :size="20" class="me-2" />
             Right-click anywhere in this area
           </div>
         </template>

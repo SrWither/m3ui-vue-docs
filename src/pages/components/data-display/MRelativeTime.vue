@@ -170,21 +170,21 @@ const event = { startsAt: new Date(Date.now() + 2 * 3_600_000) } // in 2 hours`"
 <MRelativeTime :value=&quot;value&quot; locale=&quot;ar-EG&quot; />`"
     >
       <div class="w-full overflow-x-auto">
-        <table class="w-full text-left text-body-medium">
+        <table class="w-full text-start text-body-medium">
           <thead>
             <tr class="text-label-large text-on-surface-variant">
-              <th class="py-2 pr-6 font-medium">Locale</th>
-              <th class="py-2 pr-6 font-medium">5 min ago</th>
-              <th class="py-2 pr-6 font-medium">1 day ago</th>
+              <th class="py-2 pe-6 font-medium">Locale</th>
+              <th class="py-2 pe-6 font-medium">5 min ago</th>
+              <th class="py-2 pe-6 font-medium">1 day ago</th>
               <th class="py-2 font-medium">In 3 days</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-outline-variant">
             <tr v-for="l in locales" :key="l.tag">
-              <td class="py-2 pr-6 text-on-surface-variant">
+              <td class="py-2 pe-6 text-on-surface-variant">
                 {{ l.name }} <span class="font-mono text-body-small">{{ l.tag }}</span>
               </td>
-              <td v-for="(v, i) in localeSamples" :key="i" class="py-2 pr-6 text-on-surface">
+              <td v-for="(v, i) in localeSamples" :key="i" class="py-2 pe-6 text-on-surface">
                 <MRelativeTime :value="v" :locale="l.tag" />
               </td>
             </tr>

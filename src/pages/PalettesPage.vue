@@ -292,7 +292,7 @@ const allTokens = [
       >
         <button
           type="button"
-          class="flex w-full cursor-pointer items-center gap-3 p-3 text-left"
+          class="flex w-full cursor-pointer items-center gap-3 p-3 text-start"
           @click="set(p.id)"
         >
           <span
@@ -308,7 +308,7 @@ const allTokens = [
         <!-- Copy CSS button -->
         <button
           type="button"
-          class="absolute right-2 top-2 flex items-center gap-1 rounded-lg bg-surface-container-high px-1.5 py-1 text-label-small text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100 hover:text-primary"
+          class="absolute end-2 top-2 flex items-center gap-1 rounded-lg bg-surface-container-high px-1.5 py-1 text-label-small text-on-surface-variant opacity-0 transition-opacity group-hover:opacity-100 hover:text-primary"
           :title="`Copy CSS for ${p.label}`"
           @click.stop="copyPaletteCSS(p.id)"
         >
@@ -584,7 +584,7 @@ const allTokens = [
       />
     </div>
 
-    <MCard class="mb-6 border-l-4 border-l-primary p-5">
+    <MCard class="mb-6 border-s-4 border-s-primary p-5">
       <p class="text-body-medium text-on-surface-variant">
         <strong class="text-on-surface">Tip:</strong> The palette ID in
         <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">[data-palette='brand']</code>

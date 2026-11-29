@@ -208,7 +208,7 @@ function logBarAction(action: string) {
         </MBar>
 
         <div class="flex h-56 bg-surface">
-          <div class="w-40 shrink-0 space-y-1 border-r border-outline-variant bg-surface-container-low p-3">
+          <div class="w-40 shrink-0 space-y-1 border-e border-outline-variant bg-surface-container-low p-3">
             <div class="flex items-center gap-2 rounded-lg bg-secondary-container px-2 py-1.5 text-label-medium text-on-secondary-container">
               <MIcon name="dashboard" :size="16" /> Dashboard
             </div>

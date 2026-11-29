@@ -155,7 +155,7 @@ const content = ref('<p>Hello <strong>world</strong>!</p>')`"
     <h3 class="mb-3 mt-6 text-title-large font-medium">Types</h3>
     <TypesTable :types="richTextTypes" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Peer Dependencies</p>
       <pre class="rounded-lg bg-surface-container p-3 text-body-small"><code>@tiptap/vue-3  @tiptap/starter-kit  @tiptap/extension-underline
 @tiptap/extension-text-align  @tiptap/extension-link

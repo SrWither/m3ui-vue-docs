@@ -144,7 +144,7 @@ const go = (step: number) => { index.value = (index.value + step + photos.length
     <h3 class="mb-3 mt-6 text-title-large font-medium">Value</h3>
     <TypesTable :types="types" />
 
-    <MCard class="mt-4 overflow-hidden border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 overflow-hidden border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Details</p>
       <ul class="list-inside list-disc space-y-1 text-body-medium text-on-surface-variant">
         <li>It sets the element's <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">touch-action</code> from the directions you listen to: only left/right → <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">pan-y</code> (the page still scrolls vertically over it), only up/down → <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">pan-x</code>, both → <code class="rounded bg-surface-container px-1.5 py-0.5 text-body-small">none</code> (nothing scrolls from it)</li>

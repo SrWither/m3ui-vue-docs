@@ -123,7 +123,7 @@ const customRowsCode = `<MTransferList v-model="reviewers" :items="people" sourc
       <div class="relative">
         <MAvatar :name="item.label" />
         <span
-          class="absolute right-0 bottom-0 h-3 w-3 rounded-full ring-2 ring-surface-container-low"
+          class="absolute end-0 bottom-0 h-3 w-3 rounded-full ring-2 ring-surface-container-low"
           :class="item.online ? 'bg-success' : 'bg-outline'"
         />
       </div>
@@ -256,7 +256,7 @@ const team = ref(['ana', 'luis'])`"
             {{ team.length ? `${teamNames.join(', ')} (${team.length})` : 'No one on the team yet' }}
           </span>
           <span v-if="savedTeam" class="text-label-medium text-on-surface-variant">Saved at {{ savedTeam }}</span>
-          <MButton icon="save" class="ml-auto" :disabled="!team.length" @click="saveTeam">Save team</MButton>
+          <MButton icon="save" class="ms-auto" :disabled="!team.length" @click="saveTeam">Save team</MButton>
         </div>
       </div>
     </ComponentDemo>
@@ -349,7 +349,7 @@ const team = ref(['ana', 'luis'])`"
             <div class="relative">
               <MAvatar :name="item.label" />
               <span
-                class="absolute right-0 bottom-0 h-3 w-3 rounded-full ring-2 ring-surface-container-low"
+                class="absolute end-0 bottom-0 h-3 w-3 rounded-full ring-2 ring-surface-container-low"
                 :class="item.online ? 'bg-success' : 'bg-outline'"
               />
             </div>

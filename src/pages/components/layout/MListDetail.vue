@@ -163,7 +163,7 @@ const currentSection = computed(() => sections.find((s) => s.id === section.valu
             </div>
           </template>
           <template #detail="{ twoPane, back }">
-            <div v-if="mail" class="@container flex flex-col bg-surface-container-lowest" :class="twoPane ? 'my-2 mr-2 min-h-[calc(100%-1rem)] rounded-2xl' : 'min-h-full'">
+            <div v-if="mail" class="@container flex flex-col bg-surface-container-lowest" :class="twoPane ? 'my-2 me-2 min-h-[calc(100%-1rem)] rounded-2xl' : 'min-h-full'">
               <div class="flex h-16 shrink-0 items-center gap-1 px-1">
                 <MIconButton v-if="!twoPane" icon="arrow_back" label="Back" @click="back" />
                 <span class="flex-1" />
@@ -231,8 +231,8 @@ const currentSection = computed(() => sections.find((s) => s.id === section.valu
             </div>
           </template>
           <template #detail="{ twoPane, back }">
-            <div class="h-full py-2" :class="twoPane ? 'border-l border-outline-variant' : ''">
-              <div class="flex items-center gap-2 px-2 pt-1 pb-2" :class="twoPane ? 'pl-4' : ''">
+            <div class="h-full py-2" :class="twoPane ? 'border-s border-outline-variant' : ''">
+              <div class="flex items-center gap-2 px-2 pt-1 pb-2" :class="twoPane ? 'ps-4' : ''">
                 <MIconButton v-if="!twoPane" icon="arrow_back" label="Back" @click="back" />
                 <MIcon :name="currentSection.icon" class="text-primary" />
                 <span class="text-title-large text-on-surface">{{ currentSection.label }}</span>

@@ -105,7 +105,7 @@ import { formatPhone } from '@m3ui-vue/m3ui-vue'
     <PropsTable :props="props" />
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events, Slots and Helpers</h3>
-    <ul class="mb-6 list-disc space-y-1 pl-6 text-body-medium text-on-surface-variant">
+    <ul class="mb-6 list-disc space-y-1 ps-6 text-body-medium text-on-surface-variant">
       <li><code>update:modelValue</code>, <code>update:country</code>, <code>update:valid</code>: v-model, v-model:country, v-model:valid</li>
       <li><code>#flag</code>: replaces the flag emoji on the button and in the list; gets <code>{ iso2 }</code></li>
       <li><code>formatPhone(e164)</code>, <code>isValidPhone(e164)</code>, <code>parsePhone(value)</code>, <code>phoneCountries()</code>, <code>flagEmoji(iso2)</code></li>

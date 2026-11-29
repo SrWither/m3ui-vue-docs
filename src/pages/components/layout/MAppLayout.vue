@@ -61,7 +61,7 @@ const appLayoutSlots: SlotDef[] = [
         <MCard variant="outlined" class="h-72 overflow-hidden">
           <MAppLayout height="100%">
             <template #drawer>
-              <MBox surface="container-low" padding="sm" class="h-full w-48 border-r border-outline-variant">
+              <MBox surface="container-low" padding="sm" class="h-full w-48 border-e border-outline-variant">
                 <MText variant="title-small" weight="medium" class="mb-3">Drawer</MText>
                 <MStack gap="xs">
                   <MBox surface="secondary-container" padding="xs" rounded="md">
@@ -121,7 +121,7 @@ const appLayoutSlots: SlotDef[] = [
         <MCard variant="outlined" class="h-72 overflow-hidden">
           <MAppLayout height="100%" :drawer-right="true">
             <template #drawer>
-              <MBox surface="container-low" padding="sm" class="h-full w-48 border-l border-outline-variant">
+              <MBox surface="container-low" padding="sm" class="h-full w-48 border-s border-outline-variant">
                 <MText variant="title-small" weight="medium" class="mb-3">Drawer</MText>
                 <MStack gap="xs">
                   <MBox surface="secondary-container" padding="xs" rounded="md">

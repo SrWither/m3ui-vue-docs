@@ -204,7 +204,7 @@ const locked = ref(false)
       :code="`<MDragDropList v-model=&quot;tracks&quot; handle>
   <template #default=&quot;{ item, index }&quot;>
     <div class=&quot;flex items-center gap-4&quot;>
-      <span class=&quot;w-4 text-right text-on-surface-variant&quot;>{{ index + 1 }}</span>
+      <span class=&quot;w-4 text-end text-on-surface-variant&quot;>{{ index + 1 }}</span>
       <div class=&quot;flex h-10 w-10 items-center justify-center rounded-md&quot; :class=&quot;item.hue&quot;>
         <MIcon name=&quot;music_note&quot; />
       </div>
@@ -226,7 +226,7 @@ const locked = ref(false)
         <MDragDropList v-model="tracks" handle class="pb-2">
           <template #default="{ item, index }">
             <div class="flex items-center gap-4">
-              <span class="w-4 text-right text-label-large text-on-surface-variant">{{ index + 1 }}</span>
+              <span class="w-4 text-end text-label-large text-on-surface-variant">{{ index + 1 }}</span>
               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md" :class="item.hue">
                 <MIcon name="music_note" />
               </div>
@@ -315,7 +315,7 @@ const locked = ref(false)
                   {{ index + 1 }}
                 </span>
                 <span :class="index === 0 ? 'font-medium' : ''">{{ item.name }}</span>
-                <MIcon v-if="index === 0" name="emoji_events" :size="20" class="ml-auto text-[#d4a72c]" />
+                <MIcon v-if="index === 0" name="emoji_events" :size="20" class="ms-auto text-[#d4a72c]" />
               </div>
             </template>
           </MDragDropList>
@@ -369,7 +369,7 @@ const locked = ref(false)
                 <p class="min-w-0 flex-1 text-title-medium text-on-surface">{{ item.title }}</p>
                 <span
                   v-bind="handleProps"
-                  class="-mt-1 -mr-1 flex rounded-full p-1 text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
+                  class="-mt-1 -me-1 flex rounded-full p-1 text-on-surface-variant outline-none hover:bg-on-surface/8 focus-visible:ring-2 focus-visible:ring-secondary"
                 >
                   <MIcon name="drag_indicator" />
                 </span>
@@ -377,7 +377,7 @@ const locked = ref(false)
               <p class="mt-0.5 text-body-medium text-on-surface-variant">{{ item.desc }}</p>
               <div class="mt-3 flex flex-wrap items-center gap-2">
                 <MChip v-for="tag in item.tags" :key="tag">{{ tag }}</MChip>
-                <MAvatar :name="item.owner" :size="28" class="ml-auto" />
+                <MAvatar :name="item.owner" :size="28" class="ms-auto" />
               </div>
             </div>
           </div>
@@ -391,7 +391,7 @@ const locked = ref(false)
       :code="`<MDragDropList v-model=&quot;pinned&quot; bare class=&quot;gap-2&quot;>
   <template #default=&quot;{ item, dragging }&quot;>
     <div
-      class=&quot;flex items-center gap-3 rounded-full py-2 pr-4 pl-2&quot;
+      class=&quot;flex items-center gap-3 rounded-full py-2 pe-4 pl-2&quot;
       :class=&quot;dragging ? 'bg-secondary-container' : 'bg-surface-container-high'&quot;
     >
       <MAvatar :name=&quot;item.name&quot; :size=&quot;32&quot; />
@@ -404,7 +404,7 @@ const locked = ref(false)
       <MDragDropList v-model="pinned" bare class="mx-auto w-full max-w-xs gap-2">
         <template #default="{ item, dragging }">
           <div
-            class="flex items-center gap-3 rounded-full py-2 pr-4 pl-2 transition-colors duration-150"
+            class="flex items-center gap-3 rounded-full py-2 pe-4 ps-2 transition-colors duration-150"
             :class="dragging ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high text-on-surface'"
           >
             <MAvatar :name="item.name" :size="32" />

@@ -198,7 +198,7 @@ function toggleLayer(id: string) {
                     v-for="item in ['New file', 'New folder', 'Upload']"
                     :key="item"
                     type="button"
-                    class="cursor-pointer px-4 py-2.5 text-left text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
+                    class="cursor-pointer px-4 py-2.5 text-start text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
                     @click="close()"
                   >
                     {{ item }}
@@ -226,10 +226,10 @@ function toggleLayer(id: string) {
     >
       <div class="flex w-full flex-col gap-6">
         <div>
-          <div class="flex h-16 items-center pl-8">
+          <div class="flex h-16 items-center ps-8">
             <MFab icon="layers" direction="right" color="surface" size="small">
               <template #content>
-                <div class="ml-3 flex items-center gap-3">
+                <div class="ms-3 flex items-center gap-3">
                   <button
                     v-for="layer in mapLayers"
                     :key="layer.id"
@@ -245,16 +245,16 @@ function toggleLayer(id: string) {
               </template>
             </MFab>
           </div>
-          <p class="mt-2 pl-8 text-body-small text-on-surface-variant">
+          <p class="mt-2 ps-8 text-body-small text-on-surface-variant">
             Base layer: <strong class="text-on-surface">{{ mapLayers.find(l => l.id === activeLayer)?.label }}</strong>
           </p>
         </div>
 
         <div>
-          <div class="flex h-16 items-center pl-8">
+          <div class="flex h-16 items-center ps-8">
             <MFab icon="stacks" direction="right" color="surface" size="small" :persistent="true">
               <template #content>
-                <div class="ml-3 flex items-center gap-3">
+                <div class="ms-3 flex items-center gap-3">
                   <button
                     v-for="layer in mapLayers"
                     :key="layer.id"
@@ -270,7 +270,7 @@ function toggleLayer(id: string) {
               </template>
             </MFab>
           </div>
-          <p class="mt-2 pl-8 text-body-small text-on-surface-variant">
+          <p class="mt-2 ps-8 text-body-small text-on-surface-variant">
             Overlays: <strong class="text-on-surface">{{ activeLayers.map(id => mapLayers.find(l => l.id === id)?.label).join(', ') || 'None' }}</strong>
           </p>
         </div>

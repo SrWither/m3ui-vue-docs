@@ -73,7 +73,7 @@ function onSignatureEnd(dataUrl: string) {
     <h3 class="mb-3 mt-6 text-title-large font-medium">Events</h3>
     <EventsTable :events="signaturePadEvents" />
 
-    <MCard class="mt-4 border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Exposed (via template ref)</p>
       <pre class="overflow-x-auto rounded-lg bg-surface-container p-3 text-body-small"><code>clear()                          — Erases every stroke
 undo()                           — Removes only the last stroke

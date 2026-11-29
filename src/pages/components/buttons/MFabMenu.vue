@@ -247,7 +247,7 @@ function noteMenuItems(note: Note): FabMenuItem[] {
       size=&quot;small&quot;
       color=&quot;surface&quot;
       :items=&quot;noteMenuItems(note)&quot;
-      class=&quot;absolute right-3 bottom-3&quot;
+      class=&quot;absolute end-3 bottom-3&quot;
     />
   </MCard>
 </template>
@@ -298,7 +298,7 @@ function noteMenuItems(note) {
             size="small"
             color="surface"
             :items="noteMenuItems(note)"
-            class="absolute right-3 bottom-3"
+            class="absolute end-3 bottom-3"
           />
         </MCard>
       </div>

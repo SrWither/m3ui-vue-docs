@@ -170,7 +170,7 @@ function create({ resourceId, start, end }) {
         <MResourceTimeline v-model:events="bookings" :resources="tables" :px-per-day="1200" :snap="30" :start="at(0, '11:00')" class="h-[360px] border border-outline-variant">
           <template #event="{ event }">
             <span class="truncate text-label-large">{{ event.title }}</span>
-            <span class="ml-auto shrink-0 text-label-small opacity-80">{{ event.subtitle }}</span>
+            <span class="ms-auto shrink-0 text-label-small opacity-80">{{ event.subtitle }}</span>
           </template>
         </MResourceTimeline>
       </div>

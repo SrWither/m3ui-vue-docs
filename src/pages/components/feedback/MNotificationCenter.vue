@@ -80,7 +80,7 @@ const inbox = ref([
         <div class="flex items-center gap-2">
           <span class="relative">
             <MIconButton icon="notifications" label="Notifications" variant="tonal" @click="open = !open" />
-            <span v-if="unread" class="pointer-events-none absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-error px-1 text-label-small text-on-error">{{ unread }}</span>
+            <span v-if="unread" class="pointer-events-none absolute -end-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-error px-1 text-label-small text-on-error">{{ unread }}</span>
           </span>
           <span class="flex-1" />
           <MButton variant="text" icon="add_alert" @click="simulate">Simulate a new one</MButton>

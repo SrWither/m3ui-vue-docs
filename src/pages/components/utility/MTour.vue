@@ -130,7 +130,7 @@ const steps = [
           <MButton id="tour-custom-2" variant="outlined" icon="looks_two">Paso 2</MButton>
         </div>
         <MButton @click="customTourOpen = true">Iniciar tour</MButton>
-        <span class="ml-3 text-body-small text-on-surface-variant">Completado: {{ finishCount }} vez/veces</span>
+        <span class="ms-3 text-body-small text-on-surface-variant">Completado: {{ finishCount }} vez/veces</span>
         <MTour
           v-model="customTourOpen"
           :steps="customSteps"

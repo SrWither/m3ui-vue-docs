@@ -13,9 +13,9 @@ defineProps<{ slots: SlotDef[] }>()
     <table class="w-full text-body-medium">
       <thead>
         <tr class="border-b border-outline-variant bg-surface-container">
-          <th class="px-4 py-3 text-left text-label-large font-medium">Slot</th>
-          <th class="px-4 py-3 text-left text-label-large font-medium">Scope</th>
-          <th class="px-4 py-3 text-left text-label-large font-medium">Description</th>
+          <th class="px-4 py-3 text-start text-label-large font-medium">Slot</th>
+          <th class="px-4 py-3 text-start text-label-large font-medium">Scope</th>
+          <th class="px-4 py-3 text-start text-label-large font-medium">Description</th>
         </tr>
       </thead>
       <tbody>

@@ -381,7 +381,7 @@ async function refreshInbox() {
     <h3 class="mb-3 mt-6 text-title-large font-medium">Slots</h3>
     <SlotsTable :slots="pullToRefreshSlots" />
 
-    <MCard class="mt-4 border-l-4 border-l-tertiary p-5">
+    <MCard class="mt-4 border-s-4 border-s-tertiary p-5">
       <p class="mb-2 text-title-small font-medium">Exposed (via template ref)</p>
       <pre class="overflow-x-auto rounded-lg bg-surface-container p-3 text-body-small"><code>scrollEl: HTMLElement           — The element that scrolls the slot's content
 scrollTo(options: ScrollToOptions) — Scrolls it, like Element.scrollTo()</code></pre>

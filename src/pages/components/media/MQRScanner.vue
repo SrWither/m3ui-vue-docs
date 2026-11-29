@@ -56,8 +56,8 @@ const scannerEvents: EventDef[] = [
           <li v-if="!reads.length" class="text-on-surface-variant">Nothing read yet</li>
           <li v-for="(r, i) in reads" :key="i" class="truncate">
             <span class="text-label-small text-on-surface-variant">{{ r.format }}</span>
-            <a v-if="isUrl(r.rawValue)" :href="r.rawValue" target="_blank" rel="noopener" class="ml-2 text-primary underline">{{ r.rawValue }}</a>
-            <span v-else class="ml-2">{{ r.rawValue }}</span>
+            <a v-if="isUrl(r.rawValue)" :href="r.rawValue" target="_blank" rel="noopener" class="ms-2 text-primary underline">{{ r.rawValue }}</a>
+            <span v-else class="ms-2">{{ r.rawValue }}</span>
           </li>
         </ul>
       </MCard>

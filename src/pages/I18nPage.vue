@@ -108,6 +108,7 @@ import {
   jaLocale,  // Japanese
   zhLocale,  // Chinese (Simplified)
   koLocale,  // Korean
+  arLocale,  // Arabic (pair it with dir="rtl", see Right to left)
 } from '@m3ui-vue/m3ui-vue/locales'`
 
 const composableCode = `<script setup>
@@ -315,9 +316,9 @@ const fullSpanishCode = `app.use(createM3UI({
       <table class="w-full border-collapse text-body-medium">
         <thead>
           <tr class="bg-surface-container-high text-label-medium font-medium text-on-surface-variant">
-            <th class="px-4 py-3 text-left">Key</th>
-            <th class="px-4 py-3 text-left">Default</th>
-            <th class="px-4 py-3 text-left">Used by</th>
+            <th class="px-4 py-3 text-start">Key</th>
+            <th class="px-4 py-3 text-start">Default</th>
+            <th class="px-4 py-3 text-start">Used by</th>
           </tr>
         </thead>
         <tbody>

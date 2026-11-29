@@ -196,7 +196,7 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
                 <MIcon name="schedule" :size="16" />{{ card.due }}
               </span>
               <span class="flex items-center gap-1"><MIcon name="chat_bubble" :size="16" />{{ card.comments }}</span>
-              <MAvatar :name="card.owner" :size="24" class="ml-auto" />
+              <MAvatar :name="card.owner" :size="24" class="ms-auto" />
             </div>
           </template>
         </MKanban>
@@ -233,7 +233,7 @@ function onSyncMove(e: { cardId: string | number; fromColumn: string | number; t
 
       <!-- Priority: same pattern as the type menu -->
 
-      <MMenu align=&quot;right&quot; class=&quot;ml-auto&quot;>
+      <MMenu align=&quot;end&quot; class=&quot;ml-auto&quot;>
         <template #trigger>
           <button class=&quot;rounded-full bg-surface-container-highest px-1.5&quot;>{{ card.points }}</button>
         </template>
