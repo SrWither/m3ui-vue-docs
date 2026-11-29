@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MButton, MCard, MIcon, MSlider, MSwitch, MTextField, MBadge, MIconButton } from '@m3ui-vue/m3ui-vue'
+import { MButton, MCard, MIcon, MSlider, MSwitch, MTextField, MBadge, MIconButton, MProgressBar, MCircleProgressBar, MLoadingIndicator } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 import { ref } from 'vue'
 import { siteDirection, setSiteDirection } from '@/composables/useSiteDirection'
@@ -99,6 +99,8 @@ const sideCode = `<!-- start / end follow the reading direction; left / right do
     <h2 class="mb-4 text-headline-small font-medium">Side by side</h2>
     <p class="mb-3 text-body-medium text-on-surface-variant">
       The same components left to right and right to left. Drag the slider, use its arrow keys, flip the switch.
+      Linear progress fills from the start edge, as in Compose; circular indicators and the loading indicator keep
+      turning clockwise, since Compose doesn't mirror them either.
     </p>
     <div class="mb-10 grid gap-4 md:grid-cols-2">
       <MCard v-for="dir in ['ltr', 'rtl']" :key="dir" :dir="dir" class="flex flex-col gap-4 p-4">
@@ -113,6 +115,16 @@ const sideCode = `<!-- start / end follow the reading direction; left / right do
           <MIconButton icon="arrow_back" :label="dir === 'rtl' ? 'رجوع' : 'Back'" />
           <MBadge :count="3"><MIcon name="mail" /></MBadge>
           <MButton class="ms-auto" icon="arrow_forward" icon-pos="trailing">{{ dir === 'rtl' ? 'التالي' : 'Next' }}</MButton>
+        </div>
+        <MProgressBar variant="linear" :value="volume" />
+        <MProgressBar variant="wavy" :value="volume" />
+        <MProgressBar variant="linear" indeterminate />
+        <MProgressBar variant="wavy" indeterminate />
+        <div class="flex items-center gap-4">
+          <MCircleProgressBar variant="circle" :value="volume" />
+          <MCircleProgressBar variant="wavy" :value="volume" />
+          <MCircleProgressBar variant="wavy" indeterminate />
+          <MLoadingIndicator />
         </div>
       </MCard>
     </div>
