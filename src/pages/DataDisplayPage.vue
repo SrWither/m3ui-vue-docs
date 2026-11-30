@@ -7,6 +7,7 @@ const components = [
   { name: 'MChip', description: 'Compact elements for filters, input, or actions.' },
   { name: 'MBadge', description: 'A small numeric or dot indicator overlaid on another element.' },
   { name: 'MAvatar', description: 'A circular initials avatar.' },
+  { name: 'MAvatarGroup', description: 'Overlapping avatars with presence dots and "+N", spreading out on hover.' },
   { name: 'MIcon', description: 'Renders a Material Symbols Outlined glyph by name.' },
   { name: 'MDivider', description: 'A thin separator line, horizontal or vertical, with an optional label.' },
   { name: 'MStatCard', description: 'A compact metric card with a trend indicator and loading skeleton.' },
@@ -23,9 +24,11 @@ const components = [
   { name: 'MResult', description: 'Pre-built result screens for success, errors, and HTTP status codes.' },
   { name: 'MTree', description: 'A hierarchical tree view with expand/collapse and selection.' },
   { name: 'MList', description: 'A list container with rich rows and optional section headers.' },
+  { name: 'MVirtualList', description: 'An MList that renders only the rows on screen, for thousands of items, with load-more.' },
   { name: 'MEmoji', description: 'Renders a single emoji character at a fixed size.' },
   { name: 'MEmojiButton', description: 'A single emoji button that cycles a random pool on hover.' },
   { name: 'MEmojiSelector', description: 'An emoji picker with recent emoji, skin tones and search by name in your language.' },
+  { name: 'MReactions', description: 'Emoji reaction chips with counts, quick reactions and the emoji picker.' },
   { name: 'MCarousel', description: 'The M3 carousel: multi-browse, uncontained, hero and full-screen layouts, with items that resize as you scroll.' },
   { name: 'MSimpleCarousel', description: 'A scroll-snap image carousel with fixed-width hero, multi-browse, and uncontained layouts.' },
   { name: 'MLightbox', description: 'Beta. A full-screen image viewer with swipe, zoom and drag to close, that finds your images by itself.' },
@@ -35,6 +38,7 @@ const components = [
   { name: 'MTicket', description: 'Boarding pass or event ticket with a perforated tear-off stub.' },
   { name: 'MCertificate', description: 'Printable certificate or diploma with signatures and a seal, scaled to any width.' },
   { name: 'MChatBubble', description: 'A chat message bubble with sender, avatar, and read status.' },
+  { name: 'MCommentThread', description: 'Comments with nested replies, reactions, mentions, edit and delete.' },
   { name: 'MRelativeTime', description: 'A self-updating "5 minutes ago"-style relative timestamp.' },
 ]
 </script>

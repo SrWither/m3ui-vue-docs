@@ -16,6 +16,7 @@ const groups = [
     title: 'Feedback',
     items: [
       { name: 'useToast', description: 'Programmatic, imperative toast messages — no component to mount.' },
+      { name: 'useUndo', description: 'Undo and redo with an "Undo" snackbar and Ctrl+Z; commit an action once Undo is gone.' },
       { name: 'useNotification', description: 'Programmatic notifications with squared corners, actions, and positioning.' },
       { name: 'usePageProgress', description: 'Drive the MPageProgress top bar by hand: start, set a percentage, done.' },
     ],
