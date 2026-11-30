@@ -27,6 +27,7 @@ const versions: Version[] = [
         'MNavigationDrawer side, MBadge position and MMenu align default to start/end: nothing changes left to right, and they mirror right to left',
       ],
       fixed: [
+        'Tooltips on the library\'s buttons (MWindow title bar, MRichTextEditor toolbar, collapsed MNavigationDrawer, MCodeEditor copy, map controls and more) are the M3 plain tooltip instead of the browser\'s native title box; the toolbar and copy buttons also get an accessible name',
         'A right-to-left page was shifted sideways with a horizontal scrollbar: MListDetail\'s right-to-left rule moved the whole page instead of its panes',
       ],
     },

@@ -378,7 +378,7 @@ const selected = ref('inbox')`"
 
     <ComponentDemo
       title="Collapsed Mode"
-      description="Use the collapsed prop for a compact icon-only sidebar (72px). Items show a tooltip (native title) on hover. The #toggle slot keeps the icon anchored during transitions and adds a bottom border aligned with MTopAppBar."
+      description="Use the collapsed prop for a compact icon-only sidebar (72px). Items show an M3 plain tooltip with their label on hover, beside the item toward the content. The #toggle slot keeps the icon anchored during transitions and adds a bottom border aligned with MTopAppBar."
       :code="`<MNavigationDrawer
   :model-value=&quot;true&quot;
   :modal=&quot;false&quot;
