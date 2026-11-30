@@ -214,6 +214,7 @@ const options: PropDef[] = [
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useThemeTokens</code> &rarr; <code class="font-mono text-primary">useM3ThemeTokens</code></li>
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useColorPalette</code> &rarr; <code class="font-mono text-primary">useM3ColorPalette</code></li>
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useToast</code> &rarr; <code class="font-mono text-primary">useM3Toast</code></li>
+      <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useUndo</code> &rarr; <code class="font-mono text-primary">useM3Undo</code></li>
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useNotification</code> &rarr; <code class="font-mono text-primary">useM3Notification</code></li>
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useLocale</code> &rarr; <code class="font-mono text-primary">useM3Locale</code></li>
       <li class="flex items-center gap-2 bg-surface-container-low px-4 py-2.5"><code class="font-mono text-on-surface-variant">useDevice</code> &rarr; <code class="font-mono text-primary">useM3Device</code></li>

@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.10.0',
-    date: 'Unreleased',
+    date: '2026-11-30',
     changes: {
       added: [
         'Spacing tokens: M3\'s 8dp spacing scale (space-0 to space-900) as Tailwind utilities, like p-space-200 or gap-space-100. See the new Spacing page',
@@ -27,6 +27,9 @@ const versions: Version[] = [
         'Selection mode in MList (multi-select): long press or tap an avatar to start, tap to check, long press and drag to check a range',
         'v-ripple options (layer, centered) and createM3UI({ ripple: false }) to turn the ripple off everywhere',
         'MScrollField itemHeight prop',
+        'New: MScaffold (app frame with snackbar host), MVirtualList, MCommentThread, MReactions, MAvatarGroup and useUndo',
+        'Resizable panes and a third (extra) pane in MListDetail and MSupportingPane',
+        'Table checkboxes that show on hover (checkboxes="hover") and MMenu maxHeight',
       ],
       changed: [
         'The expressive menu panel is on surface-container-low, as in M3',
@@ -40,6 +43,7 @@ const versions: Version[] = [
         'Flyout submenus of an expressive menu looked standard; they now get its rounded corners and gap groups',
         'A tall menu opened below its trigger and scrolled even when it fit above; it now opens on the side where it fits',
         'Plain menu items had no pressed or focused state layer',
+        'Table selection checkboxes sat a little above the middle of their rows',
       ],
     },
   },
