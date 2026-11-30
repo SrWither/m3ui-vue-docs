@@ -8,6 +8,20 @@ import type { PropDef } from '@/components/PropsTable.vue'
 
 const progressVal = ref(50)
 const progressWavy = ref(50)
+// Indeterminate until "loaded": a download that first has to find out its size
+const loading = ref<number | undefined>(undefined)
+let loadTimer = 0
+function restartLoad() {
+  clearInterval(loadTimer)
+  loading.value = undefined
+  setTimeout(() => {
+    loading.value = 20
+    loadTimer = window.setInterval(() => {
+      loading.value = Math.min(100, (loading.value ?? 0) + 8)
+      if (loading.value >= 100) clearInterval(loadTimer)
+    }, 400)
+  }, 2200)
+}
 
 const progressProps: PropDef[] = [
   { name: 'value', type: 'number', description: 'Progress 0–100 (omit for indeterminate)' },
@@ -24,7 +38,8 @@ const progressProps: PropDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MProgressBar</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A linear progress indicator — determinate, indeterminate, or the M3 Expressive wavy variant.
+      A linear progress indicator — determinate, indeterminate, or the M3 Expressive wavy variant. The wavy one
+      switches smoothly from indeterminate to a value: the moving lines run off the track, then the bar grows into it.
     </p>
 
     <ComponentDemo
@@ -79,6 +94,21 @@ const progress = ref(50)`"
             <MButton variant="text" @click="progressWavy = 0">Reset</MButton>
           </div>
         </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="From indeterminate to a value"
+      description="Start indeterminate (no value) and set a value once you know it. The wavy bar lets the lines on the track run off it, faster and faster, then grows from the empty track into the value."
+      :code="`<MProgressBar variant=&quot;wavy&quot; :value=&quot;progress&quot; />`"
+      :script="`import { MProgressBar } from '@m3ui-vue/m3ui-vue'
+
+// undefined while the size is unknown, then a number
+const progress = ref<number | undefined>()`"
+    >
+      <div class="w-full space-y-4">
+        <MProgressBar variant="wavy" :value="loading" :label="loading === undefined ? 'Preparing…' : `${loading}%`" />
+        <MButton variant="tonal" icon="replay" @click="restartLoad">Start a download</MButton>
       </div>
     </ComponentDemo>
 

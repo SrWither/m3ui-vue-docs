@@ -9,6 +9,23 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const circleVal = ref(40)
+// Indeterminate until the size is known, then counting up
+const fetching = ref(true)
+const fetched = ref(0)
+let fetchTimer = 0
+function restartFetch() {
+  clearInterval(fetchTimer)
+  fetching.value = true
+  fetched.value = 0
+  setTimeout(() => {
+    fetched.value = 35
+    fetching.value = false
+    fetchTimer = window.setInterval(() => {
+      fetched.value = Math.min(100, fetched.value + 10)
+      if (fetched.value >= 100) clearInterval(fetchTimer)
+    }, 500)
+  }, 1800)
+}
 
 // Play Store download demo
 type DlPhase = 'idle' | 'downloading' | 'installing' | 'installed'
@@ -60,7 +77,8 @@ const circleProgressSlots: SlotDef[] = [
     <h1 class="mb-2 text-headline-large font-medium">MCircleProgressBar</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A circular progress indicator — a smooth arc, or the M3 Expressive wavy ring that fades between a
-      circle and a bumpy wave near the extremes.
+      circle and a bumpy wave near the extremes. The wavy ring goes from indeterminate to a value smoothly: it
+      rotates forward to line up with the start of the track while the arc eases into the value.
     </p>
 
     <ComponentDemo
@@ -121,6 +139,17 @@ const circleProgressSlots: SlotDef[] = [
         <MCircleProgressBar indeterminate color="secondary" />
         <MCircleProgressBar indeterminate color="tertiary" :size="64" />
         <MCircleProgressBar indeterminate color="error" :size="96" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="From indeterminate to a value"
+      description="Turn indeterminate off once the value is known: the spinning arc rotates forward into place and eases into the value instead of jumping."
+      :code="`<MCircleProgressBar :indeterminate=&quot;!sizeKnown&quot; :value=&quot;progress&quot; />`"
+    >
+      <div class="flex items-center gap-6">
+        <MCircleProgressBar :indeterminate="fetching" :value="fetched" />
+        <MButton variant="tonal" icon="replay" @click="restartFetch">Start</MButton>
       </div>
     </ComponentDemo>
 

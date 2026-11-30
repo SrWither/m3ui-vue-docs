@@ -25,7 +25,8 @@ const scrollFieldProps: PropDef[] = [
   { name: 'count', type: 'number', description: 'Number of items; the wheel wraps around after the last one' },
   { name: 'label', type: 'string', description: 'Accessible name. Include the range when it isn\'t obvious, since the wheel wraps' },
   { name: 'format', type: '(index: number) => string', default: 'two-digit index', description: 'Text for each item, also what screen readers announce' },
-  { name: 'height', type: 'number', default: '200', description: 'Height in px; three items fit in the default' },
+  { name: 'height', type: 'number', default: '120', description: 'Height in px. The default shows the selected item with its neighbors cut off; a taller field shows more items' },
+  { name: 'itemHeight', type: 'number', default: '52', description: 'Distance between the centers of adjacent items in px; the default leaves a 16px gap between them (200 / 3 gives the spacing before 1.10)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the field' },
 ]
 

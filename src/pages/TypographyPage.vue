@@ -193,9 +193,10 @@ document.documentElement.style.removeProperty('--font-sans')`
     <!-- Type scale -->
     <h2 class="mb-4 text-headline-small font-medium">Type Scale</h2>
     <p class="mb-4 text-body-medium text-on-surface-variant">
-      The full M3 type scale is available as Tailwind utilities (size / line height in px). Each style also has
-      an emphasized version from Material 3 Expressive (<code>text-title-large-emphasized</code> and so on): the
-      same size, heavier (medium or bold) and with its own letter spacing, for the text that should stand out.
+      The full M3 type scale is available as Tailwind utilities (size / line height in px), each with M3's letter
+      spacing (tracking: −0.25px for display large, 0.5px for body large and the small labels, and so on). Each
+      style also has an emphasized version from Material 3 Expressive (<code>text-title-large-emphasized</code>
+      and so on): the same size and spacing, heavier (medium or bold), for the text that should stand out.
     </p>
     <MSegmentedButton v-model="typeStyle" :options="typeScaleOptions" density="compact" class="mb-4" />
     <MCard class="overflow-hidden">
