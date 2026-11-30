@@ -28,6 +28,15 @@ export const examples: ExampleApp[] = [
     component: () => import('./desktop/DesktopExample.vue'),
   },
   {
+    id: 'clock',
+    title: 'Clock',
+    description:
+      'Material 3 Expressive\'s classic showcase: alarms with repeat days and Undo, a world clock with Pixel-style dials, a timer on scroll wheels with a wavy progress ring, and a stopwatch whose shape turns and morphs. Rings with a chime made live. Phone first.',
+    icon: 'alarm',
+    uses: ['MScaffold', 'MShape', 'MScrollField', 'MCircleProgressBar', 'MToggleButton', 'MButtonGroup', 'MTimePickerModal', 'MShortNavigationBar', 'useUndo'],
+    component: () => import('./clock/ClockExample.vue'),
+  },
+  {
     id: 'chat',
     title: 'Chat',
     description:
