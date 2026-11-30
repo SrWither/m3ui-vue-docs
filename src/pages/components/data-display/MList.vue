@@ -20,10 +20,15 @@ const listProps: PropDef[] = [
   { name: 'selectable', type: 'boolean', default: 'false', description: 'Enable single-item selection — items compare their value prop against selected. The list becomes a listbox of options for the keyboard and screen readers: one Tab stop, the arrows, Home and End move between items, Enter and Space select' },
   { name: 'selected', type: 'string | number | null', description: 'Currently selected item value (v-model:selected)' },
   { name: 'lines', type: '1 | 2 | 3', description: "Default line count for child items that don't set their own lines prop" },
+  { name: 'multiSelect', type: 'boolean', default: 'false', description: "Multi-selection with M3's selection mode: a long press on an item (or a tap on its leading avatar or icon) starts it, then taps check and uncheck items, and a long press dragged across items checks them all. Unchecking the last item or Escape leaves it. Space checks the focused item from the keyboard. Items need a value" },
+  { name: 'checked', type: '(string | number)[]', description: "With multiSelect: the checked items' values (v-model:checked)" },
+  { name: 'selectionMode', type: 'boolean', description: 'With multiSelect: whether the list is selecting (v-model:selection-mode). Leave it unset and the list manages it; bind it to show a selection toolbar, or set it true to keep the list selecting' },
 ]
 
 const listEvents: EventDef[] = [
   { name: 'update:selected', payload: 'string | number | null', description: 'Fires when a selectable item is clicked (via v-model:selected)' },
+  { name: 'update:checked', payload: '(string | number)[]', description: "With multiSelect: the checked items' values" },
+  { name: 'update:selectionMode', payload: 'boolean', description: 'With multiSelect: entering or leaving selection mode' },
 ]
 
 const listSlots: SlotDef[] = [
@@ -65,7 +70,7 @@ const listItemEvents: EventDef[] = [
 const listItemSlots: SlotDef[] = [
   { name: '#default', description: 'Custom content replacing the title/subtitle/description text block' },
   { name: '#overline', description: 'Custom overline content, replacing the overline prop' },
-  { name: '#leading', description: 'Custom leading element, replacing the icon/avatar/image/icon-container' },
+  { name: '#leading', scope: '{ checked, selecting }', description: 'Custom leading element, replacing the icon/avatar/image/icon-container. In a multiSelect list, checked and selecting let it show its own checked look (the built-in leading elements turn into a check), and a tap on it starts selecting' },
   { name: '#trailing', description: 'Custom trailing element, replacing the icon/text/switch/checkbox. On an expandable item it sits before the expand icon, and its controls don\'t open or close the item. Pressing a control inside a row (here or in #leading) lights up only the control, not the row' },
   { name: '#children', description: 'Nested content revealed when expandable is set and the item is expanded' },
 ]
@@ -89,6 +94,17 @@ const listSubheaderSlots: SlotDef[] = [
 ]
 
 const listSelected = ref<string | number | null>('inbox')
+// Multi-select demo
+const photos = [
+  { id: 'p1', name: 'Beach sunset', size: '4.2 MB', who: 'Ana' },
+  { id: 'p2', name: 'Mountain trail', size: '3.1 MB', who: 'Luis' },
+  { id: 'p3', name: 'City at night', size: '5.6 MB', who: 'Marta' },
+  { id: 'p4', name: 'Forest lake', size: '2.8 MB', who: 'Sofía' },
+  { id: 'p5', name: 'Desert road', size: '3.9 MB', who: 'Pablo' },
+]
+const checkedPhotos = ref<(string | number)[]>([])
+const selectingPhotos = ref(false)
+const openedPhoto = ref('')
 const darkMode = ref(false)
 const notifications = ref(true)
 const autoUpdate = ref(false)
@@ -127,6 +143,45 @@ const cutout = ref(true)
           </MList>
         </MCard>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Selection mode"
+      description="multi-select: long-press an item (or tap its avatar) to start selecting, then tap to add or remove items. Long-press and drag across items to check them all at once. With a mouse, hold the button down. A tap opens an item until you're selecting; Space checks one from the keyboard, Escape clears."
+      :code="`<MList v-model:checked=&quot;checked&quot; v-model:selection-mode=&quot;selecting&quot; multi-select>
+  <MListItem
+    v-for=&quot;p in photos&quot;
+    :key=&quot;p.id&quot;
+    :value=&quot;p.id&quot;
+    :title=&quot;p.name&quot;
+    :subtitle=&quot;p.size&quot;
+    :avatar-name=&quot;p.who&quot;
+    @click=&quot;open(p)&quot;
+  />
+</MList>`"
+    >
+      <MCard variant="outlined" class="w-full max-w-md overflow-hidden">
+        <div class="flex h-14 items-center gap-2 px-2 transition-colors" :class="selectingPhotos ? 'bg-secondary-container text-on-secondary-container' : ''">
+          <template v-if="selectingPhotos">
+            <MIconButton icon="close" label="Clear" @click="checkedPhotos = []; selectingPhotos = false" />
+            <span class="flex-1 text-title-medium">{{ checkedPhotos.length }} selected</span>
+            <MIconButton icon="share" label="Share" />
+            <MIconButton icon="delete" label="Delete" />
+          </template>
+          <span v-else class="px-2 text-title-medium">{{ openedPhoto ? `Opened: ${openedPhoto}` : 'Photos' }}</span>
+        </div>
+        <MList v-model:checked="checkedPhotos" v-model:selection-mode="selectingPhotos" multi-select class="select-none">
+          <MListItem
+            v-for="p in photos"
+            :key="p.id"
+            :value="p.id"
+            :title="p.name"
+            :subtitle="p.size"
+            :avatar-name="p.who"
+            @click="openedPhoto = p.name"
+          />
+        </MList>
+      </MCard>
     </ComponentDemo>
 
     <ComponentDemo

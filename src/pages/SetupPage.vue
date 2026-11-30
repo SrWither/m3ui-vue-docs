@@ -64,6 +64,8 @@ app.use(createM3UI({ palette: 'teal' })) // optional — sets initial palette
 // several apps on one domain under different paths (example.com/admin, example.com/shop)?
 // give each its own prefix so they don't share the stored theme and palette:
 // app.use(createM3UI({ palette: 'teal', storagePrefix: 'admin' }))
+// no press ripple anywhere (the state layer stays):
+// app.use(createM3UI({ ripple: false }))
 app.mount('#app')`
 
 const agentsCode = `UI components come from @m3ui-vue/m3ui-vue. Before using one, read its API in

@@ -62,7 +62,7 @@ const cardSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Clickable"
-      description="Cards with hover/press elevation (varies by variant, per M3 — elevated reaches a higher elevation than filled/outlined) plus an M3 state layer (8% hover / 12% pressed overlay), same as MButton/MListItem. Also Tab-focusable and activatable with Enter/Space, with a focus ring (or border color, for outlined) on keyboard focus — try tabbing to one instead of clicking."
+      description="Cards with hover/press elevation (varies by variant, per M3 — elevated reaches a higher elevation than filled/outlined) plus an M3 state layer (8% hover, 10% on keyboard focus and press), same as MButton/MListItem. Also Tab-focusable and activatable with Enter/Space, with a focus ring (or border color, for outlined) on keyboard focus — try tabbing to one instead of clicking."
       :code="`<template>
   <MCard :clickable=&quot;true&quot; class=&quot;p-6&quot;>
     Click me — I have hover feedback

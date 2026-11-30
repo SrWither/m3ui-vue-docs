@@ -37,6 +37,8 @@ const types: TypeDef[] = [
     fields: [
       { name: 'disabled', type: 'boolean', description: 'No ripple while true; bind it to the element\'s disabled state' },
       { name: 'color', type: 'string', description: 'Any CSS color or token (var(--color-primary)); defaults to currentColor' },
+      { name: 'layer', type: '() => HTMLElement | null', description: 'Draw the ripple in this element instead of the host, clipped to its shape (the round layer around a checkbox, say)' },
+      { name: 'centered', type: 'boolean', description: 'Grow from the center instead of from the pointer, like a selection control' },
     ],
   },
 ]
@@ -46,9 +48,12 @@ const types: TypeDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">v-ripple</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      The Material 3 press ripple, the same one MButton, MIconButton, MFab and the other buttons use, on any
-      element of your own: cards, list rows, tiles, custom buttons. It spreads from where the pointer pressed,
-      in the element's text color unless you give it one.
+      The Material 3 press ripple, the same one the library's buttons, chips, cards, list and menu items,
+      segmented buttons and selection controls use, on any element of your own: tiles, custom buttons, rows. It
+      spreads from where the pointer pressed, in the element's text color unless you give it one. Pressing a
+      control inside the element (a button in a card) doesn't ripple the element. To turn the ripple off
+      everywhere, pass <code>ripple: false</code> to <code>createM3UI()</code> or set
+      <code>data-m3-ripple="off"</code> on <code>&lt;html&gt;</code>.
     </p>
 
     <ComponentDemo
