@@ -42,6 +42,15 @@ const sideCode = `<!-- start / end follow the reading direction; left / right do
 <MNavigationDrawer v-model="open" side="start" />   <!-- the default -->
 <MBadge position="top-end" :count="3" />            <!-- the default -->
 <MMenu align="end" />                               <!-- the default -->`
+
+const ssrCode = `// Server-side rendering: the server has no page to read the direction from
+app.use(createM3UI({ dir: 'rtl', isHydrating: () => nuxtApp.isHydrating }))
+
+// Nuxt (@m3ui-vue/nuxt): the module's dir option, or app.head.htmlAttrs.dir
+export default defineNuxtConfig({
+  modules: ['@m3ui-vue/nuxt'],
+  m3ui: { dir: 'rtl' }, // also sets dir on <html>
+})`
 </script>
 
 <template>
@@ -77,7 +86,7 @@ const sideCode = `<!-- start / end follow the reading direction; left / right do
       The library reads the direction from the page, like the browser does: put
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">dir</code> on
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">&lt;html&gt;</code>. There's no
-      option to pass: menus, dialogs and drawers are rendered at the end of the body, so they pick it up from there.
+      option to pass in an app rendered in the browser (for server rendering, see below): menus, dialogs and drawers are rendered at the end of the body, so they pick it up from there.
     </p>
     <MCodeEditor :model-value="htmlCode" language="html" :readonly="true" :line-numbers="false" min-height="40px" class="mb-4" />
     <p class="mb-3 text-body-medium text-on-surface-variant">
@@ -95,6 +104,16 @@ const sideCode = `<!-- start / end follow the reading direction; left / right do
       just what's inside it. Popups opened from there follow the page's direction, though, since they live outside it.
     </p>
     <MCodeEditor :model-value="sectionCode" language="html" :readonly="true" :line-numbers="false" min-height="40px" class="mb-10" />
+
+    <h2 class="mb-4 text-headline-small font-medium">Server-side rendering</h2>
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      Layout mirrors through CSS, so server-rendered HTML is right from the start. What a component decides by the
+      direction while rendering (the edge <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MNavigationDrawer</code>
+      sits on) can't read the page on the server: pass the direction to
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">createM3UI({ dir })</code>, or it
+      renders left to right there and jumps once hydrated.
+    </p>
+    <MCodeEditor :model-value="ssrCode" language="typescript" :readonly="true" :line-numbers="false" min-height="40px" class="mb-10" />
 
     <h2 class="mb-4 text-headline-small font-medium">Side by side</h2>
     <p class="mb-3 text-body-medium text-on-surface-variant">

@@ -16,11 +16,12 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.9.0',
-    date: 'Unreleased',
+    date: '2026-11-29',
     changes: {
       added: [
         'Right-to-left support: put dir="rtl" on the page and the components mirror, from spacing and alignment to icons, sliders, switches, drawers, menus, swipes and arrow keys. Code, maps, charts and media controls stay as they are. See the new Right to left page',
         'Arabic locale (arLocale)',
+        'createM3UI({ dir }) for server-rendered right-to-left apps (Nuxt: the module\'s dir option), so a drawer doesn\'t jump sides when hydrating',
         'MIcon mirror prop, start/end values for MNavigationDrawer side, MBadge position and MMenu align, and an m3-rtl: variant in the theme',
       ],
       changed: [
