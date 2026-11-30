@@ -124,6 +124,7 @@ const options: PropDef[] = [
   { name: 'themeColor', type: 'string', description: 'Keep <meta name="theme-color"> in sync with a color role, as in createM3UI().' },
   { name: 'locale', type: "'es' | 'fr' | 'pt' | 'de' | 'ja' | 'zh' | 'ko' | 'ar' | 'auto' | Partial<M3Locale>", default: 'English', description: "A preset's language code (only that preset is bundled), your own strings, or 'auto' to follow @nuxtjs/i18n." },
   { name: 'dir', type: "'ltr' | 'rtl'", description: "The app's reading direction: 'rtl' sets dir on <html> and tells the components on the server, so a drawer renders on the right side from the start. Without it, a dir in app.head.htmlAttrs is used. Needs @m3ui-vue/m3ui-vue 1.9.0." },
+  { name: 'ripple', type: 'boolean', default: 'true', description: "false turns the press ripple off everywhere, from the server render on (data-m3-ripple=\"off\" on <html>). Needs @m3ui-vue/m3ui-vue 1.10.0 and module 0.7.0." },
   { name: 'components', type: 'boolean', default: 'true', description: 'Auto-import the components. Each one is bundled only where it is used.' },
   { name: 'composables', type: 'boolean | { prefix: string }', default: "{ prefix: 'M3' }", description: 'Auto-import the composables with this prefix (useTheme becomes useM3Theme). false to import them yourself.' },
   { name: 'css', type: 'boolean', default: 'true', description: "Add the components' own stylesheet (@m3ui-vue/m3ui-vue/styles)." },

@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.10.1',
+    date: '2026-11-30',
+    changes: {
+      fixed: [
+        'MScaffold: a bottom bar that appears later (a navigation bar shown only on phones) no longer leaves the FAB over it',
+      ],
+    },
+  },
+  {
     version: '1.10.0',
     date: '2026-11-30',
     changes: {
