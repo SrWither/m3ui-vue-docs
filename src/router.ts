@@ -199,6 +199,11 @@ const router = createRouter({
       meta: { title: 'Shapes' },
     },
     {
+      path: '/styles/spacing',
+      component: () => import('./pages/SpacingPage.vue'),
+      meta: { title: 'Spacing' },
+    },
+    {
       path: '/styles/motion',
       component: () => import('./pages/MotionPage.vue'),
       meta: { title: 'Motion' },

@@ -141,6 +141,7 @@ export const sections: DrawerSection[] = [
       { value: '/styles/colors', label: 'Colors', icon: 'format_color_fill', to: '/styles/colors' },
       { value: '/styles/typography', label: 'Typography', icon: 'text_fields', to: '/styles/typography' },
       { value: '/styles/shapes', label: 'Shapes', icon: 'rounded_corner', to: '/styles/shapes' },
+      { value: '/styles/spacing', label: 'Spacing', icon: 'straighten', to: '/styles/spacing' },
       { value: '/styles/motion', label: 'Motion', icon: 'motion_mode', to: '/styles/motion' },
       { value: '/styles/palette-builder', label: 'Palette Builder', icon: 'auto_fix_high', to: '/styles/palette-builder' },
     ],

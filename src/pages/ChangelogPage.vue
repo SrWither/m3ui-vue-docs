@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.10.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'Spacing tokens: M3\'s 8dp spacing scale (space-0 to space-900) as Tailwind utilities, like p-space-200 or gap-space-100. See the new Spacing page',
+      ],
+    },
+  },
+  {
     version: '1.9.0',
     date: '2026-11-29',
     changes: {
