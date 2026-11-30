@@ -15,14 +15,22 @@ const spProps: PropDef[] = [
   { name: 'singlePane', type: "'below' | 'sheet'", default: "'below'", description: "Where the supporting pane goes when only one pane fits: under the main one (M3's default reflow), or in a bottom sheet you open with v-model:open" },
   { name: 'open', type: 'boolean', default: 'false', description: "With singlePane='sheet': whether the sheet is open (v-model:open). Closes itself once both panes fit" },
   { name: 'sheetTitle', type: 'string', description: "With singlePane='sheet': the sheet's title" },
-  { name: 'supportingWidth', type: 'string', description: "Supporting pane width with two panes. Defaults to M3's 360px, 412px from the large width class (1200px)" },
+  { name: 'supportingWidth', type: 'string', description: "Supporting pane width with two panes. Defaults to M3's 360px, 412px from the large width class (1200px). With resizable, the width before the first resize" },
+  { name: 'showExtra', type: 'boolean', default: 'false', description: "Whether the extra pane (#extra) is open (v-model:showExtra). From 1200px it sits after the supporting pane; at 840px it takes the supporting pane's place; on one pane it takes the whole space (SupportingPaneScaffold's extra pane)" },
+  { name: 'extraWidth', type: 'string', description: "Extra pane width beside the others. Defaults to M3's 360px, 412px from 1200px" },
+  { name: 'resizable', type: 'boolean', default: 'false', description: "With two panes, a drag handle between them resizes the supporting pane (M3's pane expansion). On release it settles to the closest anchor, or the next one in the direction of a quick fling. A tap or Enter on the handle goes to the next wider anchor; arrow keys step through the anchors, Home/End jump to the ends" },
+  { name: 'anchors', type: "(number | '${number}%')[]", default: "[0, 360, 412, '50%', '100%']", description: "Supporting pane widths a resize settles to, in px or as a percentage of the space. 0 hides the supporting pane and '100%' the main one (the handle stays, to bring them back)" },
+  { name: 'resizeKey', type: 'string', description: "Remembers the resized width in localStorage under this key. Without it a resize lasts until the page reloads, which is M3's guidance for supporting panes" },
 ]
 const spEvents: EventDef[] = [
   { name: 'update:open', payload: 'boolean', description: 'Emitted when the sheet is dismissed, or closed because both panes fit again' },
+  { name: 'update:showExtra', payload: 'boolean', description: 'Emitted with false when the extra slot calls close()' },
+  { name: 'resize', payload: 'PaneAnchor', description: 'Emitted with the anchor a resize settled to' },
 ]
 const spSlots: SlotDef[] = [
   { name: 'main', scope: '{ twoPane }', description: 'The main content' },
   { name: 'supporting', scope: '{ twoPane }', description: 'Content that supports the main pane: related items, a summary, details, tools' },
+  { name: 'extra', scope: '{ twoPane, close }', description: 'Optional third pane, shown while showExtra is true. close() hides it' },
 ]
 
 // Course lesson
@@ -37,7 +45,7 @@ const lessons = [
 const lesson = ref(2)
 const progress = computed(() => Math.round((lessons.filter((l) => l.done).length / lessons.length) * 100))
 
-const lessonCode = `<MSupportingPane class="h-dvh">
+const lessonCode = `<MSupportingPane resizable class="h-dvh">
   <template #main>
     <VideoPlayer :src="lesson.video" />
     <h2>{{ lesson.title }}</h2>
@@ -95,11 +103,11 @@ const shopCode = `<MSupportingPane v-model:open="cartOpen" single-pane="sheet" s
 
     <ComponentDemo
       title="Lesson with up next"
-      description="A course player. On Desktop the lesson list sits beside the video; on Phone it flows under the lesson, and the whole page scrolls as one column. Pick a lesson to play it."
+      description="A course player. On Desktop the lesson list sits beside the video; on Phone it flows under the lesson, and the whole page scrolls as one column. Pick a lesson to play it. With resizable, drag the handle between the panes to widen the lesson list, or hide it to watch the video alone."
       :code="lessonCode"
     >
       <AdaptiveFrame height="540px" initial="desktop">
-        <MSupportingPane class="h-full p-4">
+        <MSupportingPane resizable class="h-full p-4">
           <template #main>
             <div
               class="relative mb-4 flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-tertiary"

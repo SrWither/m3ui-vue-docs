@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { MListDetail, MListItem, MIconButton, MIcon, MAvatar, MSwitch, MChip, MDivider } from '@m3ui-vue/m3ui-vue'
+import { MListDetail, MListItem, MIconButton, MIcon, MAvatar, MSwitch, MChip, MDivider, MCheckbox } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -13,14 +13,22 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 
 const ldProps: PropDef[] = [
   { name: 'showDetail', type: 'boolean', default: 'false', description: 'Whether the detail is the current destination (v-model:showDetail). With one pane it decides which pane shows; with two, both always show' },
-  { name: 'listWidth', type: 'string', description: "List pane width with two panes. Defaults to M3's 360px, 412px from the large width class (1200px)" },
+  { name: 'listWidth', type: 'string', description: "List pane width with two panes. Defaults to M3's 360px, 412px from the large width class (1200px). With resizable, the width before the first resize" },
+  { name: 'showExtra', type: 'boolean', default: 'false', description: "Whether the extra pane (#extra) is open (v-model:showExtra). From 1200px it sits beside the list and detail; at 840px it takes the list's place; on one pane it takes the whole space (ListDetailPaneScaffold's extra pane)" },
+  { name: 'extraWidth', type: 'string', description: "Extra pane width beside the others. Defaults to M3's 360px, 412px from 1200px" },
+  { name: 'resizable', type: 'boolean', default: 'false', description: "With two panes, a drag handle between them resizes the list (M3's pane expansion). On release it settles to the closest anchor, or the next one in the direction of a quick fling. A tap or Enter on the handle goes to the next wider anchor; arrow keys step through the anchors, Home/End jump to the ends" },
+  { name: 'anchors', type: "(number | '${number}%')[]", default: "[0, 360, 412, '50%', '100%']", description: "List widths a resize settles to, in px or as a percentage of the space. 0 hides the list and '100%' the detail (the handle stays, to bring them back)" },
+  { name: 'resizeKey', type: 'string', description: 'Remembers the resized width in localStorage under this key. Without it, a resize lasts until the page reloads, as M3 suggests for supporting panes' },
 ]
 const ldEvents: EventDef[] = [
   { name: 'update:showDetail', payload: 'boolean', description: 'Emitted with false when the detail slot calls back()' },
+  { name: 'update:showExtra', payload: 'boolean', description: 'Emitted with false when the extra slot calls close()' },
+  { name: 'resize', payload: 'PaneAnchor', description: 'Emitted with the anchor a resize settled to' },
 ]
 const ldSlots: SlotDef[] = [
   { name: 'list', scope: '{ twoPane }', description: 'The list pane. Scrolls on its own and keeps its scroll position while the detail is open' },
   { name: 'detail', scope: '{ twoPane, back }', description: 'The detail pane. back() returns to the list; show a back button only when !twoPane' },
+  { name: 'extra', scope: '{ twoPane, close }', description: 'Optional third pane with supplementary content (tasks, a mini calendar…), shown while showExtra is true. close() hides it' },
 ]
 
 // Inbox
@@ -40,6 +48,13 @@ const mails = [
 ]
 const selectedMail = ref<number | null>(1)
 const mailOpen = ref(false)
+const tasksOpen = ref(false)
+const tasks = ref([
+  { id: 1, text: 'Send the checkout prototypes', done: false },
+  { id: 2, text: 'Review the 2.4 release notes', done: true },
+  { id: 3, text: 'Book the airport taxi', done: false },
+  { id: 4, text: 'Reply about Saturday dinner', done: false },
+])
 const readIds = ref(new Set<number>())
 const mail = computed(() => mails.find((m) => m.id === selectedMail.value))
 function openMail(id: number) {
@@ -48,7 +63,13 @@ function openMail(id: number) {
   readIds.value = new Set(readIds.value).add(id)
 }
 
-const inboxCode = `<MListDetail v-model:show-detail="open" class="h-dvh">
+const inboxCode = `<MListDetail
+  v-model:show-detail="open"
+  v-model:show-extra="tasksOpen"
+  resizable
+  resize-key="inbox"
+  class="h-dvh"
+>
   <template #list>
     <MListItem
       v-for="m in mails"
@@ -69,6 +90,12 @@ const inboxCode = `<MListDetail v-model:show-detail="open" class="h-dvh">
       <h2>{{ mail.subject }}</h2>
     </header>
     <p>{{ mail.body }}</p>
+  </template>
+
+  <!-- A third pane: beside both from 1200px, in the list's place at 840px, alone on phones -->
+  <template #extra="{ close }">
+    <MIconButton icon="close" label="Close" @click="close" />
+    <MCheckbox v-for="t in tasks" :key="t.id" v-model="t.done" :label="t.text" />
   </template>
 </MListDetail>`
 
@@ -125,11 +152,11 @@ const currentSection = computed(() => sections.find((s) => s.id === section.valu
 
     <ComponentDemo
       title="Inbox"
-      description="A mail client. On Phone the message opens over the list with a back arrow; on Desktop the list stays on the left and the open message is highlighted. Unread mails turn read when opened."
+      description="A mail client. On Phone the message opens over the list with a back arrow; on Desktop the list stays on the left and the open message is highlighted. Unread mails turn read when opened. With resizable, drag the handle between the panes (or tap it, or focus it and use the arrow keys): it settles to 360px, 412px, half, or hides a pane. The Tasks button opens an extra pane: try it on Desktop, Tablet and Phone."
       :code="inboxCode"
     >
       <AdaptiveFrame height="560px" initial="desktop">
-        <MListDetail v-model:show-detail="mailOpen" class="h-full bg-surface-container">
+        <MListDetail v-model:show-detail="mailOpen" v-model:show-extra="tasksOpen" resizable resize-key="docs-inbox" class="h-full bg-surface-container">
           <template #list="{ twoPane }">
             <div class="flex h-full flex-col bg-surface-container">
               <div class="flex items-center gap-2 px-4 pt-4 pb-2">
@@ -167,6 +194,7 @@ const currentSection = computed(() => sections.find((s) => s.id === section.valu
               <div class="flex h-16 shrink-0 items-center gap-1 px-1">
                 <MIconButton v-if="!twoPane" icon="arrow_back" label="Back" @click="back" />
                 <span class="flex-1" />
+                <MIconButton v-model:checked="tasksOpen" icon="task_alt" label="Tasks" />
                 <MIconButton icon="archive" label="Archive" />
                 <MIconButton icon="delete" label="Delete" />
                 <MIconButton icon="more_vert" label="More" />
@@ -183,6 +211,17 @@ const currentSection = computed(() => sections.find((s) => s.id === section.valu
                   <MIconButton icon="reply" label="Reply" variant="tonal" />
                 </div>
                 <p class="whitespace-pre-line text-body-large text-on-surface">{{ mail.body }}</p>
+              </div>
+            </div>
+          </template>
+          <template #extra="{ twoPane, close }">
+            <div class="flex flex-col bg-surface-container-lowest" :class="twoPane ? 'my-2 me-2 min-h-[calc(100%-1rem)] rounded-2xl' : 'min-h-full'">
+              <div class="flex h-16 shrink-0 items-center gap-1 ps-4 pe-1">
+                <span class="flex-1 text-title-large text-on-surface">Tasks</span>
+                <MIconButton icon="close" label="Close" @click="close" />
+              </div>
+              <div class="px-2 pb-4">
+                <MCheckbox v-for="t in tasks" :key="t.id" v-model="t.done" :label="t.text" class="px-2 py-1" />
               </div>
             </div>
           </template>

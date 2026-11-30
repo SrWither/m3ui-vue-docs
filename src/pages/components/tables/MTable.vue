@@ -18,6 +18,7 @@ const tableProps: PropDef[] = [
   { name: 'emptyText', type: 'string', description: 'Text when no rows (defaults to the locale string)' },
   { name: 'rowKey', type: 'string', default: "'id'", description: 'Unique key field in each row' },
   { name: 'selectable', type: 'boolean', default: 'false', description: 'Enable row selection with checkboxes (by default only the checkbox toggles a row; clicking the row itself still emits row-click)' },
+  { name: 'checkboxes', type: "'always' | 'hover'", default: "'always'", description: "With selectable: 'hover' keeps the checkboxes out of the way when selection is a secondary action — a row's checkbox shows while the row is hovered or focused, and all of them once anything is selected. On touch screens, with no hover, they always show" },
   { name: 'selectOnRowClick', type: 'boolean', default: 'false', description: 'With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click' },
   { name: 'modelValue', type: 'Record<string, any>[]', default: '[]', description: 'Selected rows (v-model)' },
   { name: 'perPage', type: 'number', default: '10', description: 'Rows per page' },
@@ -79,6 +80,7 @@ const allUsers = Array.from({ length: 53 }, (_, i) => ({
 }))
 
 const selectedRows = ref<Record<string, any>[]>([])
+const hoverSelected = ref<Record<string, any>[]>([])
 const rowSelectedRows = ref<Record<string, any>[]>([])
 const lastClickedRow = ref('')
 
@@ -260,6 +262,23 @@ const rows = [
           <span v-if="selectedRows.length > 0">— {{ selectedRows.map(r => r.name).join(', ') }}</span>
         </p>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Checkboxes on hover"
+      description="When selecting is a secondary action, checkboxes=&quot;hover&quot; keeps them out of the way: hover a row (or tab to it) to see its checkbox. Once a row is checked, every checkbox shows. On a touch screen they always show."
+      :code="`<MTable v-model=&quot;selected&quot; :columns=&quot;columns&quot; :rows=&quot;rows&quot; selectable checkboxes=&quot;hover&quot; :searchable=&quot;false&quot; />`"
+      :script="`const selected = ref([])`"
+    >
+      <MTable
+        v-model="hoverSelected"
+        :columns="columns.slice(0, 4)"
+        :rows="rows.slice(0, 5)"
+        selectable
+        checkboxes="hover"
+        :searchable="false"
+        class="w-full"
+      />
     </ComponentDemo>
 
     <ComponentDemo

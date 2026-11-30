@@ -20,6 +20,7 @@ const dataTableProps: PropDef[] = [
   { name: 'emptyText', type: 'string', description: 'Text when no rows (defaults to the locale string)' },
   { name: 'rowKey', type: 'string', default: "'id'", description: 'Unique key field in each row' },
   { name: 'selectable', type: 'boolean', default: 'false', description: 'Enable row selection with checkboxes (by default only the checkbox toggles a row; clicking the row itself still emits row-click)' },
+  { name: 'checkboxes', type: "'always' | 'hover'", default: "'always'", description: "With selectable: 'hover' keeps the checkboxes out of the way when selection is a secondary action — a row's checkbox shows while the row is hovered or focused, and all of them once anything is selected. On touch screens, with no hover, they always show" },
   { name: 'selectOnRowClick', type: 'boolean', default: 'false', description: 'With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click' },
   { name: 'modelValue', type: 'Record<string, any>[]', default: '[]', description: 'Selected rows (v-model)' },
   { name: 'perPage', type: 'number', default: '10', description: 'Rows per page' },
