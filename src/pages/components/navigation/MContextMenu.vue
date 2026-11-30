@@ -14,6 +14,7 @@ function notifyClick(label: string) {
 
 const contextMenuProps: PropDef[] = [
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How MMenuItem's with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the panel's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch/long-press context menus." },
+  { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
   { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: "'standard' is M3's baseline menu (4dp corners). 'expressive' is M3's rounder 'vertical menu' styling (16dp corners) — combine with <MMenuDivider gap /> to split the panel into independently-rounded groups with a visible gap, instead of a plain divider line." },
 ]
 

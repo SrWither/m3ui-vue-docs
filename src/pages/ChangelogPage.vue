@@ -20,6 +20,10 @@ const versions: Version[] = [
     changes: {
       added: [
         'Spacing tokens: M3\'s 8dp spacing scale (space-0 to space-900) as Tailwind utilities, like p-space-200 or gap-space-100. See the new Spacing page',
+        'Vibrant menus: color="vibrant" on MMenu and MContextMenu, M3\'s tertiary-based menu colors',
+      ],
+      fixed: [
+        'Flyout submenus of an expressive menu looked standard; they now get its rounded corners and gap groups',
       ],
     },
   },

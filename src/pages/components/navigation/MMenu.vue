@@ -28,6 +28,12 @@ const sortOptions = [
   { value: 'date', label: 'Date modified' },
   { value: 'size', label: 'Size' },
 ]
+const vibrantView = ref('grid')
+const vibrantViews = [
+  { id: 'list', label: 'List', icon: 'view_list' },
+  { id: 'grid', label: 'Grid', icon: 'grid_view' },
+  { id: 'gallery', label: 'Gallery', icon: 'photo_library' },
+]
 const showHidden = ref(false)
 const showExtensions = ref(true)
 const showPreview = ref(true)
@@ -39,6 +45,7 @@ function toggleFilter(key: keyof typeof filters) {
 const menuProps: PropDef[] = [
   { name: 'align', type: "'start' | 'end' | 'left' | 'right'", default: "'end'", description: 'Which edge of the trigger the dropdown aligns to. start/end follow the reading direction (end is the right edge, or the left one right to left); left/right are always that edge' },
   { name: 'submenuMode', type: "'flyout' | 'push'", default: "'flyout'", description: "How items with #children behave. 'flyout' opens a side panel next to the item (desktop, mouse hover). 'push' replaces the menu's own content with the submenu plus a back header — no hover, no positioning math, works reliably with touch. Use 'push' for mobile-oriented menus." },
+  { name: 'color', type: "'standard' | 'vibrant'", default: "'standard'", description: "Color scheme. 'standard' is surface based; 'vibrant' (Compose's MenuDefaults.itemVibrantColors) is tertiary based: tertiary-container panel, selected/checked items on solid tertiary, leading icons turning tertiary on hover. More prominent, so use it sparingly." },
   { name: 'variant', type: "'standard' | 'expressive'", default: "'standard'", description: "'standard' is M3's baseline menu (4dp corners). 'expressive' is M3's rounder 'vertical menu' styling (16dp corners) — combine with <MMenuDivider gap /> to split the panel into independently-rounded groups with a visible gap, instead of a plain divider line." },
 ]
 
@@ -238,7 +245,7 @@ const menuItemSlots: SlotDef[] = [
 
     <ComponentDemo
       title="Standard vs. Expressive"
-      description="variant=&quot;expressive&quot; switches M3's baseline square-ish 4dp corners for its rounder 16dp 'vertical menu' styling. Combine with &lt;MMenuDivider gap /&gt; (instead of a plain &lt;MMenuDivider /&gt;) to split the panel into independently-rounded group boxes with a visible gap, rather than an in-line divider line."
+      description="variant=&quot;expressive&quot; switches M3's baseline square-ish 4dp corners for its rounder 16dp 'vertical menu' styling. Combine with &lt;MMenuDivider gap /&gt; (instead of a plain &lt;MMenuDivider /&gt;) to split the panel into independently-rounded group boxes with a visible gap, rather than an in-line divider line. Flyout submenus take the same variant, gap groups included (hover Share)."
       :code="`<!-- Standard (default) -->
 <MMenu>
   <template #trigger><MButton>Standard</MButton></template>
@@ -257,11 +264,20 @@ const menuItemSlots: SlotDef[] = [
   <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
 </MMenu>
 
-<!-- Expressive, split into two rounded groups -->
+<!-- Expressive, split into rounded groups; flyout submenus follow the variant -->
 <MMenu variant=&quot;expressive&quot;>
   <template #trigger><MButton>Expressive (grouped)</MButton></template>
   <MMenuItem icon=&quot;edit&quot;>Edit</MMenuItem>
-  <MMenuItem icon=&quot;content_copy&quot;>Duplicate</MMenuItem>
+  <MMenuDivider gap />
+  <MMenuItem icon=&quot;share&quot;>
+    Share
+    <template #children>
+      <MMenuItem icon=&quot;link&quot;>Copy link</MMenuItem>
+      <MMenuItem icon=&quot;mail&quot;>Email</MMenuItem>
+      <MMenuDivider gap />
+      <MMenuItem icon=&quot;qr_code&quot;>QR code</MMenuItem>
+    </template>
+  </MMenuItem>
   <MMenuDivider gap />
   <MMenuItem icon=&quot;delete&quot; danger>Delete</MMenuItem>
 </MMenu>`"
@@ -295,10 +311,72 @@ const menuItemSlots: SlotDef[] = [
         <MMenuItem icon="edit" @click="notifyClick('Edit')">Edit</MMenuItem>
         <MMenuItem icon="content_copy" @click="notifyClick('Duplicate')">Duplicate</MMenuItem>
         <MMenuDivider gap />
-        <MMenuItem icon="share" @click="notifyClick('Share')">Share</MMenuItem>
+        <MMenuItem icon="share">
+          Share
+          <template #children>
+            <MMenuItem icon="link" @click="notifyClick('Copy link')">Copy link</MMenuItem>
+            <MMenuItem icon="mail" @click="notifyClick('Email')">Email</MMenuItem>
+            <MMenuDivider gap />
+            <MMenuItem icon="qr_code" @click="notifyClick('QR code')">QR code</MMenuItem>
+          </template>
+        </MMenuItem>
         <MMenuItem icon="download" @click="notifyClick('Download')">Download</MMenuItem>
         <MMenuDivider gap />
         <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
+      </MMenu>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Vibrant"
+      description="color=&quot;vibrant&quot; is M3's tertiary-based menu color scheme: a tertiary-container panel, the selected or checked item on solid tertiary, and the leading icon turning tertiary on hover. Vibrant menus stand out more, so use them sparingly. Works with both variants, grouped panels and submenus."
+      :code="`<MMenu variant=&quot;expressive&quot; color=&quot;vibrant&quot;>
+  <template #trigger><MButton>View</MButton></template>
+  <MMenuItem v-for=&quot;v in views&quot; :key=&quot;v.id&quot; :icon=&quot;v.icon&quot;
+    :selected=&quot;view === v.id&quot; @click=&quot;view = v.id&quot;>{{ v.label }}</MMenuItem>
+  <MMenuDivider gap />
+  <MMenuItem icon=&quot;sort&quot;>
+    Sort by
+    <template #children>
+      <MMenuItem>Name</MMenuItem>
+      <MMenuItem>Date</MMenuItem>
+    </template>
+  </MMenuItem>
+  <MMenuItem icon=&quot;settings&quot; shortcut=&quot;Ctrl+,&quot;>Settings</MMenuItem>
+  <MMenuItem icon=&quot;lock&quot; disabled>Locked</MMenuItem>
+</MMenu>`"
+    >
+      <MMenu align="start" color="vibrant">
+        <template #trigger>
+          <MButton variant="outlined">Vibrant</MButton>
+        </template>
+        <MMenuItem icon="edit" @click="notifyClick('Edit')">Edit</MMenuItem>
+        <MMenuItem icon="content_copy" shortcut="Ctrl+D" @click="notifyClick('Duplicate')">Duplicate</MMenuItem>
+        <MMenuItem icon="lock" disabled>Locked</MMenuItem>
+        <MMenuDivider />
+        <MMenuItem icon="delete" danger @click="notifyClick('Delete')">Delete</MMenuItem>
+      </MMenu>
+
+      <MMenu align="start" variant="expressive" color="vibrant">
+        <template #trigger>
+          <MButton variant="tonal" icon="tune">Vibrant (grouped)</MButton>
+        </template>
+        <MMenuItem
+          v-for="v in vibrantViews"
+          :key="v.id"
+          :icon="v.icon"
+          :selected="vibrantView === v.id"
+          @click="vibrantView = v.id"
+        >{{ v.label }}</MMenuItem>
+        <MMenuDivider gap />
+        <MMenuItem icon="sort">
+          Sort by
+          <template #children>
+            <MMenuItem @click="notifyClick('Name')">Name</MMenuItem>
+            <MMenuItem @click="notifyClick('Date')">Date</MMenuItem>
+          </template>
+        </MMenuItem>
+        <MMenuItem icon="settings" shortcut="Ctrl+," @click="notifyClick('Settings')">Settings</MMenuItem>
+        <MMenuItem icon="lock" disabled>Locked</MMenuItem>
       </MMenu>
     </ComponentDemo>
 
