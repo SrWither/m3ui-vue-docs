@@ -24,6 +24,7 @@ const versions: Version[] = [
       ],
       fixed: [
         'Flyout submenus of an expressive menu looked standard; they now get its rounded corners and gap groups',
+        'A tall menu opened below its trigger and scrolled even when it fit above; it now opens on the side where it fits',
       ],
     },
   },

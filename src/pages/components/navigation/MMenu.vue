@@ -339,6 +339,9 @@ const menuItemSlots: SlotDef[] = [
     <template #children>
       <MMenuItem>Name</MMenuItem>
       <MMenuItem>Date</MMenuItem>
+      <MMenuDivider gap />
+      <MMenuItem icon=&quot;arrow_upward&quot;>Ascending</MMenuItem>
+      <MMenuItem icon=&quot;arrow_downward&quot;>Descending</MMenuItem>
     </template>
   </MMenuItem>
   <MMenuItem icon=&quot;settings&quot; shortcut=&quot;Ctrl+,&quot;>Settings</MMenuItem>
@@ -373,6 +376,9 @@ const menuItemSlots: SlotDef[] = [
           <template #children>
             <MMenuItem @click="notifyClick('Name')">Name</MMenuItem>
             <MMenuItem @click="notifyClick('Date')">Date</MMenuItem>
+            <MMenuDivider gap />
+            <MMenuItem icon="arrow_upward" @click="notifyClick('Ascending')">Ascending</MMenuItem>
+            <MMenuItem icon="arrow_downward" @click="notifyClick('Descending')">Descending</MMenuItem>
           </template>
         </MMenuItem>
         <MMenuItem icon="settings" shortcut="Ctrl+," @click="notifyClick('Settings')">Settings</MMenuItem>
