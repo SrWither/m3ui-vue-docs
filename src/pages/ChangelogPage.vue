@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.10.2',
+    date: '2026-12-02',
+    changes: {
+      fixed: [
+        'Right to left: sliders, progress bars, mirrored icons, the snackbar timer, tree arrows, MListDetail, MTransferList and the m3-rtl: variant follow dir again, not the page\'s lang (the slider\'s thumb moved against the finger with dir="rtl" and another lang)',
+      ],
+    },
+  },
+  {
     version: '1.10.1',
     date: '2026-11-30',
     changes: {
