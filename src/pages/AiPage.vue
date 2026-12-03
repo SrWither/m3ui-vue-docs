@@ -9,8 +9,11 @@ const mcpInstallCode = `git clone https://github.com/smerechuk/m3ui-mcp.git
 cd m3ui-mcp
 npm ci --ignore-scripts`
 
-const mcpClaudeCode = `# from the m3ui-mcp folder
-claude mcp add m3ui -- node "$(pwd)/src/server.ts"`
+const mcpClaudeCode = `# every project on this machine (user scope)
+claude mcp add --scope user m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts
+
+# or a single project: run it from that project's root folder
+claude mcp add m3ui -- node /absolute/path/to/m3ui-mcp/src/server.ts`
 
 const mcpJsonCode = `{
   "mcpServers": {
@@ -83,7 +86,13 @@ const mcpJsonCode = `{
     <MCodeEditor :model-value="mcpInstallCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-6" />
 
     <h3 class="mb-2 text-title-large font-medium">Connect it to your agent</h3>
-    <p class="mb-3 text-body-medium text-on-surface-variant">Claude Code:</p>
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      Claude Code: <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">claude mcp add</code> registers a
+      server only for the folder you run it in (its default <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">local</code>
+      scope), so running it inside the m3ui-mcp clone leaves it unavailable in your own projects. Add
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--scope user</code> to have it everywhere, or run it
+      from each project's root. Either way, pass the server's absolute path (the one you cloned to).
+    </p>
     <MCodeEditor :model-value="mcpClaudeCode" language="plain" :readonly="true" :line-numbers="false" min-height="50px" max-height="200px" class="mb-4" />
     <p class="mb-3 text-body-medium text-on-surface-variant">
       Other clients: add it to their <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">mcp.json</code>
