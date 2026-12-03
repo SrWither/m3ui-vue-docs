@@ -7,7 +7,6 @@ node_modules/@m3ui-vue/m3ui-vue/dist/API.md (or https://m3ui.dev/llms.txt).`
 
 const mcpInstallCode = `git clone https://github.com/smerechuk/m3ui-mcp.git
 cd m3ui-mcp
-git checkout e59865e   # the version reviewed for these docs (a later one hasn't been checked)
 npm ci --ignore-scripts`
 
 const mcpClaudeCode = `# from the m3ui-mcp folder
@@ -76,9 +75,7 @@ const mcpJsonCode = `{
       <MIcon name="verified_user" :size="22" class="mt-0.5 shrink-0 text-primary" />
       <div class="text-body-medium text-on-surface">
         It runs on your machine, over stdio, and only reads its own files: no network access, no commands, nothing
-        written. It's a community project, not maintained here: the commands below pin the version we reviewed
-        (<code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">e59865e</code>,
-        made for M3UI Vue 1.10.1); check a newer one yourself before updating. Needs Node.js 24.11 or newer.
+        written. It's a community project, not maintained here. Needs Node.js 24.11 or newer.
       </div>
     </MCard>
 
