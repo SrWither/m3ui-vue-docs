@@ -66,6 +66,11 @@ const STATIC = [
     title: `Internationalization (i18n) — ${SITE_NAME}`,
     description: pageIntro('I18nPage.vue').description,
   },
+  {
+    path: '/getting-started/ai',
+    title: `AI agents — ${SITE_NAME}`,
+    description: pageIntro('AiPage.vue').description,
+  },
   { path: '/examples', title: `Examples — ${SITE_NAME}`, description: pageIntro('ExamplesPage.vue').description },
   { path: '/styles/palettes', title: `Color Palettes — ${SITE_NAME}`, description: pageIntro('PalettesPage.vue').description },
   { path: '/styles/colors', title: `Colors — ${SITE_NAME}`, description: pageIntro('ColorsPage.vue').description },

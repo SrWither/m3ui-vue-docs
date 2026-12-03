@@ -78,6 +78,11 @@ const router = createRouter({
       meta: { title: 'Right to left (RTL)' },
     },
     {
+      path: '/getting-started/ai',
+      component: () => import('./pages/AiPage.vue'),
+      meta: { title: 'AI agents' },
+    },
+    {
       path: '/components/buttons',
       component: () => import('./pages/ButtonsPage.vue'),
       meta: { title: 'Buttons components' },
