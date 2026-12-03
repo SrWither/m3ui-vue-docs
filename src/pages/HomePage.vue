@@ -66,6 +66,25 @@ onMounted(() => {
 })
 onUnmounted(() => cancelAnimationFrame(blobRafId))
 
+const faq = [
+  {
+    q: 'Is there a Material UI (MUI) for Vue?',
+    a: 'MUI itself is React only. M3UI Vue fills that role for Vue 3: a complete Material Design 3 component library (buttons, fields, pickers, dialogs, navigation, tables and 170+ more) styled with Tailwind CSS v4.',
+  },
+  {
+    q: 'How is M3UI Vue different from Vuetify?',
+    a: "M3UI Vue follows the current Material Design 3 spec and its Expressive updates, ported from Google's own Compose Material 3 source, and it is built on Tailwind CSS v4: you style and lay out with ordinary Tailwind utilities, and every component is tree-shakeable.",
+  },
+  {
+    q: 'Is Vue Material still maintained?',
+    a: 'The vue-material package was built for Vue 2 and the original Material Design, and its last release (2023) is still a 1.0 beta. M3UI Vue is an actively maintained Material Design 3 library for Vue 3, with Nuxt support.',
+  },
+  {
+    q: 'Is M3UI Vue free?',
+    a: 'Yes. It is MIT licensed, for personal and commercial projects.',
+  },
+]
+
 const toast = useToast()
 const { theme, cycle } = useTheme()
 const { palette, palettes: paletteList, set: setPalette, seed, setSeed } = useColorPalette()
@@ -168,7 +187,7 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
         </MFlex>
 
         <p class="max-w-2xl text-title-medium text-on-primary-container/80">
-          170+ Material Design 3 components for Vue 3 + Tailwind CSS v4.
+          170+ Material Design 3 components for Vue 3 + Tailwind CSS v4: a Material UI for Vue.
           Beautiful, accessible, tree-shakeable. With 40 color palettes or one generated from your own color, dark mode, i18n, and full TypeScript support.
         </p>
 
@@ -444,6 +463,23 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
                 </MExpansionPanel>
               </MStack>
             </MStack>
+          </MCard>
+        </MGrid>
+      </MStack>
+    </section>
+
+    <!-- ══ FAQ ═══════════════════════════════════════════════════ -->
+    <!-- Same questions and answers as the FAQPage JSON-LD in index.html: keep the two in sync. -->
+    <section>
+      <MStack gap="md">
+        <MFlex align="center" gap="sm">
+          <MIcon name="quiz" :size="28" class="text-primary" />
+          <h2 class="text-headline-small font-medium">Frequently asked questions</h2>
+        </MFlex>
+        <MGrid :cols="1" :md="2" gap="md">
+          <MCard v-for="item in faq" :key="item.q" variant="outlined" class="p-5">
+            <h3 class="text-title-medium font-medium text-on-surface">{{ item.q }}</h3>
+            <p class="mt-2 text-body-medium text-on-surface-variant">{{ item.a }}</p>
           </MCard>
         </MGrid>
       </MStack>

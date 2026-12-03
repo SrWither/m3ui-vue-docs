@@ -5,6 +5,12 @@ import { examples } from './examples/registry'
 // so adding a new component page doesn't require a manual route entry here — the file's own
 // location on disk IS the route. Section index pages (the /components/<section> routes) stay
 // explicit below since they live directly in src/pages/, outside this glob.
+// 'MDatePicker' -> 'Date Picker · Material 3 Vue component (MDatePicker)'. Same as componentTitle in scripts/routes.mjs.
+function componentTitle(name: string) {
+  const label = name.replace(/^M(?=[A-Z])/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+  return `${label} · Material 3 Vue component (${name})`
+}
+
 const componentPageModules = import.meta.glob('./pages/components/**/*.vue')
 const componentRoutes: RouteRecordRaw[] = Object.entries(componentPageModules).map(([path, loader]) => {
   const match = path.match(/\.\/pages\/components\/([^/]+)\/([^/]+)\.vue$/)
@@ -13,7 +19,7 @@ const componentRoutes: RouteRecordRaw[] = Object.entries(componentPageModules).m
   return {
     path: `/components/${section}/${component.toLowerCase()}`,
     component: loader as RouteRecordRaw['component'],
-    meta: { title: component },
+    meta: { title: componentTitle(component) },
   }
 })
 
@@ -85,92 +91,92 @@ const router = createRouter({
     {
       path: '/components/buttons',
       component: () => import('./pages/ButtonsPage.vue'),
-      meta: { title: 'Buttons components' },
+      meta: { title: 'Buttons · Material 3 Vue components' },
     },
     {
       path: '/components/inputs',
       component: () => import('./pages/InputsPage.vue'),
-      meta: { title: 'Inputs components' },
+      meta: { title: 'Inputs · Material 3 Vue components' },
     },
     {
       path: '/components/feedback',
       component: () => import('./pages/FeedbackPage.vue'),
-      meta: { title: 'Feedback components' },
+      meta: { title: 'Feedback · Material 3 Vue components' },
     },
     {
       path: '/components/data-display',
       component: () => import('./pages/DataDisplayPage.vue'),
-      meta: { title: 'Data Display components' },
+      meta: { title: 'Data Display · Material 3 Vue components' },
     },
     {
       path: '/components/navigation',
       component: () => import('./pages/NavigationPage.vue'),
-      meta: { title: 'Navigation components' },
+      meta: { title: 'Navigation · Material 3 Vue components' },
     },
     {
       path: '/components/layout',
       component: () => import('./pages/LayoutPage.vue'),
-      meta: { title: 'Layout components' },
+      meta: { title: 'Layout · Material 3 Vue components' },
     },
     {
       path: '/components/overlays',
       component: () => import('./pages/OverlaysPage.vue'),
-      meta: { title: 'Overlays components' },
+      meta: { title: 'Overlays · Material 3 Vue components' },
     },
     {
       path: '/components/tables',
       component: () => import('./pages/TablesPage.vue'),
-      meta: { title: 'Tables components' },
+      meta: { title: 'Tables · Material 3 Vue components' },
     },
     {
       path: '/components/utility',
       component: () => import('./pages/UtilityPage.vue'),
-      meta: { title: 'Utility components' },
+      meta: { title: 'Utility · Material 3 Vue components' },
     },
     {
       path: '/components/editors',
       component: () => import('./pages/EditorsPage.vue'),
-      meta: { title: 'Editors & Viewers components' },
+      meta: { title: 'Editors & Viewers · Material 3 Vue components' },
     },
     {
       path: '/components/advanced',
       component: () => import('./pages/AdvancedPage.vue'),
-      meta: { title: 'Advanced components' },
+      meta: { title: 'Advanced · Material 3 Vue components' },
     },
     {
       path: '/components/map',
       component: () => import('./pages/MapPage.vue'),
-      meta: { title: 'Map components' },
+      meta: { title: 'Map · Material 3 Vue components' },
     },
     {
       path: '/components/media',
       component: () => import('./pages/MediaPage.vue'),
-      meta: { title: 'Media components' },
+      meta: { title: 'Media · Material 3 Vue components' },
     },
     {
       path: '/components/pdf',
       component: () => import('./pages/PdfPage.vue'),
-      meta: { title: 'PDF components' },
+      meta: { title: 'PDF · Material 3 Vue components' },
     },
     {
       path: '/components/flow',
       component: () => import('./pages/FlowPage.vue'),
-      meta: { title: 'Flow components' },
+      meta: { title: 'Flow · Material 3 Vue components' },
     },
     {
       path: '/components/gantt',
       component: () => import('./pages/GanttPage.vue'),
-      meta: { title: 'Gantt components' },
+      meta: { title: 'Gantt · Material 3 Vue components' },
     },
     {
       path: '/components/floorplan',
       component: () => import('./pages/FloorPlanPage.vue'),
-      meta: { title: 'Floor plan components' },
+      meta: { title: 'Floor plan · Material 3 Vue components' },
     },
     {
       path: '/components/draw',
       component: () => import('./pages/DrawPage.vue'),
-      meta: { title: 'Drawing components' },
+      meta: { title: 'Drawing · Material 3 Vue components' },
     },
     {
       path: '/examples',
@@ -236,7 +242,7 @@ const router = createRouter({
 // exists on a cold chunk load, so poll for it instead.
 // Same titles as the per-route HTML written by scripts/prerender-meta.mjs (from scripts/routes.mjs).
 router.afterEach((to) => {
-  document.title = to.meta.title ? `${to.meta.title} — M3UI Vue` : 'M3UI Vue — Documentation'
+  document.title = to.meta.title ? `${to.meta.title} — M3UI Vue` : 'M3UI Vue — Material Design 3 components for Vue 3 + Tailwind'
 })
 
 router.afterEach((to) => {

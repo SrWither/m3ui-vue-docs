@@ -47,10 +47,18 @@ const SECTIONS = {
 }
 
 const DEFAULT_DESCRIPTION =
-  'Material Design 3 component library for Vue 3 + Tailwind CSS v4 — 170+ tree-shakeable components, 40 color palettes, dark mode, and i18n support.'
+  'Material UI for Vue, built on Material Design 3 (Material You) and Tailwind CSS v4: 170+ tree-shakeable Vue 3 components, 40 color palettes, dark mode and i18n. A modern alternative to Vuetify and Vue Material.'
+
+/** 'MDatePicker' -> 'Date Picker', 'MQRCode' -> 'QR Code'. Same function in src/router.ts. */
+export function componentLabel(name) {
+  return name.replace(/^M(?=[A-Z])/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+}
+
+/** Component page title, phrased the way people search ("vue date picker material 3"). Same in src/router.ts. */
+export const componentTitle = (name) => `${componentLabel(name)} · Material 3 Vue component (${name})`
 
 const STATIC = [
-  { path: '/', title: `${SITE_NAME} — Documentation`, description: DEFAULT_DESCRIPTION },
+  { path: '/', title: `${SITE_NAME} — Material Design 3 components for Vue 3 + Tailwind`, description: DEFAULT_DESCRIPTION },
   {
     path: '/getting-started/setup',
     title: `Setup — ${SITE_NAME}`,
@@ -65,6 +73,11 @@ const STATIC = [
     path: '/getting-started/i18n',
     title: `Internationalization (i18n) — ${SITE_NAME}`,
     description: pageIntro('I18nPage.vue').description,
+  },
+  {
+    path: '/getting-started/rtl',
+    title: `Right to left (RTL) — ${SITE_NAME}`,
+    description: pageIntro('RtlPage.vue').description,
   },
   {
     path: '/getting-started/ai',
@@ -93,7 +106,7 @@ const STATIC = [
 function sectionRoutes() {
   return Object.entries(SECTIONS).flatMap(([section, file]) => {
     const { heading, description } = pageIntro(file)
-    const overview = { path: `/components/${section}`, title: `${heading} components — ${SITE_NAME}`, description }
+    const overview = { path: `/components/${section}`, title: `${heading} · Material 3 Vue components — ${SITE_NAME}`, description }
 
     // { name: 'MButton', description: '...' } cards on the section overview page
     const cards = new Map()
@@ -107,7 +120,7 @@ function sectionRoutes() {
         const name = f.replace(/\.vue$/, '')
         const card = cards.get(name)
         if (!card) throw new Error(`No description card for ${name} in ${file}`)
-        return { path: `/components/${section}/${name.toLowerCase()}`, title: `${name} — ${SITE_NAME}`, description: card }
+        return { path: `/components/${section}/${name.toLowerCase()}`, title: `${componentTitle(name)} — ${SITE_NAME}`, description: card }
       })
       .sort((a, b) => a.path.localeCompare(b.path))
 

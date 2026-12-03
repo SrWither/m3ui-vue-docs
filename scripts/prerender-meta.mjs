@@ -28,8 +28,13 @@ function render({ path, title, description }) {
   html = setMeta(html, 'property', 'og:url', url)
   html = setMeta(html, 'name', 'twitter:title', title)
   html = setMeta(html, 'name', 'twitter:description', description)
-  return html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${esc(url)}"`)
+  html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${esc(url)}"`)
+  // The JSON-LD (library + FAQPage) describes the home page, whose FAQ section shows the same answers;
+  // Google wants FAQ markup only where the questions are visible, so other pages drop it.
+  return path === '/' ? html : stripJsonLd(html)
 }
+
+const stripJsonLd = (html) => html.replace(/\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
 
 const write = (file, html) => {
   mkdirSync(dirname(file), { recursive: true })
@@ -48,4 +53,5 @@ for (const route of routes) {
   write(`${dist}${route.path.slice(1)}.html`, html)
   if (routes.some((r) => r.path.startsWith(`${route.path}/`))) write(`${dist}${route.path.slice(1)}/index.html`, html)
 }
+write(`${dist}404.html`, stripJsonLd(readFileSync(`${dist}404.html`, 'utf8')))
 console.log(`Prerendered meta for ${routes.length} routes`)
