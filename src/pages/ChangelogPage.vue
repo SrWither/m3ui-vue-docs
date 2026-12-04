@@ -39,6 +39,7 @@ const versions: Version[] = [
         'A hidden MDataTable column can be shown again from the column menu',
         'useDevice is right from the first render and follows the SSR viewport',
         'MButton with a custom color picks its text color by contrast, and the tonal variant is tinted',
+        'Focus rings are secondary everywhere (a few components used primary), and chip remove buttons hover at 8%',
       ],
       fixed: [
         'Dialogs, sheets, the modal drawer and rail, the command palette and spotlight move focus inside, keep Tab there and give it back on close',
