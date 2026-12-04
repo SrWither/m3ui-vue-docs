@@ -16,7 +16,7 @@ interface Version {
 const versions: Version[] = [
   {
     version: '1.11.0',
-    date: 'Unreleased',
+    date: '2026-12-04',
     changes: {
       added: [
         'A warning color role (warning, on-warning, warning-container, on-warning-container), and dynamic color harmonizes success and warning with the seed',
