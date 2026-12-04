@@ -66,6 +66,8 @@ app.use(createM3UI({ palette: 'teal' })) // optional — sets initial palette
 // app.use(createM3UI({ palette: 'teal', storagePrefix: 'admin' }))
 // no press ripple anywhere (the state layer stays):
 // app.use(createM3UI({ ripple: false }))
+// one motion scheme for the whole app (M3 Expressive's bouncier springs), and reduced motion forced on:
+// app.use(createM3UI({ motionScheme: 'expressive', reducedMotion: 'always' }))
 app.mount('#app')`
 
 const optionalCode = `// Only import what you need — these have their own entry points

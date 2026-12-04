@@ -8,6 +8,17 @@ import type { SegmentedOption } from '@m3ui-vue/m3ui-vue'
 import { MCodeEditor } from '@m3ui-vue/m3ui-vue/code-editor'
 
 // ── Easings ──────────────────────────────────────────────────────────────────────────────────────
+const appMotionCode = `// main.ts: one scheme for the whole app, as M3 recommends
+app.use(createM3UI({ motionScheme: 'expressive' }))
+// an in-app "reduce motion" setting, on top of the device's
+app.use(createM3UI({ reducedMotion: 'always' }))
+
+// your own animations follow the same choices
+import { getMotionScheme, shouldReduceMotion, motionSprings } from '@m3ui-vue/m3ui-vue'
+const spring = motionSprings[getMotionScheme()].defaultSpatial
+if (shouldReduceMotion()) jumpToEnd()
+else animate(spring)`
+
 const easings = [
   { cls: 'ease-emphasized', key: 'emphasized', use: 'Most transitions: things that begin and end on screen' },
   { cls: 'ease-emphasized-decelerate', key: 'emphasizedDecelerate', use: 'Entering the screen' },
@@ -139,6 +150,19 @@ ease(0.5)                              // progress through the curve at half tim
     <MCard class="mb-10 overflow-hidden">
       <SpringDemo :key="scheme" :scheme="scheme" :on="springOn" />
     </MCard>
+
+    <h3 class="mb-2 text-title-medium font-medium">One scheme for the app, and reduced motion</h3>
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      M3 asks each product to pick one scheme. <code>createM3UI({ motionScheme: 'expressive' })</code> switches the
+      components that follow the app's scheme (sheets, drawers, menus, the time scroller, scroll reveals…) to the
+      Expressive springs; components that are Expressive by design, like the FAB menu and the loading indicator, keep
+      theirs. Every component also honors the device's "reduce motion" setting, and
+      <code>reducedMotion: 'always'</code> turns that on regardless, for an in-app setting. Both are attributes on
+      <code>&lt;html&gt;</code> (<code>data-m3-motion-scheme</code>, <code>data-m3-motion="reduce"</code>), so a
+      server-rendered page can set them too. <code>getMotionScheme()</code> and <code>shouldReduceMotion()</code> let
+      your own animations follow the same choices.
+    </p>
+    <MCodeEditor :model-value="appMotionCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="260px" class="mb-10" />
 
     <h2 class="mb-4 text-headline-small font-medium">Examples</h2>
 
