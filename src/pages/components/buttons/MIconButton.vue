@@ -21,6 +21,7 @@ const iconButtonProps: PropDef[] = [
   { name: 'contentColor', type: 'string', description: 'Icon color over what the variant and color give: an M3 role (on-surface…) or any CSS color (#000 on a white filled button). Disabled buttons and toggles keep their own' },
   { name: 'shape', type: "'rounded' | 'squared'", default: "'rounded'", description: 'Button shape — rounded (pill, always) or squared (corner radius scales with size: 12px xs/sm, 16px md, 28px lg/xl)' },
   { name: 'size', type: "'xs' | 'sm' | 'md' | 'lg' | 'xl' | number", default: "'sm'", description: "M3's 5-tier icon button sizing (xs:32, sm:40, md:56, lg:96, xl:136), or a custom pixel value" },
+  { name: 'width', type: "'narrow' | 'default' | 'wide'", default: "'default'", description: 'M3 Expressive width option: narrow and wide keep the height and change only the width (sm: 32 / 40 / 52px). Ignored with a numeric size' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction' },
   { name: 'to', type: 'string | RouteLocationRaw', description: 'Vue Router destination — renders as RouterLink instead of button' },
   { name: 'rippleColor', type: 'string', description: "Any CSS color for the press ripple; defaults to the button's content color. Same ripple as the v-ripple directive" },
@@ -58,8 +59,26 @@ const iconButtonEvents: EventDef[] = [
     </ComponentDemo>
 
     <ComponentDemo
+      title="Width"
+      description="M3 Expressive icon buttons come in three widths at every size: narrow, default (square) and wide. The height stays, so they line up in a row; wide gives a primary action more weight, narrow fits a dense toolbar."
+      :code="`<MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; variant=&quot;tonal&quot; width=&quot;narrow&quot; />
+<MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; variant=&quot;tonal&quot; />
+<MIconButton icon=&quot;edit&quot; label=&quot;Edit&quot; variant=&quot;tonal&quot; width=&quot;wide&quot; />
+<MIconButton icon=&quot;send&quot; label=&quot;Send&quot; variant=&quot;filled&quot; size=&quot;md&quot; width=&quot;wide&quot; />`"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <MIconButton icon="edit" label="Edit" variant="tonal" width="narrow" />
+        <MIconButton icon="edit" label="Edit" variant="tonal" />
+        <MIconButton icon="edit" label="Edit" variant="tonal" width="wide" />
+        <MIconButton icon="send" label="Send" variant="filled" size="md" width="narrow" />
+        <MIconButton icon="send" label="Send" variant="filled" size="md" />
+        <MIconButton icon="send" label="Send" variant="filled" size="md" width="wide" />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
       title="Sizes"
-      description="Five preset sizes or a custom pixel value."
+      description="Five preset sizes or a custom pixel value. On a touch screen the smaller ones still take a 48px tap (M3's minimum touch target): an invisible area around the button, so nothing moves."
       :code="`<MIconButton icon=&quot;favorite&quot; size=&quot;xs&quot; variant=&quot;tonal&quot; />
 <MIconButton icon=&quot;favorite&quot; size=&quot;sm&quot; variant=&quot;tonal&quot; />
 <MIconButton icon=&quot;favorite&quot; size=&quot;md&quot; variant=&quot;tonal&quot; />
