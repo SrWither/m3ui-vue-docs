@@ -38,7 +38,7 @@ const kanbanTypes: TypeDef[] = [
       { name: 'id', type: 'string | number', required: true, description: 'Unique identifier' },
       { name: 'title', type: 'string', required: true, description: 'Column heading, also used in keyboard announcements' },
       { name: 'cards', type: 'KanbanCard[]', required: true, description: 'Cards currently in this column' },
-      { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success'", description: 'Color of the dot before the title' },
+      { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'", description: 'Color of the dot before the title' },
       { name: 'limit', type: 'number', description: 'WIP limit: the count shows as count/limit, tertiary when full and error when exceeded. Cards can still be moved in' },
     ],
   },

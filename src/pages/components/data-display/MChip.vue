@@ -9,7 +9,7 @@ import type { PropDef } from '@/components/PropsTable.vue'
 import type { EventDef } from '@/components/EventsTable.vue'
 
 const chipProps: PropDef[] = [
-  { name: 'tone', type: "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'error' | CSS color", default: "'neutral'", description: 'Color tone or any CSS color string' },
+  { name: 'tone', type: "'neutral' | 'primary' | 'secondary' | 'tertiary' | 'success' | 'warning' | 'error' | CSS color", default: "'neutral'", description: 'Color tone or any CSS color string' },
   { name: 'selected', type: 'boolean', default: 'false', description: "Selected/active state — the chip's shape morphs from a rounded rect to a full pill when selected" },
   { name: 'removable', type: 'boolean', default: 'false', description: 'Show a remove (X) button' },
   { name: 'clickable', type: 'boolean', default: 'false', description: 'Makes the chip an interactive <button> with hover/press/focus feedback (otherwise renders as a plain <span>)' },
@@ -143,8 +143,10 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
   <MChip tone=&quot;secondary&quot;>Secondary</MChip>
   <MChip tone=&quot;tertiary&quot;>Tertiary</MChip>
   <MChip tone=&quot;success&quot;>Success</MChip>
+  <MChip tone=&quot;warning&quot;>Warning</MChip>
   <MChip tone=&quot;error&quot;>Error</MChip>
   <MChip tone=&quot;#e91e63&quot;>Custom</MChip>
+  <MChip tone=&quot;rgb(0 150 136)&quot;>Any CSS color</MChip>
 </template>`"
     >
       <MChip>Neutral</MChip>
@@ -152,8 +154,10 @@ const cuisines = ['Italian', 'Mexican', 'Japanese', 'Indian']`"
       <MChip tone="secondary">Secondary</MChip>
       <MChip tone="tertiary">Tertiary</MChip>
       <MChip tone="success">Success</MChip>
+      <MChip tone="warning">Warning</MChip>
       <MChip tone="error">Error</MChip>
       <MChip tone="#e91e63">Custom</MChip>
+      <MChip tone="rgb(0 150 136)">Any CSS color</MChip>
     </ComponentDemo>
 
     <ComponentDemo

@@ -90,15 +90,21 @@ const buttonProps: PropDef[] = [
 
     <ComponentDemo
       title="Custom Colors"
-      description="Pass any CSS color string to override the button's primary color."
+      description="Pass any CSS color (hex, rgb(), a name, var(--x)) to override the button's primary color. With a hex color the label turns black or white, whichever reads better (contentColor overrides it)."
       :code="`<template>
   <MButton color=&quot;#e91e63&quot;>Pink</MButton>
+  <MButton color=&quot;#ffeb3b&quot;>Yellow</MButton>
   <MButton color=&quot;#ff9800&quot; variant=&quot;tonal&quot;>Orange</MButton>
+  <MButton color=&quot;teal&quot; variant=&quot;tonal&quot;>Teal</MButton>
+  <MButton color=&quot;var(--color-tertiary)&quot; variant=&quot;tonal&quot;>Tertiary token</MButton>
   <MButton color=&quot;teal&quot; variant=&quot;elevated&quot;>Teal</MButton>
 </template>`"
     >
       <MButton color="#e91e63">Pink</MButton>
+      <MButton color="#ffeb3b">Yellow</MButton>
       <MButton color="#ff9800" variant="tonal">Orange</MButton>
+      <MButton color="teal" variant="tonal">Teal</MButton>
+      <MButton color="var(--color-tertiary)" variant="tonal">Tertiary token</MButton>
       <MButton color="teal" variant="elevated">Teal</MButton>
     </ComponentDemo>
 
@@ -139,7 +145,7 @@ const buttonProps: PropDef[] = [
 
     <ComponentDemo
       title="Sizes"
-      description="Five sizes following M3 spec. Default is sm (40px)."
+      description="Five sizes following M3 spec. Default is sm (40px). On a touch screen xs and sm still take a 48px tap (M3's minimum touch target): an invisible area around the button, so nothing moves."
       :code="`<MButton size=&quot;xs&quot;>Extra Small</MButton>
 <MButton size=&quot;sm&quot;>Small</MButton>
 <MButton size=&quot;md&quot;>Medium</MButton>

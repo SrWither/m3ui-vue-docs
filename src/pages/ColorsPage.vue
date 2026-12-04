@@ -44,12 +44,22 @@ const groups: { group: string; note?: string; roles: Role[] }[] = [
   },
   {
     group: 'Success',
-    note: 'A library extension, not an M3 role: the same in every palette, and not generated from a seed',
+    note: 'A library extension, not an M3 role: the same in every built-in palette; with a seed it is harmonized toward the seed hue, as M3 does with custom colors',
     roles: [
       { name: 'success', use: 'Success states' },
       { name: 'on-success', use: 'Text and icons on success' },
       { name: 'success-container', use: 'Success banners and backgrounds' },
       { name: 'on-success-container', use: 'Text and icons on success-container' },
+    ],
+  },
+  {
+    group: 'Warning',
+    note: 'A library extension like success (M3 custom-color tones of amber #ffb300): MAlert, toasts, MResult, MChip and the other status colors use it; harmonized with a seed too',
+    roles: [
+      { name: 'warning', use: 'Warning states' },
+      { name: 'on-warning', use: 'Text and icons on warning' },
+      { name: 'warning-container', use: 'Warning banners and backgrounds' },
+      { name: 'on-warning-container', use: 'Text and icons on warning-container' },
     ],
   },
   {
