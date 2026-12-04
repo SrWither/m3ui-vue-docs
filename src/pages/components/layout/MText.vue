@@ -61,8 +61,8 @@ const textVariants = [
         <MText variant="headline-large-emphasized">Headline large emphasized</MText>
         <MText variant="title-medium">Title medium</MText>
         <MText variant="title-medium-emphasized">Title medium emphasized</MText>
-        <MText variant="label-large">Label large</MText>
-        <MText variant="label-large-emphasized">Label large emphasized</MText>
+        <MText variant="label-large" class="block">Label large</MText>
+        <MText variant="label-large-emphasized" class="block">Label large emphasized</MText>
       </div>
     </ComponentDemo>
 
