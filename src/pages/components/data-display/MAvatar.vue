@@ -9,15 +9,21 @@ const avatarProps: PropDef[] = [
   { name: 'name', type: 'string', description: 'Full name — initials are extracted automatically (first + last). Takes priority over fallback' },
   { name: 'fallback', type: 'string', description: "Custom text shown when name is not provided (e.g. 'AJ'). Falls back to '?' if neither is set" },
   { name: 'size', type: 'number', default: '40', description: 'Avatar size in px — also scales the font size proportionally (40%)' },
+  { name: 'src', type: 'string', description: 'Photo URL. Shown instead of the initials; if it fails to load, the icon or initials show instead' },
+  { name: 'alt', type: 'string', description: 'Alternative text for the photo. Defaults to name; an avatar without either is decoration' },
+  { name: 'icon', type: 'string', description: 'Material Symbol shown instead of the initials (person, group…), when there is no photo' },
 ]
+
+// A generated portrait (the docs ship no photos): a soft gradient with a head-and-shoulders silhouette
+const photo = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#f6c28b'/><stop offset='1' stop-color='#d9735a'/></linearGradient></defs><rect width='80' height='80' fill='url(#g)'/><circle cx='40' cy='32' r='14' fill='#5b3426'/><path d='M14 80c2-16 13-24 26-24s24 8 26 24z' fill='#2f4858'/></svg>`)}`
 </script>
 
 <template>
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MAvatar</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      A circular initials avatar. There's no image-source prop — it always renders extracted initials
-      or a fallback string, never a photo.
+      A circular avatar: a photo, an icon, or the initials of a name. A photo that fails to load falls back to the
+      icon or the initials.
     </p>
 
     <ComponentDemo
@@ -34,6 +40,22 @@ const avatarProps: PropDef[] = [
       <MAvatar name="Carlos Diaz" :size="48" />
       <MAvatar name="Eva" :size="56" />
       <MAvatar name="Gabriel Hernandez" :size="64" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Photo and icon"
+      description="src shows a photo (alt defaults to the name). If the URL is broken, the avatar falls back to the icon or the initials instead of a broken image. icon shows a Material Symbol; the default slot takes anything else, clipped to the circle. MListItem and MChatBubble take avatarSrc."
+      :code="`<template>
+  <MAvatar name=&quot;Ada Lovelace&quot; src=&quot;/photos/ada.jpg&quot; />
+  <MAvatar name=&quot;Ada Lovelace&quot; src=&quot;/does-not-exist.jpg&quot; />  &lt;!-- falls back to AL --&gt;
+  <MAvatar icon=&quot;person&quot; />
+  <MAvatar icon=&quot;group&quot; :size=&quot;56&quot; />
+</template>`"
+    >
+      <MAvatar name="Ada Lovelace" :src="photo" />
+      <MAvatar name="Ada Lovelace" src="/does-not-exist.jpg" />
+      <MAvatar icon="person" />
+      <MAvatar icon="group" :size="56" />
     </ComponentDemo>
 
     <ComponentDemo

@@ -38,6 +38,7 @@ const chatBubbleProps: PropDef[] = [
   { name: 'time', type: 'string', description: 'Timestamp string (e.g. "10:32")' },
   { name: 'side', type: "'left' | 'right'", default: "'left'", description: 'Left = received, right = sent' },
   { name: 'avatar', type: 'string', description: 'Avatar name — shows an MAvatar with these initials (left-side only)' },
+  { name: 'avatarSrc', type: 'string', description: 'Photo for the avatar (left-side only); the initials of avatar show while it is missing or broken' },
   { name: 'status', type: "'sent' | 'delivered' | 'read'", description: 'Message status icon next to the timestamp (right-side only)' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary'", default: "'primary'", description: 'Bubble color for sent (right-side) messages' },
   { name: 'tail', type: 'boolean', default: 'true', description: 'Show the bubble tail (a sharper corner on the side nearest the sender)' },
