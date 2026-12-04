@@ -26,6 +26,7 @@ function onDebounced(v: string) {
 }
 const textRequired = ref('')
 const textTrailing = ref('Hello')
+const textCode = ref('')
 
 const textFieldExposed: PropDef[] = [
   { name: 'focus(options?) / blur()', type: 'function', description: 'Focus the field, or take focus away' },
@@ -36,6 +37,7 @@ const textFieldExposed: PropDef[] = [
 const textFieldProps: PropDef[] = [
   { name: 'modelValue', type: 'string | number', description: 'Bound value (v-model)' },
   { name: 'label', type: 'string', description: 'Field label' },
+  { name: 'placeholder', type: 'string', description: 'Shown while the field is focused and empty (the label sits above it then, as in M3)' },
   { name: 'type', type: 'string', default: "'text'", description: 'HTML input type' },
   { name: 'variant', type: "'filled' | 'outlined'", default: "'filled'", description: 'Visual style' },
   { name: 'error', type: 'boolean | string', description: 'Puts the field in error state (red border and label). A string is also the message' },
@@ -202,6 +204,32 @@ function fetchResults(value: string) {
           </p>
         </div>
       </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Native attributes"
+      description="Attributes that aren't props (inputmode, enterkeyhint, maxlength, pattern, readonly, aria-*, an id, native listeners like @keydown) go on the input itself; class, style and data-* stay on the field's box. Same in every text-like field, the selects (on their trigger) and the checkbox, radio and switch. On a phone this one opens the numeric keypad with a Next key."
+      :code='`<MTextField
+  v-model=&quot;code&quot;
+  label=&quot;Verification code&quot;
+  placeholder=&quot;6 digits&quot;
+  inputmode=&quot;numeric&quot;
+  enterkeyhint=&quot;next&quot;
+  maxlength=&quot;6&quot;
+  autocomplete=&quot;one-time-code&quot;
+  class=&quot;max-w-xs&quot;
+/>`'
+    >
+      <MTextField
+        v-model="textCode"
+        label="Verification code"
+        placeholder="6 digits"
+        inputmode="numeric"
+        enterkeyhint="next"
+        maxlength="6"
+        autocomplete="one-time-code"
+        class="w-full max-w-xs"
+      />
     </ComponentDemo>
 
     <ComponentDemo
