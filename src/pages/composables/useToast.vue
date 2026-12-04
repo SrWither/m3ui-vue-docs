@@ -7,6 +7,12 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
 const toast = useToast()
+// The limit is app-wide: the demo sets it for its burst only, so the rest of the site keeps no limit
+function burst() {
+  toast.max.value = 3
+  for (let i = 1; i <= 5; i++) toast.info(`Message ${i} of 5`)
+  setTimeout(() => { toast.max.value = 0 }, 4500)
+}
 
 function demoToastLoading(result: 'success' | 'error') {
   const id = toast.loading('Uploading file...')
@@ -29,6 +35,7 @@ const toastApiTypes: TypeDef[] = [
       { name: 'loading', type: '(message: string, options?: Omit<ToastOptions, "loading">) => number', description: 'Show a persistent toast with a spinner (duration ignored until updated)' },
       { name: 'update', type: '(id: number, patch: Partial<Omit<Toast, "id">>) => void', description: 'Patch an existing toast in place — e.g. flip loading off and swap the variant/message once an async action resolves' },
       { name: 'dismiss', type: '(id: number) => void', description: 'Dismiss a toast immediately' },
+      { name: 'max', type: 'Ref<number>', description: 'Most toasts on screen at once (default 0 = no limit). Showing one more dismisses the oldest that is not loading; lowering it trims right away' },
       { name: 'position', type: 'Ref<ToastPosition>', description: "Where toasts stack — assign directly, e.g. toast.position.value = 'top-right'" },
       { name: 'toasts', type: 'Ref<Toast[]>', description: 'The live queue backing the auto-mounted renderer — read-only in practice' },
     ],
@@ -36,6 +43,7 @@ const toastApiTypes: TypeDef[] = [
   {
     name: 'ToastOptions',
     fields: [
+      { name: 'description', type: 'string', description: 'A second, smaller line under the message, which then reads as a title' },
       { name: 'duration', type: 'number', description: 'Auto-dismiss delay in ms (default 4000, 6000 for error, 0 = persistent)' },
       { name: 'loading', type: 'boolean', description: 'Shows a spinner instead of the variant icon; set via loading() normally' },
       { name: 'action', type: '{ label: string; onClick: () => void }', description: 'An inline action button' },
@@ -120,6 +128,25 @@ toast.success('Appears at top right')
         <MButton variant="tonal" icon="notifications" @click="toast.info(`Toast at ${toast.position.value}`)">
           Show toast
         </MButton>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Title and description, limit"
+      description="Pass description for a second line: the message becomes the title. max caps how many toasts show at once; past it the oldest goes (loading toasts stay). Set it once, e.g. in your app's setup."
+      :code="`<script setup>
+import { useToast } from '@m3ui-vue/m3ui-vue'
+
+const toast = useToast()
+toast.max.value = 3
+
+toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a few minutes' })
+<\/script>`"
+    >
+      <div class="flex flex-wrap items-center gap-3">
+        <MButton variant="tonal" @click="toast.success('Invoice sent', { description: 'Ana Ruiz will get it by email in a few minutes' })">With description</MButton>
+        <MButton variant="tonal" @click="toast.warning('Storage almost full', { description: '9.4 of 10 GB used. Free up space to keep syncing.' })">Warning</MButton>
+        <MButton variant="outlined" @click="burst">5 toasts, max 3</MButton>
       </div>
     </ComponentDemo>
 
