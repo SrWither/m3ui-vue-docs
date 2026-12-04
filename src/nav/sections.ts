@@ -8,7 +8,7 @@ export const iconMap: Record<string, string> = {
   MDatePickerModal: 'event', MDateRangePickerModal: 'date_range',
   MTimePicker: 'schedule', MTimePickerModal: 'schedule', MTimeScroll: 'more_time',
   MColorPicker: 'palette', MColorPickerModal: 'palette',
-  MAlert: 'warning', useToast: 'chat_bubble', useUndo: 'undo', MAvatarGroup: 'group', MVirtualList: 'format_list_bulleted', MReactions: 'add_reaction', MCommentThread: 'forum', useNotification: 'notifications_active',
+  MAlert: 'warning', useToast: 'chat_bubble', useConfirm: 'help', useUndo: 'undo', MAvatarGroup: 'group', MVirtualList: 'format_list_bulleted', MReactions: 'add_reaction', MCommentThread: 'forum', useNotification: 'notifications_active',
   MDialog: 'open_in_new', MConfirmDialog: 'help', MTooltip: 'info',
   MProgressBar: 'linear_scale', MPageProgress: 'route', MCircleProgressBar: 'donut_large', MSpinner: 'progress_activity', MLoadingIndicator: 'blur_on', MPullToRefresh: 'swipe_down_alt', MExpansionPanel: 'expand_more', MCollapse: 'unfold_less', MNotificationCenter: 'notifications',
   MCard: 'crop_square', MChip: 'label', MBadge: 'notifications', MAvatar: 'account_circle',
@@ -16,7 +16,7 @@ export const iconMap: Record<string, string> = {
   MSkeleton: 'rectangle', MEmptyState: 'inbox', MTree: 'account_tree', MList: 'list',
   MEmoji: 'sentiment_satisfied', MEmojiButton: 'add_reaction', MEmojiSelector: 'emoji_emotions',
   MTabs: 'tab', MMenu: 'menu', MContextMenu: 'more_vert', MBreadcrumbs: 'chevron_right',
-  MStepper: 'format_list_numbered', MPagination: 'last_page', MNavigationBar: 'bottom_navigation', MShortNavigationBar: 'dock_to_bottom',
+  MStepper: 'format_list_numbered', MPagination: 'last_page', MLink: 'link', MNavigationBar: 'bottom_navigation', MShortNavigationBar: 'dock_to_bottom',
   MNavigationDrawer: 'side_navigation', MNavigationRail: 'dock_to_left',
   MToolbar: 'toolbar', MTopAppBar: 'web_asset', MSearchBar: 'search', MSearchField: 'search', MAppBarWithSearch: 'manage_search',
   MContainer: 'crop_free', MGrid: 'grid_view', MStack: 'view_agenda', MFlex: 'view_stream',
@@ -44,7 +44,7 @@ export const iconMap: Record<string, string> = {
 
 // Top-level groups outside Components (Composables, Directives): one page per entry under
 // src/pages/<group>/<name>.vue, routed at /<group>/<lowercased name>.
-export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useToast', 'useUndo', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'useDebounce', 'useAutoGrow', 'useSpring', 'useScrollReveal', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan']
+export const composableNames = ['useTheme', 'useThemeTokens', 'useColorPalette', 'useLocale', 'useToast', 'useConfirm', 'useUndo', 'useNotification', 'usePageProgress', 'useWindowSizeClass', 'useDevice', 'useDebounce', 'useAutoGrow', 'useSpring', 'useScrollReveal', 'useConfetti', 'useFireworks', 'useReactions', 'useContainerTransform', 'useFieldBg', 'Validators', 'useMap', 'useMapLayers', 'useMapFilter', 'useMediaPlayer', 'usePdf', 'useFlow', 'useGantt', 'useDrawing', 'useFloorPlan']
 export const directiveNames = ['v-ripple', 'v-state-layer', 'v-tooltip', 'v-focus-ring', 'v-scroll-elevation', 'v-long-press', 'v-swipe', 'v-click-outside', 'v-skeleton', 'v-sparkle', 'v-reveal']
 
 function pages(base: string, names: string[]): DrawerItem[] {
@@ -86,7 +86,7 @@ export const sections: DrawerSection[] = [
       { value: '/components/data-display', label: 'Data Display', icon: 'dashboard', to: '/components/data-display',
         children: ch('/components/data-display', ['MCard', 'MChip', 'MBadge', 'MAvatar', 'MAvatarGroup', 'MIcon', 'MDivider', 'MStatCard', 'MAnimatedNumber', 'MCountdown', 'MTypewriter', 'MMeterGroup', 'MCalendarHeatmap', 'MSparkline', 'MTimeline', 'MTrackingTimeline', 'MSkeleton', 'MEmptyState', 'MResult', 'MTree', 'MList', 'MVirtualList', 'MEmoji', 'MEmojiButton', 'MEmojiSelector', 'MReactions', 'MCarousel', 'MSimpleCarousel', 'MLightbox', 'MBeforeAfter', 'MOrderTicket', 'MReceipt', 'MTicket', 'MCertificate', 'MChatBubble', 'MCommentThread', 'MRelativeTime']) },
       { value: '/components/navigation', label: 'Navigation', icon: 'menu_open', to: '/components/navigation',
-        children: ch('/components/navigation', ['MTabs', 'MMenu', 'MContextMenu', 'MBreadcrumbs', 'MStepper', 'MPagination', 'MNavigationBar', 'MShortNavigationBar', 'MNavigationDrawer', 'MNavigationRail', 'MToolbar', 'MTopAppBar', 'MBottomAppBar', 'MSearchBar', 'MAppBarWithSearch', 'MAppBar']) },
+        children: ch('/components/navigation', ['MTabs', 'MMenu', 'MContextMenu', 'MBreadcrumbs', 'MLink', 'MStepper', 'MPagination', 'MNavigationBar', 'MShortNavigationBar', 'MNavigationDrawer', 'MNavigationRail', 'MToolbar', 'MTopAppBar', 'MBottomAppBar', 'MSearchBar', 'MAppBarWithSearch', 'MAppBar']) },
       { value: '/components/layout', label: 'Layout', icon: 'grid_view', to: '/components/layout',
         children: ch('/components/layout', ['MContainer', 'MGrid', 'MStack', 'MSplitter', 'MDragHandle', 'MMasonry', 'MDashboardGrid', 'MText', 'MTitle', 'MSubtitle', 'MKbd', 'MFlex', 'MSpacer', 'MCenter', 'MBox', 'MSection', 'MResponsive', 'MRelative', 'MAbsolute', 'MFixed', 'MSticky', 'MScrollable', 'MAspectRatio', 'MShape', 'MAppLayout', 'MScaffold', 'MNavigationSuite', 'MListDetail', 'MSupportingPane', 'MFooter', 'MOverlay', 'MFullscreen']) },
       { value: '/components/overlays', label: 'Overlays', icon: 'layers', to: '/components/overlays',
