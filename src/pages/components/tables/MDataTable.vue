@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { MDataTable, MIconButton, MChip } from '@m3ui-vue/m3ui-vue'
-import type { DataTableColumn, DataTableFetchParams } from '@m3ui-vue/m3ui-vue'
+import type { DataTableColumn, DataTableFetchParams, DataTableSort } from '@m3ui-vue/m3ui-vue'
 import ComponentDemo from '@/components/ComponentDemo.vue'
 import PropsTable from '@/components/PropsTable.vue'
 import EventsTable from '@/components/EventsTable.vue'
@@ -18,7 +18,12 @@ const dataTableProps: PropDef[] = [
   { name: 'rows', type: 'Record<string, any>[]', description: 'Table data rows' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show skeleton loading state' },
   { name: 'emptyText', type: 'string', description: 'Text when no rows (defaults to the locale string)' },
-  { name: 'rowKey', type: 'string', default: "'id'", description: 'Unique key field in each row' },
+  { name: 'rowKey', type: 'string | ((row) => string | number)', default: "'id'", description: 'Unique key of each row: a field name, or a function of the row (e.g. a composite key)' },
+  { name: 'rowClass', type: 'string | ((row, index) => class)', description: 'Classes for a row: a string for every row, or a function of the row and its index on the page' },
+  { name: 'caption', type: 'string', description: 'The table caption, for screen readers (visually hidden): what the table lists' },
+  { name: 'sort', type: 'DataTableSort', description: 'The sort (v-model:sort): pass it to control or persist it (URL, storage); leave it out and the table keeps its own' },
+  { name: 'expanded', type: '(string | number)[]', description: 'Keys of the expanded rows (v-model:expanded); internal when left out' },
+  { name: 'hiddenColumns', type: 'string[]', description: 'Keys of the hidden columns (v-model:hidden-columns), the ones unchecked in the column menu; internal when left out, starting from the columns marked hidden' },
   { name: 'selectable', type: 'boolean', default: 'false', description: 'Enable row selection with checkboxes (by default only the checkbox toggles a row; clicking the row itself still emits row-click)' },
   { name: 'checkboxes', type: "'always' | 'hover'", default: "'always'", description: "With selectable: 'hover' keeps the checkboxes out of the way when selection is a secondary action — a row's checkbox shows while the row is hovered or focused, and all of them once anything is selected. On touch screens, with no hover, they always show" },
   { name: 'selectOnRowClick', type: 'boolean', default: 'false', description: 'With selectable, clicking anywhere on a row toggles its selection instead of emitting row-click' },
@@ -50,6 +55,9 @@ const dataTableEvents: EventDef[] = [
   { name: 'update:page', payload: 'number', description: 'Emitted when the page changes — powers v-model:page' },
   { name: 'row-click', payload: 'Record<string, any>', description: 'Emitted when a row is clicked (outside its checkbox, expand button and actions), unless selectOnRowClick is on' },
   { name: 'fetch', payload: 'DataTableFetchParams', description: 'Emitted instead of filtering locally when serverSide is true' },
+  { name: 'update:sort', payload: 'DataTableSort', description: 'Emitted when a header click changes the sort — powers v-model:sort' },
+  { name: 'update:expanded', payload: '(string | number)[]', description: "Emitted with the open rows' keys when one is toggled — powers v-model:expanded" },
+  { name: 'update:hiddenColumns', payload: 'string[]', description: 'Emitted when the column menu hides or shows a column — powers v-model:hidden-columns' },
 ]
 
 const dataTableSlots: SlotDef[] = [
@@ -73,7 +81,15 @@ const dataTableTypes: TypeDef[] = [
       { name: 'minWidth', type: 'string', description: 'Minimum column width when resizing' },
       { name: 'align', type: "'left' | 'center' | 'right'", description: 'Text alignment for header and cells' },
       { name: 'pinned', type: "'left' | 'right'", description: 'Pin the column to an edge of the table' },
-      { name: 'hidden', type: 'boolean', description: 'Hide the column by default (still toggleable via columnToggle)' },
+      { name: 'hidden', type: 'boolean', description: 'Starts hidden; the column menu (columnToggle) can show it' },
+    ],
+  },
+  {
+    name: 'DataTableSort',
+    description: "{ key: string; dir: 'asc' | 'desc' } | null — null is the rows' own order",
+    fields: [
+      { name: 'key', type: 'string', required: true, description: 'Column key' },
+      { name: 'dir', type: "'asc' | 'desc'", required: true, description: 'Direction' },
     ],
   },
   {
@@ -107,6 +123,13 @@ const dataTableColumns = [
   { key: 'role', label: 'Role', sortable: true, filterable: true },
   { key: 'status', label: 'Status', filterable: true },
 ] satisfies DataTableColumn[]
+
+// Controlled state, saved in localStorage so a reload keeps it
+const savedView = JSON.parse(localStorage.getItem('docs-dt-view') ?? 'null') as { sort: DataTableSort; hidden: string[] } | null
+const viewSort = ref<DataTableSort>(savedView?.sort ?? { key: 'name', dir: 'asc' })
+const viewHidden = ref<string[]>(savedView?.hidden ?? ['email'])
+watch([viewSort, viewHidden], () => localStorage.setItem('docs-dt-view', JSON.stringify({ sort: viewSort.value, hidden: viewHidden.value })))
+const viewRowClass = (row: Record<string, any>) => (row.status === 'Inactive' ? 'opacity-60' : '')
 
 const dataTableSelected = ref<Record<string, any>[]>([])
 const dataTableRowSelected = ref<Record<string, any>[]>([])
@@ -484,6 +507,41 @@ async function onFetch(params: DataTableFetchParams) {
           @fetch="onDtFetch"
           @update:page="dtServerPage = $event"
         />
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Controlled state"
+      description="v-model:sort, v-model:hidden-columns and v-model:expanded hand the table's state to you, to keep in the URL or storage; leave them out and the table keeps its own. This one is saved in localStorage: sort, hide a column from the menu, reload, and it's as you left it. rowClass dims inactive users; caption names the table for screen readers."
+      :code="`<MDataTable
+  v-model:sort=&quot;sort&quot;
+  v-model:hidden-columns=&quot;hidden&quot;
+  :columns=&quot;columns&quot;
+  :rows=&quot;rows&quot;
+  column-toggle
+  caption=&quot;Team members&quot;
+  :row-class=&quot;(row) => row.status === 'Inactive' ? 'opacity-60' : ''&quot;
+/>`"
+      :script="`import type { DataTableSort } from '@m3ui-vue/m3ui-vue'
+
+const saved = JSON.parse(localStorage.getItem('team-view') ?? 'null')
+const sort = ref<DataTableSort>(saved?.sort ?? { key: 'name', dir: 'asc' })
+const hidden = ref<string[]>(saved?.hidden ?? ['email'])
+watch([sort, hidden], () =>
+  localStorage.setItem('team-view', JSON.stringify({ sort: sort.value, hidden: hidden.value })))`"
+    >
+      <div class="flex w-full flex-col gap-2">
+        <MDataTable
+          v-model:sort="viewSort"
+          v-model:hidden-columns="viewHidden"
+          :columns="dataTableColumns"
+          :rows="rows"
+          column-toggle
+          caption="Team members"
+          :row-class="viewRowClass"
+          :per-page="5"
+        />
+        <code class="text-body-small text-on-surface-variant">sort: {{ JSON.stringify(viewSort) }} · hidden: {{ JSON.stringify(viewHidden) }}</code>
       </div>
     </ComponentDemo>
 
