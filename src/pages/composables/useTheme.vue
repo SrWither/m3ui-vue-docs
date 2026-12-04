@@ -6,7 +6,7 @@ import TypesTable from '@/components/TypesTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { TypeDef } from '@/components/TypesTable.vue'
 
-const { theme, cycle } = useTheme()
+const { theme, isDark, cycle } = useTheme()
 
 const themeIcon = { light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' } as const
 
@@ -16,6 +16,7 @@ const types: TypeDef[] = [
     description: 'Returned object — module-level state, so every call site shares the same theme',
     fields: [
       { name: 'theme', type: 'Ref<Theme>', description: "The chosen scheme. Assign it to switch: theme.value = 'dark'" },
+      { name: 'isDark', type: 'Readonly<Ref<boolean>>', description: "Whether dark is showing right now: theme resolved against the device setting when it's 'system' (a chart or a map style can follow it). On the server only an explicit 'dark' is known, so 'system' renders as light" },
       { name: 'cycle', type: '() => void', description: 'Steps light → dark → system → light, for a single toggle button' },
     ],
   },
@@ -65,7 +66,7 @@ const { theme } = useTheme()`"
 
     <ComponentDemo
       title="One toggle button"
-      description="cycle() steps through the three schemes, for a compact app bar button."
+      description="cycle() steps through the three schemes, for a compact app bar button. isDark says which one is showing, with system resolved."
       :code="`<MIconButton
   :icon=&quot;{ light: 'light_mode', dark: 'dark_mode', system: 'brightness_auto' }[theme]&quot;
   label=&quot;Change theme&quot;
@@ -73,11 +74,11 @@ const { theme } = useTheme()`"
 />`"
       :script="`import { useTheme } from '@m3ui-vue/m3ui-vue'
 
-const { theme, cycle } = useTheme()`"
+const { theme, isDark, cycle } = useTheme()`"
     >
       <div class="flex items-center gap-3">
         <MIconButton :icon="themeIcon[theme]" label="Change theme" variant="tonal" @click="cycle" />
-        <span class="text-body-large">Current: <strong>{{ theme }}</strong></span>
+        <span class="text-body-large">Current: <strong>{{ theme }}</strong> (showing {{ isDark ? 'dark' : 'light' }})</span>
       </div>
     </ComponentDemo>
 
