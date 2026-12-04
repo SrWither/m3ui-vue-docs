@@ -47,6 +47,7 @@ const defaultsCode = `/* theme.css */
 @theme {
   --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, 'Fira Code', Consolas, monospace;
+  --font-brand: var(--font-sans); /* display + headline styles */
 }`
 
 const overrideCode = `@import 'tailwindcss';
@@ -57,6 +58,8 @@ const overrideCode = `@import 'tailwindcss';
 @theme {
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* optional: a brand face for display and headline text only */
+  --font-brand: 'Fraunces', Georgia, serif;
 }`
 
 const fontsourceInstallCode = `pnpm add @fontsource/inter @fontsource/jetbrains-mono`
@@ -106,6 +109,9 @@ document.documentElement.style.removeProperty('--font-sans')`
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-mono</code> for code in
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MCodeEditor</code> and
       <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">MMarkdown</code>.
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-brand</code> is M3's brand
+      typeface: the display and headline styles use it, while title, body and label keep the plain one. It follows
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">--font-sans</code> until you set it.
       The library doesn't ship the font files — if Roboto isn't loaded, text falls back to the system font.
     </p>
     <div class="mb-10">
