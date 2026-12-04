@@ -44,6 +44,7 @@ const versions: Version[] = [
       fixed: [
         'Dialogs, sheets, the modal drawer and rail, the command palette and spotlight move focus inside, keep Tab there and give it back on close',
         'MNumberField\'s step buttons follow the locale',
+        'MMultiSelect: the search bar no longer lets the options show through while the list scrolls',
         'Custom colors on MChip, MButton and the color panel work with any CSS color, not only hex',
         'useToast on the server no longer leaks toasts between requests',
         'Expressive menu groups and push submenus no longer break hydration in Nuxt',

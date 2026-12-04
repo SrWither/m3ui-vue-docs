@@ -17,6 +17,16 @@ const multiOptions = [
   { label: 'Svelte', value: 'svelte' },
   { label: 'Angular', value: 'angular' },
   { label: 'Solid', value: 'solid' },
+  { label: 'Qwik', value: 'qwik' },
+  { label: 'Preact', value: 'preact' },
+  { label: 'Lit', value: 'lit' },
+  { label: 'Ember', value: 'ember' },
+  { label: 'Alpine.js', value: 'alpinejs' },
+  { label: 'Astro', value: 'astro' },
+  { label: 'Nuxt', value: 'nuxt' },
+  { label: 'Next.js', value: 'nextjs' },
+  { label: 'SvelteKit', value: 'sveltekit' },
+  { label: 'Remix', value: 'remix' },
 ]
 
 const multiObjectVal = ref<unknown[]>([])
