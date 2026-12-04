@@ -13,10 +13,14 @@ const props = defineProps<{
 
 const activeTab = ref<string | number>('preview')
 
+// A snippet that doesn't start with a tag is plain TS (a composable demo): the
+// vue parser would treat it all as HTML text and leave it uncolored
+const codeIsScript = computed(() => !props.code.trimStart().startsWith('<'))
+
 const tabs = computed(() => {
   const t = [
     { value: 'preview', label: 'Preview', icon: 'visibility' },
-    { value: 'template', label: 'Template', icon: 'code' },
+    { value: 'template', label: codeIsScript.value ? 'Code' : 'Template', icon: 'code' },
   ]
   if (props.script) {
     t.push({ value: 'script', label: 'Script', icon: 'data_object' })
@@ -45,7 +49,7 @@ const tabs = computed(() => {
     <div v-show="activeTab === 'template'" class="p-4">
       <MCodeEditor
         :model-value="code"
-        language="vue"
+        :language="codeIsScript ? 'typescript' : 'vue'"
         :readonly="true"
         :line-numbers="false"
         min-height="60px"
