@@ -13,6 +13,9 @@ import type { SlotDef } from '@/components/SlotsTable.vue'
 const toast = useToast()
 
 const dialogOpen = ref(false)
+const focusDialog = ref(false)
+const focusName = ref('')
+const focusEmail = ref('')
 const iconDialogOpen = ref(false)
 const fullscreenDialog = ref(false)
 const fullscreenFormDialog = ref(false)
@@ -79,7 +82,7 @@ const dialogSlots: SlotDef[] = [
   <div>
     <h1 class="mb-2 text-headline-large font-medium">MDialog</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
-      The generic M3 modal shell — Escape, scroll lock, and Teleport are handled internally. Supports a
+      The generic M3 modal shell — Escape, scroll lock, focus and Teleport are handled internally. Supports a
       centered card, a full-screen variant, and an optional icon that centers the title per spec.
     </p>
 
@@ -104,6 +107,32 @@ const dialogSlots: SlotDef[] = [
         <template #actions>
           <MButton variant="text" @click="dialogOpen = false">Cancel</MButton>
           <MButton @click="dialogOpen = false">OK</MButton>
+        </template>
+      </MDialog>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Keyboard focus"
+      description="Focus moves into the dialog when it opens: to an element with autofocus (or data-autofocus), else the first control that isn't the close button. Tab and Shift+Tab stay inside, and closing (Escape, a button, the scrim) puts focus back on the button that opened it. Try it with the keyboard: Tab to the button, Enter, type, Tab around, Escape. Sheets, the modal drawer and rail, MCommandPalette and MSpotlightSearch do the same."
+      :code="`<MDialog v-model=&quot;open&quot; title=&quot;Invite someone&quot;>
+  <MTextField v-model=&quot;name&quot; label=&quot;Name&quot; />
+  <!-- autofocus picks the starting field -->
+  <MTextField v-model=&quot;email&quot; label=&quot;Email&quot; type=&quot;email&quot; autofocus />
+  <template #actions>
+    <MButton variant=&quot;text&quot; @click=&quot;open = false&quot;>Cancel</MButton>
+    <MButton @click=&quot;open = false&quot;>Invite</MButton>
+  </template>
+</MDialog>`"
+    >
+      <MButton @click="focusDialog = true">Invite someone</MButton>
+      <MDialog v-model="focusDialog" title="Invite someone">
+        <div class="flex flex-col gap-4 pt-2">
+          <MTextField v-model="focusName" label="Name" />
+          <MTextField v-model="focusEmail" label="Email" type="email" autofocus />
+        </div>
+        <template #actions>
+          <MButton variant="text" @click="focusDialog = false">Cancel</MButton>
+          <MButton @click="focusDialog = false">Invite</MButton>
         </template>
       </MDialog>
     </ComponentDemo>

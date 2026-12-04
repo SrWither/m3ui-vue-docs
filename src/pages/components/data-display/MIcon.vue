@@ -9,6 +9,9 @@ const iconProps: PropDef[] = [
   { name: 'name', type: 'string', description: 'Material Symbol name (e.g. "settings", "favorite") — required' },
   { name: 'size', type: 'number', default: '24', description: 'Icon size in px' },
   { name: 'filled', type: 'boolean', default: 'false', description: "Filled glyph (the font's FILL axis), as M3 draws a selected icon. Needs the font loaded with FILL, as in Setup" },
+  { name: 'weight', type: 'number', description: "Stroke weight, the font's wght axis: 100 (thin) to 700 (bold); 400 is the default" },
+  { name: 'grade', type: 'number', description: 'Grade, the GRAD axis: -50 (lighter, for light icons on dark) to 200 (heavier, for emphasis); 0 is the default' },
+  { name: 'opticalSize', type: 'number', description: 'Optical size, the opsz axis (20–48): the stroke tuned for that size. Defaults to follow size' },
   { name: 'mirror', type: 'boolean', description: 'Mirror the glyph in a right-to-left layout. By default only the icons that point along the text are (arrows, chevrons, send, undo, redo, lists…); true or false forces it for this one' },
   { name: 'label', type: 'string', description: 'What the icon means, when nothing next to it says so: it becomes an image with this name. Without it the icon is decorative and hidden from screen readers, which would otherwise read its name (e.g. "arrow_drop_down")' },
 ]
@@ -82,6 +85,31 @@ const iconProps: PropDef[] = [
         <div v-for="n in ['favorite', 'home', 'star', 'bookmark', 'notifications']" :key="n" class="flex items-center gap-2">
           <MIcon :name="n" :size="32" class="text-primary" />
           <MIcon :name="n" :size="32" filled class="text-primary" />
+        </div>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Weight and grade"
+      description="The Material Symbols font is variable: weight sets the stroke (100–700), grade fine-tunes its thickness without changing the size (-50 for light icons on a dark background, up to 200 for emphasis), opticalSize the stroke tuned for a size (20–48). The axes need the font loaded with them, as the link in Setup does."
+      :code="`<MIcon name=&quot;settings&quot; :weight=&quot;100&quot; />
+<MIcon name=&quot;settings&quot; :weight=&quot;400&quot; />
+<MIcon name=&quot;settings&quot; :weight=&quot;700&quot; />
+<MIcon name=&quot;settings&quot; :grade=&quot;-25&quot; />
+<MIcon name=&quot;settings&quot; :grade=&quot;200&quot; />`"
+    >
+      <div class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <div v-for="w in [100, 200, 300, 400, 500, 600, 700]" :key="w" class="flex flex-col items-center gap-1">
+            <MIcon name="settings" :size="36" :weight="w" class="text-primary" />
+            <span class="text-label-small text-on-surface-variant">{{ w }}</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-6">
+          <div v-for="g in [-50, -25, 0, 100, 200]" :key="g" class="flex flex-col items-center gap-1">
+            <MIcon name="favorite" :size="36" :grade="g" class="text-primary" />
+            <span class="text-label-small text-on-surface-variant">GRAD {{ g }}</span>
+          </div>
         </div>
       </div>
     </ComponentDemo>

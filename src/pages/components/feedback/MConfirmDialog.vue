@@ -48,6 +48,8 @@ const confirmEvents: EventDef[] = [
     <p class="mb-8 text-body-large text-on-surface-variant">
       A pre-built confirmation dialog on top of MDialog — title, message, cancel/confirm buttons, a danger
       color mode, and a loading state, so you don't have to hand-roll one for every "are you sure?" prompt.
+      To ask from code without placing one, <RouterLink to="/composables/useconfirm" class="text-primary underline">useConfirm()</RouterLink>
+      opens it for you and returns a promise.
     </p>
 
     <ComponentDemo

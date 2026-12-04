@@ -15,6 +15,44 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.11.0',
+    date: '2026-12-04',
+    changes: {
+      added: [
+        'A warning color role (warning, on-warning, warning-container, on-warning-container), and dynamic color harmonizes success and warning with the seed',
+        'New: MLink, a text link that handles external links (rel, new tab, icon), downloads and a disabled state',
+        'New: useConfirm(), a confirm dialog you await, with a queue and async onConfirm',
+        'MPagination variant="pages": the page numbers',
+        'MAvatar photos (src, alt), icon and slot; avatarSrc on MListItem and MChatBubble',
+        'MDataTable state from outside: v-model:sort, v-model:expanded, v-model:hidden-columns, rowClass, caption, rowKey as a function',
+        'Key sequences in MHotkeys (\'g i\')',
+        'createM3UI({ motionScheme, reducedMotion }): one motion scheme for the app and a reduced-motion switch',
+        'Polish (plLocale) and plural forms in locale strings (formatMessage)',
+        'MIconButton width (narrow, default, wide), MText emphasized variants, MIcon weight/grade/opticalSize and a --font-brand token',
+        'description on MCheckbox, MSwitch, MRadio and MRadioGroup options',
+        'useToast description and max, useTheme isDark',
+      ],
+      changed: [
+        'Attributes on form fields (inputmode, maxlength, aria-*…) reach the native input; class, style, id and data-* stay on the wrapper',
+        'Warning alerts, results and toasts are amber (the warning role), success toasts use the theme\'s success',
+        'Small buttons and icon buttons take a 48px tap on touch screens',
+        'A hidden MDataTable column can be shown again from the column menu',
+        'useDevice is right from the first render and follows the SSR viewport',
+        'MButton with a custom color picks its text color by contrast, and the tonal variant is tinted',
+        'Focus rings are secondary everywhere (a few components used primary), and chip remove buttons hover at 8%',
+      ],
+      fixed: [
+        'Dialogs, sheets, the modal drawer and rail, the command palette and spotlight move focus inside, keep Tab there and give it back on close',
+        'MNumberField\'s step buttons follow the locale',
+        'MMultiSelect: the search bar no longer lets the options show through while the list scrolls',
+        'Custom colors on MChip, MButton and the color panel work with any CSS color, not only hex',
+        'useToast on the server no longer leaks toasts between requests',
+        'Expressive menu groups and push submenus no longer break hydration in Nuxt',
+        'Keyboard focus rings show again in MCarousel, the color picker, MImageCropper, MSpreadsheet, MPdfSigner, MScrollField and MFlow nodes',
+      ],
+    },
+  },
+  {
     version: '1.10.2',
     date: '2026-12-02',
     changes: {

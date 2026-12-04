@@ -1,5 +1,5 @@
 import { ref } from 'vue'
-import { esLocale, frLocale, ptLocale, deLocale, jaLocale, zhLocale, koLocale, arLocale } from '@m3ui-vue/m3ui-vue/locales'
+import { esLocale, frLocale, ptLocale, deLocale, jaLocale, zhLocale, koLocale, arLocale, plLocale } from '@m3ui-vue/m3ui-vue/locales'
 import type { M3Locale } from '@m3ui-vue/m3ui-vue'
 import { setSiteDirection } from './useSiteDirection'
 
@@ -19,6 +19,7 @@ export const localeOptions: LocaleOption[] = [
   { id: 'zh', label: '中文', locale: zhLocale },
   { id: 'ko', label: '한국어', locale: koLocale },
   { id: 'ar', label: 'العربية', locale: arLocale },
+  { id: 'pl', label: 'Polski', locale: plLocale },
 ]
 
 const STORAGE_KEY = 'm3ui-docs-locale'

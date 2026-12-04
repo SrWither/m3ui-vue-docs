@@ -8,6 +8,8 @@ import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 import type { SlotDef } from '@/components/SlotsTable.vue'
 
+const backup = ref(true)
+const backupCell = ref(false)
 const checked = ref(false)
 const indeterminate = ref(true)
 
@@ -16,6 +18,7 @@ const checkboxProps: PropDef[] = [
   { name: 'indeterminate', type: 'boolean', default: 'false', description: 'Indeterminate state' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the checkbox' },
   { name: 'label', type: 'string', description: 'Label text — overridden by the default slot when present' },
+  { name: 'description', type: 'string', description: 'Supporting text under the label; screen readers read it as the description' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Checked/indeterminate color' },
   { name: 'ariaLabel', type: 'string', description: 'Accessible name for the input when there\'s no visible label (e.g. a checkbox in a table or list row)' },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -84,6 +87,17 @@ const val = ref(false)`"
       <MCheckbox :model-value="true">
         I agree to the <a href="#" class="text-primary underline" @click.prevent>Terms of Service</a>
       </MCheckbox>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="With description"
+      description="description adds a line of supporting text under the label, like a two-line list item; it's linked to the checkbox so screen readers read it too."
+      :code="`<MCheckbox v-model=&quot;backup&quot; label=&quot;Back up photos&quot; description=&quot;Over Wi-Fi only, while charging&quot; />`"
+    >
+      <div class="flex flex-col gap-2">
+        <MCheckbox v-model="backup" label="Back up photos" description="Over Wi-Fi only, while charging" />
+        <MCheckbox v-model="backupCell" label="Use mobile data" description="May cost extra with your carrier" />
+      </div>
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

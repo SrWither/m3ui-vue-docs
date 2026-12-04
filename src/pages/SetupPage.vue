@@ -66,6 +66,8 @@ app.use(createM3UI({ palette: 'teal' })) // optional — sets initial palette
 // app.use(createM3UI({ palette: 'teal', storagePrefix: 'admin' }))
 // no press ripple anywhere (the state layer stays):
 // app.use(createM3UI({ ripple: false }))
+// one motion scheme for the whole app (M3 Expressive's bouncier springs), and reduced motion forced on:
+// app.use(createM3UI({ motionScheme: 'expressive', reducedMotion: 'always' }))
 app.mount('#app')`
 
 const optionalCode = `// Only import what you need — these have their own entry points
@@ -168,11 +170,14 @@ const optionalDeps = [
         <MCodeEditor :model-value="fontsCode" language="html" :readonly="true" :line-numbers="false" min-height="50px" max-height="150px" class="mb-4" />
         <p class="mb-2 text-label-large font-medium text-on-surface">Option B — self-hosted (offline / no third-party requests)</p>
         <p class="mb-3 text-body-medium text-on-surface-variant">
-          The CDN link needs network access to <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">fonts.googleapis.com</code>, which won't work offline or behind a restrictive firewall. Install
+          The CDN link needs network access to <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">fonts.googleapis.com</code> (styles) and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">fonts.gstatic.com</code> (font files), which won't work offline, behind a restrictive firewall, or under a Content Security Policy that doesn't list them in <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">style-src</code> / <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">font-src</code>. Self-hosting needs no CSP entry beyond <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">'self'</code>. Install
           <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">material-symbols</code> (icons) and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">@fontsource/*</code> (text) — they ship the <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">.woff2</code> files locally — and import them from your main stylesheet instead:
         </p>
         <MCodeEditor :model-value="fontsOfflineInstallCode" language="javascript" :readonly="true" :line-numbers="false" min-height="50px" max-height="80px" class="mb-3" />
         <MCodeEditor :model-value="fontsOfflineCssCode" language="css" :readonly="true" :line-numbers="false" min-height="50px" max-height="160px" />
+        <p class="mt-3 text-body-medium text-on-surface-variant">
+          The icon package is the full variable font (fill, weight, grade and optical size), so MIcon's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">filled</code>, <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">weight</code>, <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">grade</code> and <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">opticalSize</code> work the same as with the CDN link. A CDN link trimmed to fewer axes ignores the missing ones.
+        </p>
         <p class="mt-3 text-body-medium text-on-surface-variant">
           Roboto isn't required — without it, text falls back to the system font. To use a different typeface (build time or runtime), see
           <RouterLink to="/styles/typography" class="text-primary underline">Typography</RouterLink>.

@@ -10,7 +10,7 @@ const useDeviceTypes: TypeDef[] = [
     name: 'UseDeviceReturn',
     description: 'The object returned by useDevice().',
     fields: [
-      { name: 'isMobile', type: 'Ref<boolean>', required: true, description: 'true when window.innerWidth is below the 768px breakpoint' },
+      { name: 'isMobile', type: 'Readonly<Ref<boolean>>', required: true, description: 'true when window.innerWidth is below the 768px breakpoint. Right from the first render in the browser; with server rendering, the viewport createM3UI was given (the Nuxt module\'s viewport cookie), else false' },
     ],
   },
 ]
@@ -23,7 +23,9 @@ const { isMobile } = useDevice()
     <h1 class="mb-2 text-headline-large font-medium">useDevice</h1>
     <p class="mb-8 text-body-large text-on-surface-variant">
       A composable that reactively tracks whether the viewport is mobile-sized, backed by a single shared
-      window resize listener regardless of how many components call it.
+      window resize listener regardless of how many components call it. With server rendering it starts from the
+      viewport <code>createM3UI({ initialState: { viewport } })</code> was given (the Nuxt module keeps it in a
+      cookie), so a phone gets its mobile markup from the server on instead of switching after it loads.
     </p>
 
     <ComponentDemo

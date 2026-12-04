@@ -14,7 +14,7 @@ const statCardProps: PropDef[] = [
   { name: 'icon', type: 'string', description: 'Material Symbol icon shown in a colored container on the right' },
   { name: 'trend', type: 'number', description: 'Percentage change — positive shows green/up, negative red/down, zero neutral/flat' },
   { name: 'trendLabel', type: 'string', description: 'Text next to the trend indicator (e.g. "vs last month")' },
-  { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success'", default: "'primary'", description: 'Icon container color' },
+  { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error' | 'success' | 'warning'", default: "'primary'", description: 'Icon container color' },
   { name: 'loading', type: 'boolean', default: 'false', description: 'Show a skeleton placeholder instead of the value' },
 ]
 

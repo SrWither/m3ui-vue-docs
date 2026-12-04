@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
+const dnd = ref(false)
 const switchVal = ref(true)
 const switchNoIconVal = ref(true)
 
@@ -13,6 +14,7 @@ const switchProps: PropDef[] = [
   { name: 'modelValue', type: 'boolean', description: 'Toggle state (v-model)' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables the switch' },
   { name: 'label', type: 'string', description: 'Label text' },
+  { name: 'description', type: 'string', description: 'Supporting text under the label; screen readers read it as the description' },
   { name: 'color', type: "'primary' | 'secondary' | 'tertiary' | 'error'", default: "'primary'", description: 'Track/thumb color when on' },
   { name: 'icon', type: 'boolean', default: 'true', description: "M3 officially has two Switch variants — with a check icon inside the thumb, and without (Compose's actual default). Set to false for the plain/no-icon variant." },
   { name: 'error', type: 'boolean | string', description: 'Error state. A string is also the message' },
@@ -75,6 +77,14 @@ const val = ref(true)`"
       :script="`const val = ref(true)`"
     >
       <MSwitch v-model="switchNoIconVal" :icon="false" label="No icon" />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="With description"
+      description="description adds supporting text under the label, read by screen readers as the switch's description."
+      :code="`<MSwitch v-model=&quot;dnd&quot; label=&quot;Do not disturb&quot; description=&quot;Silences calls and notifications&quot; />`"
+    >
+      <MSwitch v-model="dnd" label="Do not disturb" description="Silences calls and notifications" />
     </ComponentDemo>
 
     <h3 class="mb-3 mt-6 text-title-large font-medium">Props</h3>

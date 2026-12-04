@@ -6,6 +6,7 @@ import PropsTable from '@/components/PropsTable.vue'
 import ComponentPager from '@/components/ComponentPager.vue'
 import type { PropDef } from '@/components/PropsTable.vue'
 
+const shipping = ref('standard')
 const radioVal = ref('a')
 const radioOptions = [
   { label: 'Small', value: 'sm' },
@@ -17,7 +18,7 @@ const radioColorVal = ref('error')
 
 const radioGroupProps: PropDef[] = [
   { name: 'modelValue', type: 'unknown', description: 'Selected value (v-model)' },
-  { name: 'options', type: '{ label: string, value: unknown, disabled?: boolean }[]', description: 'Radio options' },
+  { name: 'options', type: '{ label: string, value: unknown, description?: string, disabled?: boolean }[]', description: 'Radio options; description adds supporting text under an option' },
   { name: 'label', type: 'string', description: 'Group label' },
   { name: 'direction', type: "'column' | 'row'", default: "'column'", description: 'Layout direction' },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables all radios' },
@@ -69,6 +70,30 @@ const radioGroupProps: PropDef[] = [
         color="error"
         label="Priority"
         direction="row"
+      />
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Options with descriptions"
+      description="Give an option a description to explain it under its label."
+      :code="`<MRadioGroup
+  v-model=&quot;shipping&quot;
+  label=&quot;Shipping&quot;
+  :options=&quot;[
+    { label: 'Standard', value: 'standard', description: '3–5 business days · Free' },
+    { label: 'Express', value: 'express', description: 'Next business day · $9.99' },
+    { label: 'Pickup', value: 'pickup', description: 'Ready in 2 hours at the store' },
+  ]&quot;
+/>`"
+    >
+      <MRadioGroup
+        v-model="shipping"
+        label="Shipping"
+        :options="[
+          { label: 'Standard', value: 'standard', description: '3–5 business days · Free' },
+          { label: 'Express', value: 'express', description: 'Next business day · $9.99' },
+          { label: 'Pickup', value: 'pickup', description: 'Ready in 2 hours at the store' },
+        ]"
       />
     </ComponentDemo>
 

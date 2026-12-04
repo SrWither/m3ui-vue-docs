@@ -109,7 +109,21 @@ import {
   zhLocale,  // Chinese (Simplified)
   koLocale,  // Korean
   arLocale,  // Arabic (pair it with dir="rtl", see Right to left)
+  plLocale,  // Polish
 } from '@m3ui-vue/m3ui-vue/locales'`
+
+const pluralCode = `// A count in a locale string can carry plural forms; Intl.PluralRules picks one for the locale's lang
+app.use(createM3UI({
+  locale: {
+    lang: 'pl',
+    commentShowReplies: 'Pokaż {count, plural, one {# odpowiedź} few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}}',
+  },
+}))
+
+// the same helper for your own strings
+import { formatMessage } from '@m3ui-vue/m3ui-vue'
+formatMessage('{n, plural, one {# file} other {# files}} uploaded', { n: 3 }, 'en') // '3 files uploaded'
+formatMessage('{n, plural, =0 {Nothing yet} one {# file} other {# files}}', { n: 0 }) // 'Nothing yet'`
 
 const composableCode = `<script setup>
 import { useLocale } from '@m3ui-vue/m3ui-vue'
@@ -253,6 +267,26 @@ const fullSpanishCode = `app.use(createM3UI({
     </p>
     <MCodeEditor :model-value="presetsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="300px" class="mb-6" />
     <MCodeEditor :model-value="availablePresetsCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="250px" class="mb-10" />
+
+    <h3 class="mb-2 text-title-medium font-medium">Plurals</h3>
+    <p class="mb-3 text-body-medium text-on-surface-variant">
+      Strings with a count (“{count} places”, “{n} nights”) accept plural forms in the ICU style:
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">{n, plural, one {# night} other {# nights}}</code>,
+      with <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">#</code> for the number and
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">zero</code> /
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">one</code> /
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">two</code> /
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">few</code> /
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">many</code> /
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">other</code> or an exact
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">=0</code>, chosen by
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">Intl.PluralRules</code> for the
+      locale's <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">lang</code>. Plain strings keep
+      working; the Polish preset uses plural forms where its grammar needs them (1 miejsce, 2 miejsca, 5 miejsc).
+      <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">formatMessage()</code> does the same for
+      your own strings.
+    </p>
+    <MCodeEditor :model-value="pluralCode" language="typescript" :readonly="true" :line-numbers="false" min-height="50px" max-height="280px" class="mb-10" />
 
     <!-- Dynamic locale -->
     <h2 class="mb-4 text-headline-small font-medium">Dynamic locale</h2>
@@ -433,6 +467,10 @@ const fullSpanishCode = `app.use(createM3UI({
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">paginationPage</td><td class="px-4 py-2">'Page {page} of {pages}'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">previousPage</td><td class="px-4 py-2">'Previous page'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">nextPage</td><td class="px-4 py-2">'Next page'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">firstPage / lastPage</td><td class="px-4 py-2">'First page' / 'Last page'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">goToPage</td><td class="px-4 py-2">'Page {page}'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">pagination</td><td class="px-4 py-2">'Pagination'</td><td class="px-4 py-2 text-on-surface-variant">MPagination</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">opensInNewTab</td><td class="px-4 py-2">'opens in a new tab'</td><td class="px-4 py-2 text-on-surface-variant">MLink</td></tr>
         </tbody>
       </table>
     </div>

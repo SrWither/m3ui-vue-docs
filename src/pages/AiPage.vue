@@ -65,7 +65,7 @@ const mcpJsonCode = `{
       that speaks MCP (Claude Code, Cursor, Kiro…) can use it to:
     </p>
     <ul class="mb-4 list-disc space-y-2 ps-6 text-body-medium text-on-surface-variant">
-      <li>search components, composables, directives, theme tokens, icons and locale keys, in English or Polish;</li>
+      <li>search components, composables, directives, theme tokens, icons and locale keys (English names, with synonyms and typo tolerance);</li>
       <li>read a component's full API, generated from the library's own <code class="rounded bg-surface-container-high px-1.5 py-0.5 text-primary">api.json</code>, plus curated notes and examples;</li>
       <li>follow Material 3 and Expressive guidelines and recipes for common screens;</li>
       <li>

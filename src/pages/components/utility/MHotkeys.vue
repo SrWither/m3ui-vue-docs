@@ -18,7 +18,7 @@ const hotkeyTypes: TypeDef[] = [
   {
     name: 'HotkeyBinding',
     fields: [
-      { name: 'keys', type: 'string', required: true, description: "Key combo, e.g. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' is Cmd on Mac, Ctrl elsewhere)" },
+      { name: 'keys', type: 'string', required: true, description: "Key combo, e.g. 'mod+s', 'mod+shift+z', 'shift+n', 'escape' ('mod' is Cmd on Mac, Ctrl elsewhere), or a sequence of them separated by spaces: 'g i' is g, then i within a second" },
       { name: 'label', type: 'string', required: true, description: 'Display name shown in the overlay' },
       { name: 'handler', type: '() => void', required: true, description: 'Callback invoked when the combo is pressed' },
       { name: 'group', type: 'string', description: 'Groups related bindings together in the overlay' },
@@ -32,6 +32,14 @@ const hotkeyBindings: HotkeyBinding[] = [
   { keys: 'mod+s', label: 'Save', handler: () => hotkeyLog.value.push('Save'), group: 'File' },
   { keys: 'mod+/', label: 'Command Palette', handler: () => hotkeyLog.value.push('Palette'), group: 'Navigation' },
   { keys: 'mod+k', label: 'Search', handler: () => hotkeyLog.value.push('Search'), group: 'Navigation' },
+]
+
+const sequenceLog = ref<string[]>([])
+const sequenceBindings: HotkeyBinding[] = [
+  { keys: 'g i', label: 'Go to Inbox', handler: () => sequenceLog.value.push('Inbox'), group: 'Go to' },
+  { keys: 'g s', label: 'Go to Starred', handler: () => sequenceLog.value.push('Starred'), group: 'Go to' },
+  { keys: 'g d', label: 'Go to Drafts', handler: () => sequenceLog.value.push('Drafts'), group: 'Go to' },
+  { keys: 'n', label: 'Next conversation', handler: () => sequenceLog.value.push('Next'), group: 'Actions' },
 ]
 
 const disabledBindings: HotkeyBinding[] = [
@@ -73,6 +81,25 @@ const disabledBindings: HotkeyBinding[] = [
         <p v-if="hotkeyLog.length" class="mt-3 text-body-medium text-on-surface-variant">
           Last action: {{ hotkeyLog[hotkeyLog.length - 1] }}
         </p>
+      </div>
+    </ComponentDemo>
+
+    <ComponentDemo
+      title="Sequences"
+      description="Separate steps with spaces for Gmail-style shortcuts: 'g i' fires when i follows g within a second. A key that continues a sequence belongs to it, so the plain n binding below doesn't fire for the n of a sequence. Like single plain keys, sequences without a modifier are ignored while typing in a field."
+      :code="`<template>
+  <MHotkeys :bindings=&quot;bindings&quot; show-overlay />
+</template>`"
+      :script="`const bindings = [
+  { keys: 'g i', label: 'Go to Inbox', handler: () => router.push('/inbox'), group: 'Go to' },
+  { keys: 'g s', label: 'Go to Starred', handler: () => router.push('/starred'), group: 'Go to' },
+  { keys: 'g d', label: 'Go to Drafts', handler: () => router.push('/drafts'), group: 'Go to' },
+  { keys: 'n', label: 'Next conversation', handler: next, group: 'Actions' },
+]`"
+    >
+      <div class="flex w-full flex-col gap-3">
+        <MHotkeys :bindings="sequenceBindings" show-overlay />
+        <p class="text-body-small text-on-surface-variant">Fired: {{ sequenceLog.length ? sequenceLog.slice(-6).join(' · ') : 'press g, then i, s or d' }}</p>
       </div>
     </ComponentDemo>
 
