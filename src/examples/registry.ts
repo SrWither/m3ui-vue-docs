@@ -225,6 +225,15 @@ export const examples: ExampleApp[] = [
     uses: ['MFloorPlan', 'MSegmentedButton', 'MChip', 'MNumberField', 'MSlider', 'MBottomSheet', 'MMenu', 'useToast'],
     component: () => import('./floor/FloorExample.vue'),
   },
+  {
+    id: 'casino',
+    title: 'Casino',
+    description:
+      'A play-chip casino around the games family: blackjack on a felt table, European roulette with every bet on the layout, a slot machine whose paytable shows the real odds, dice, a coin toss, scratch tickets and a daily bonus wheel.',
+    icon: 'playing_cards',
+    uses: ['MPlayingCard', 'MBetChip', 'MRoulette', 'MRouletteTable', 'MSlotMachine', 'MDice', 'MCoinFlip', 'MScratchCard', 'MSpinWheel', 'MScheme', 'MAnimatedNumber', 'useConfetti'],
+    component: () => import('./casino/CasinoExample.vue'),
+  },
 ]
 
 export const exampleSource = (id: string) => `${SOURCE_BASE}/${id}`

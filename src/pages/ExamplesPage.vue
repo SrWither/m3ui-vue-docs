@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MButton, MIcon, MChip, MShape } from '@m3ui-vue/m3ui-vue'
+import { MBetChip, MButton, MIcon, MChip, MPlayingCard, MShape } from '@m3ui-vue/m3ui-vue'
 import { examples, exampleSource } from '@/examples/registry'
 </script>
 
@@ -249,6 +249,18 @@ import { examples, exampleSource } from '@/examples/registry'
               :class="[b[3], i === 6 ? 'outline-2 outline-error transition-transform duration-300 group-hover:translate-x-1' : '']"
               :style="{ top: `${5 + (b[0] as number) * 17}%`, left: `${b[1]}%`, width: `${b[2]}%` }"
             />
+          </div>
+          <div v-else-if="e.id === 'casino'" class="absolute inset-[12%] flex items-center justify-center gap-[6%] rounded-2xl bg-[#0b3b2a] p-[5%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
+            <!-- A felt table: a fan of cards and two chips -->
+            <span class="flex transition-transform duration-500 group-hover:-rotate-3">
+              <MPlayingCard rank="A" suit="spades" :width="44" class="-rotate-12" />
+              <MPlayingCard rank="K" suit="hearts" :width="44" class="-ms-5 -translate-y-1" />
+              <MPlayingCard rank="Q" suit="diamonds" :width="44" class="-ms-5 rotate-12" />
+            </span>
+            <span class="flex flex-col gap-1">
+              <MBetChip :value="100" :stack="3" :size="30" />
+              <MBetChip :value="500" :size="30" />
+            </span>
           </div>
           <div v-else-if="e.id === 'recipes'" class="absolute inset-[12%] flex items-center justify-center gap-[4%] rounded-2xl bg-surface p-[5%] shadow-elevation-2 transition-transform duration-300 group-hover:-translate-y-1">
             <span v-for="(d, i) in [{ s: 'Cookie9Sided', c: '#c8432b', b: '#ffdad3' }, { s: 'Clover4Leaf', c: '#e5b92c', b: '#ffefc2' }, { s: 'Sunny', c: '#3b4ca0', b: '#dee0ff' }] as const" :key="i" class="relative flex aspect-[3/4] flex-1 flex-col items-center gap-[8%] rounded-xl p-[6%]" :style="{ background: d.b }">
