@@ -51,8 +51,8 @@ importers:
         specifier: ^6.43.11
         version: 6.43.15
       '@m3ui-vue/m3ui-vue':
-        specifier: ^1.11.1
-        version: 1.11.1(6e4ae89b24e5bb72ebac8524acd45d73)
+        specifier: ^1.12.0
+        version: 1.12.0(6e4ae89b24e5bb72ebac8524acd45d73)
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.3.5(jiti@2.7.0))
@@ -299,8 +299,8 @@ packages:
   '@lezer/rust@1.0.3':
     resolution: {integrity: sha512-XxErOjZzQ7yJt1agUT4fu9qQvESZ3acgoxpPaPTPOiUx+duCjaVAtZGFIgphkHxlN05djdVAIOy/wItShMEjqQ==}
 
-  '@m3ui-vue/m3ui-vue@1.11.1':
-    resolution: {integrity: sha512-zsfKwywBhOaz++SyI/vUcn+40VEZwkRfqlazIpJYF5oZXZ3KJWEvvZ+UGGUE0XnDBIfJRj9W5ZHuRAL/ZiMm1w==}
+  '@m3ui-vue/m3ui-vue@1.12.0':
+    resolution: {integrity: sha512-4RXT+i83hcmiPAiugmraA/R8Pvzv++CjteG8K18X845NU2CLp26opl1sj4F6wjnuO47bR5P2VBO/LvDKWXZnCg==}
     peerDependencies:
       '@codemirror/commands': '*'
       '@codemirror/lang-cpp': '*'
@@ -1991,7 +1991,7 @@ snapshots:
       '@lezer/highlight': 1.2.5
       '@lezer/lr': 1.4.11
 
-  '@m3ui-vue/m3ui-vue@1.11.1(6e4ae89b24e5bb72ebac8524acd45d73)':
+  '@m3ui-vue/m3ui-vue@1.12.0(6e4ae89b24e5bb72ebac8524acd45d73)':
     dependencies:
       shape-morph: 0.4.0
       tailwindcss: 4.3.3
