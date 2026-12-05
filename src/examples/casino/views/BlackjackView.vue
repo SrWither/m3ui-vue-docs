@@ -13,7 +13,8 @@ import ChipRack from '../components/ChipRack.vue'
 const { balance, chip, stake, pay, record } = useCasino()
 const { fire } = useConfetti()
 const { widthClass } = useWindowSizeClass()
-const cardWidth = computed(() => (widthClass.value === 'compact' ? 72 : 108))
+// Cards as big as the window allows: a phone, a tablet, a desktop
+const cardWidth = computed(() => (widthClass.value === 'compact' ? 72 : widthClass.value === 'medium' ? 108 : 140))
 
 type Phase = 'betting' | 'dealing' | 'player' | 'dealer' | 'done'
 interface Dealt extends Card { down: boolean }
@@ -134,9 +135,9 @@ const RESULT: Record<Outcome, { title: string; tone: string }> = {
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-4xl flex-col gap-4 p-3 sm:p-6">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 p-3 sm:p-6">
     <!-- The table -->
-    <section class="cas-felt relative flex min-h-[32rem] flex-col items-center justify-between overflow-hidden rounded-[2rem] px-3 py-6 sm:min-h-[40rem] sm:rounded-[3rem]">
+    <section class="cas-felt relative flex min-h-[32rem] flex-col items-center justify-between overflow-hidden rounded-[2rem] px-3 py-6 sm:min-h-[40rem] sm:rounded-[3rem] lg:min-h-[46rem]">
       <p class="cas-display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-[clamp(1rem,3.2vw,1.6rem)] leading-tight text-white/15">
         Blackjack pays 3 to 2<br /><span class="text-[0.6em] tracking-[0.3em] uppercase">Dealer stands on all 17s</span>
       </p>
@@ -201,7 +202,7 @@ const RESULT: Record<Outcome, { title: string; tone: string }> = {
     <!-- Controls -->
     <section class="flex flex-col items-center gap-4 rounded-[1.75rem] bg-surface-container p-4">
       <template v-if="phase === 'betting' || phase === 'done'">
-        <ChipRack />
+        <ChipRack :size="widthClass === 'compact' ? 48 : 60" />
         <div class="flex flex-wrap justify-center gap-2">
           <MButton variant="text" icon="close" :disabled="!bet" @click="bet = 0">Clear</MButton>
           <MButton v-if="lastBet && !bet" variant="tonal" icon="replay" :disabled="lastBet > balance" @click="rebet">Rebet {{ lastBet }}</MButton>

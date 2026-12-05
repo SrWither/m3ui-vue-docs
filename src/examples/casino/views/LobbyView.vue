@@ -49,7 +49,7 @@ const ago = (t: number) => {
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 p-3 sm:p-6">
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 p-3 sm:p-6">
     <!-- Hero + bonus wheel -->
     <section class="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
       <div class="cas-felt relative flex min-h-64 flex-col justify-end overflow-hidden rounded-[2.5rem] p-6 text-white sm:p-8">
@@ -85,7 +85,7 @@ const ago = (t: number) => {
           size-by-weight
           :center-button="false"
           :disabled="!bonusReady"
-          class="w-full max-w-[15rem]"
+          class="w-full max-w-[20rem]"
         />
         <p class="min-h-6 text-center text-body-medium text-on-surface-variant" aria-live="polite">
           <template v-if="bonus">+{{ chips(bonus) }} chips. See you tomorrow!</template>

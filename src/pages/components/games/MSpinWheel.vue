@@ -99,6 +99,8 @@ const props: PropDef[] = [
   { name: 'centerButton', type: 'boolean', default: 'true', description: 'Show the center button, which spins the wheel' },
   { name: 'landSpread', type: 'number', default: '0.7', description: "How far from the slice's middle it may stop: 0 always the middle, 1 up to the edge" },
   { name: 'disabled', type: 'boolean', default: 'false', description: 'No spinning' },
+  { name: 'labels', type: "'auto' | 'upright' | 'radial'", default: "'auto'", description: "How labels sit: upright (icon at the rim, label across the slice, up to two lines) or radial (hub to rim). 'auto' goes upright when every label fits that way" },
+  { name: 'highlightResult', type: 'boolean', default: 'true', description: 'After a spin, dim the other slices so the result stands out, until the next spin' },
   { name: 'label', type: 'string', description: "Accessible name (defaults to the locale's)" },
 ]
 const events: EventDef[] = [

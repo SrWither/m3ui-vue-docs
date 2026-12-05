@@ -15,8 +15,21 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.13.0',
+    date: '2026-12-05',
+    changes: {
+      added: [
+        'MSpinWheel: labels (auto, upright or radial) and highlightResult',
+      ],
+      changed: [
+        'MSpinWheel redesign: rounded slices with a gap, a rim with pegs, a rounded pointer and a centered hub, icons sized to the wheel, labels upright or along the radius. After a spin the other slices dim (highlightResult, on by default)',
+        'MCoinFlip has thickness: an edge shows while it turns',
+      ],
+    },
+  },
+  {
     version: '1.12.0',
-    date: 'Unreleased',
+    date: '2026-12-04',
     changes: {
       added: [
         'New Games section: MSpinWheel, MRoulette, MRouletteTable, MSlotMachine, MDice, MCoinFlip, MScratchCard, MPlayingCard and MBetChip. They animate to the result you pass (from your server for real money) and draw one with crypto.getRandomValues only when you don\'t',

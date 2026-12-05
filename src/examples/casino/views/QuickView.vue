@@ -6,7 +6,7 @@
  * - Scratch ticket: buy one for 20, the prize is drawn when it's bought and sits under the cover
  */
 import { computed, ref } from 'vue'
-import { MButton, MCoinFlip, MDice, MIcon, MScratchCard, MSegmentedButton, useConfetti } from '@m3ui-vue/m3ui-vue'
+import { MButton, MCoinFlip, MDice, MIcon, MScratchCard, MSegmentedButton, useConfetti, useWindowSizeClass } from '@m3ui-vue/m3ui-vue'
 import type { CoinSide } from '@m3ui-vue/m3ui-vue'
 import { chips, useCasino } from '../useCasino'
 
@@ -15,6 +15,10 @@ const { fire } = useConfetti()
 
 // ── Over / Under 7 ─────────────────────────────────────────────────────────────────────────
 type Call = 'under' | 'seven' | 'over'
+// Bigger dice and coin once there's room for them
+const { widthClass } = useWindowSizeClass()
+const roomy = computed(() => widthClass.value !== 'compact')
+
 const dice = ref<InstanceType<typeof MDice>>()
 const faces = ref([3, 4])
 const call = ref<Call>('over')
@@ -93,15 +97,15 @@ const ticketOpen = computed(() => ticket.value && !ticket.value.revealed)
 </script>
 
 <template>
-  <div class="mx-auto grid w-full max-w-6xl gap-4 p-3 sm:p-6 md:grid-cols-2 xl:grid-cols-3">
+  <div class="mx-auto grid w-full max-w-7xl gap-4 p-3 sm:p-6 md:grid-cols-2 xl:grid-cols-3">
     <!-- Over / Under -->
     <section class="cas-game flex flex-col items-center gap-4 bg-primary-container text-on-primary-container">
       <header class="flex w-full items-center gap-2">
         <MIcon name="casino" filled />
         <h2 class="cas-display flex-1 text-headline-small">Over / Under</h2>
       </header>
-      <div class="cas-felt grid h-40 w-full place-items-center rounded-[1.5rem]">
-        <MDice ref="dice" v-model="faces" :count="2" :size="64" :roll-on-click="false" />
+      <div class="cas-felt grid h-40 w-full place-items-center rounded-[1.5rem] sm:h-56">
+        <MDice ref="dice" v-model="faces" :count="2" :size="roomy ? 88 : 64" :roll-on-click="false" />
       </div>
       <p class="min-h-6 text-body-medium" aria-live="polite">
         <template v-if="diceResult">
@@ -124,8 +128,8 @@ const ticketOpen = computed(() => ticket.value && !ticket.value.revealed)
         <MIcon name="toll" filled />
         <h2 class="cas-display flex-1 text-headline-small">Coin Toss</h2>
       </header>
-      <div class="grid h-40 w-full place-items-center pt-6">
-        <MCoinFlip ref="coin" v-model="side" :size="96" :flip-on-click="false" />
+      <div class="grid h-40 w-full place-items-center pt-6 sm:h-56">
+        <MCoinFlip ref="coin" v-model="side" :size="roomy ? 136 : 96" :flip-on-click="false" />
       </div>
       <p class="min-h-6 text-body-medium" aria-live="polite">
         <template v-if="coinResult">
@@ -152,7 +156,7 @@ const ticketOpen = computed(() => ticket.value && !ticket.value.revealed)
       </header>
       <MScratchCard
         ref="card"
-        class="h-40 w-full max-w-xs rounded-[1.5rem]"
+        class="h-40 w-full max-w-sm rounded-[1.5rem] sm:h-56"
         cover-color="tertiary"
         :hint="ticketOpen ? 'Scratch here' : ''"
         :disabled="!ticketOpen"

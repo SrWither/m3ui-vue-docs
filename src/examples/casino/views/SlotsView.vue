@@ -12,7 +12,7 @@ import { chips, useCasino } from '../useCasino'
 const { balance, stake, pay, record } = useCasino()
 const { fire } = useConfetti()
 const { widthClass } = useWindowSizeClass()
-const symbolSize = computed(() => (widthClass.value === 'compact' ? 64 : 84))
+const symbolSize = computed(() => (widthClass.value === 'compact' ? 64 : widthClass.value === 'medium' ? 84 : 112))
 
 const symbols: (SlotSymbol & { pays: number })[] = [
   { id: 'seven', label: 'Seven', text: '7', color: '#c62828', weight: 1, pays: 60 },
@@ -66,7 +66,7 @@ async function spin() {
 </script>
 
 <template>
-  <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 p-3 sm:p-6 md:flex-row md:items-start">
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-4 p-3 sm:p-6 md:flex-row md:items-start">
     <section class="cas-cabinet flex flex-1 flex-col items-center gap-5 rounded-[2.5rem] p-5 sm:p-8">
       <div class="flex items-center gap-2 text-on-tertiary-container">
         <MIcon name="star" filled :size="20" />
