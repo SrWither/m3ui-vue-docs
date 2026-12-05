@@ -26,8 +26,8 @@ const jsonViewerTypes: TypeDef[] = [
     name: 'JsonViewerLabels',
     description: 'All fields optional — unset ones fall back to the active locale',
     fields: [
-      { name: 'elements', type: 'string', description: "Unit shown after the count on a collapsed array node ('elements')" },
-      { name: 'fields', type: 'string', description: "Unit shown after the count on a collapsed object node ('fields')" },
+      { name: 'elements', type: 'string', description: "Size of a collapsed array node: a template with {count} (plural blocks allowed, see formatMessage), or a bare word shown after the number" },
+      { name: 'fields', type: 'string', description: "Size of a collapsed object node, same format as elements" },
     ],
   },
 ]

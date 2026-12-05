@@ -152,8 +152,8 @@ const fullSpanishCode = `app.use(createM3UI({
     more: 'más',
 
     // Tables
-    selectedCount: 'seleccionado',
-    recordCount: 'registro',
+    selectedCount: '{count, plural, one {# seleccionado} other {# seleccionados}}',
+    recordCount: '{count, plural, one {# registro} other {# registros}}',
     expand: 'Expandir',
     columns: 'Columnas',
     exportCsv: 'Exportar CSV',
@@ -378,8 +378,8 @@ const fullSpanishCode = `app.use(createM3UI({
           <tr class="border-t border-outline-variant bg-primary-container/10">
             <td colspan="3" class="px-4 py-2 text-label-large font-medium text-on-surface">Tables</td>
           </tr>
-          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">selectedCount</td><td class="px-4 py-2">'selected'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable, MTable</td></tr>
-          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">recordCount</td><td class="px-4 py-2">'record'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">selectedCount</td><td class="px-4 py-2">'{count} selected'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable, MTable</td></tr>
+          <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">recordCount</td><td class="px-4 py-2">'{count, plural, one {# record} other {# records}}'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable</td></tr>
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">expand</td><td class="px-4 py-2">'Expand'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable</td></tr>
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">columns</td><td class="px-4 py-2">'Columns'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable</td></tr>
           <tr class="border-t border-outline-variant"><td class="px-4 py-2 font-mono text-primary">exportCsv</td><td class="px-4 py-2">'Export CSV'</td><td class="px-4 py-2 text-on-surface-variant">MDataTable</td></tr>

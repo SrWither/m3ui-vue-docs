@@ -15,6 +15,15 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.11.1',
+    date: '2026-12-04',
+    changes: {
+      fixed: [
+        'Count labels in MDataTable, MTable and MJsonViewer follow each locale\'s plural rules instead of adding an English "s" ("3 seleccionados", "1 Datensatz", "5 rekordów"); a bare word passed as the label no longer gets an "s"',
+      ],
+    },
+  },
+  {
     version: '1.11.0',
     date: '2026-12-04',
     changes: {

@@ -27,7 +27,7 @@ const tableProps: PropDef[] = [
   { name: 'total', type: 'number', default: '0', description: 'Total rows (for server-side pagination)' },
   { name: 'page', type: 'number', default: '1', description: 'Current page (v-model via update:page)' },
   { name: 'searchPlaceholder', type: 'string', description: 'Placeholder for search input (defaults to the locale string)' },
-  { name: 'selectedText', type: 'string', description: "Text for selected count badge, pluralized with 's' (defaults to the locale string)" },
+  { name: 'selectedText', type: 'string', description: 'Text for the selected count badge: a template with {count} (plural blocks allowed, see formatMessage), or a bare word shown after the number (defaults to the locale string)' },
 ]
 
 const tableEvents: EventDef[] = [
