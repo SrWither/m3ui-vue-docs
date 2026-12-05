@@ -174,6 +174,11 @@ const router = createRouter({
       meta: { title: 'Floor plan · Material 3 Vue components' },
     },
     {
+      path: '/components/games',
+      component: () => import('./pages/GamesPage.vue'),
+      meta: { title: 'Games · Material 3 Vue components' },
+    },
+    {
       path: '/components/draw',
       component: () => import('./pages/DrawPage.vue'),
       meta: { title: 'Drawing · Material 3 Vue components' },

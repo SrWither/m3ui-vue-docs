@@ -44,6 +44,7 @@ const SECTIONS = {
   gantt: 'GanttPage.vue',
   draw: 'DrawPage.vue',
   floorplan: 'FloorPlanPage.vue',
+  games: 'GamesPage.vue',
 }
 
 const DEFAULT_DESCRIPTION =

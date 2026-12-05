@@ -15,6 +15,16 @@ interface Version {
 
 const versions: Version[] = [
   {
+    version: '1.12.0',
+    date: 'Unreleased',
+    changes: {
+      added: [
+        'New Games section: MSpinWheel, MRoulette, MRouletteTable, MSlotMachine, MDice, MCoinFlip, MScratchCard, MPlayingCard and MBetChip. They animate to the result you pass (from your server for real money) and draw one with crypto.getRandomValues only when you don\'t',
+        'Roulette rules for client and server: wheel orders, rouletteColor(), outsideNumbers() and settleRoulette() with the standard payouts',
+      ],
+    },
+  },
+  {
     version: '1.11.1',
     date: '2026-12-04',
     changes: {
