@@ -19,6 +19,7 @@ const versions: Version[] = [
     date: '2026-12-05',
     changes: {
       added: [
+        'MMenuBar: a desktop-style menu bar (File, Edit, View…) of MMenus, with submenus, checks, shortcut hints, icon titles and keyboard navigation between menus',
         'MSpinWheel: labels (auto, upright or radial) and highlightResult',
       ],
       changed: [

@@ -5,6 +5,7 @@ import { iconMap } from '@/nav/sections'
 const components = [
   { name: 'MTabs', description: 'Switches between views with an animated sliding indicator.' },
   { name: 'MMenu', description: 'A trigger-based dropdown menu with items, dividers, and submenus.' },
+  { name: 'MMenuBar', description: 'A desktop-style menu bar (File, Edit, View…) of MMenus, with keyboard navigation between titles.' },
   { name: 'MContextMenu', description: 'A right-click context menu using the same item building blocks as MMenu.' },
   { name: 'MBreadcrumbs', description: 'A navigation trail showing the current page\'s hierarchy.' },
   { name: 'MStepper', description: 'A horizontal or vertical multi-step wizard.' },
