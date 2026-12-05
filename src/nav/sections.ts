@@ -74,6 +74,18 @@ export const sections: DrawerSection[] = [
     ],
   },
   {
+    title: 'Integrations',
+    icon: 'extension',
+    collapsible: true,
+    items: [
+      { value: '/integrations/electron', label: 'Electron', icon: 'desktop_windows', to: '/integrations/electron',
+        children: [
+          { value: '/integrations/electron/mtitlebar', label: 'MTitleBar', icon: 'web_asset', to: '/integrations/electron/mtitlebar' },
+          { value: '/integrations/electron/useelectronwindow', label: 'useElectronWindow', icon: 'function', to: '/integrations/electron/useelectronwindow' },
+        ] },
+    ],
+  },
+  {
     title: 'Components',
     icon: 'widgets',
     collapsible: true,
@@ -185,12 +197,18 @@ export const componentPageOrder: { name: string; to: string; section: string }[]
 
 // Prev/Next order inside each top-level group (overview item excluded), same shape as componentPageOrder.
 export const groupPageOrders: { name: string; to: string; section: string }[][] =
-  (['Composables', 'Directives'] as const).map((title) =>
-    sections
-      .find((s) => s.title === title)!
-      .items.slice(1)
-      .map((item) => ({ name: item.label, to: String(item.to), section: title })),
-  )
+  [
+    ...(['Composables', 'Directives'] as const).map((title) =>
+      sections
+        .find((s) => s.title === title)!
+        .items.slice(1)
+        .map((item) => ({ name: item.label, to: String(item.to), section: title })),
+    ),
+    // Each integration's pages, in their own order
+    ...sections
+      .find((s) => s.title === 'Integrations')!
+      .items.map((item) => (item.children ?? []).map((child) => ({ name: child.label, to: String(child.to), section: item.label }))),
+  ]
 
 // Flattened once from the same `sections` the sidebar renders, so search
 // results and the nav tree can never drift out of sync with each other.

@@ -71,6 +71,21 @@ const STATIC = [
     description: pageIntro('NuxtPage.vue').description,
   },
   {
+    path: '/integrations/electron',
+    title: `Electron — ${SITE_NAME}`,
+    description: 'Build a desktop app with M3UI Vue and Electron: an M3 title bar with your icon, menus and native window buttons that follow your theme, plus remembered window size, taskbar progress and badges.',
+  },
+  {
+    path: '/integrations/electron/mtitlebar',
+    title: `MTitleBar · Electron title bar for Vue — ${SITE_NAME}`,
+    description: 'A Material 3 title bar for Electron apps in Vue: app icon, menus (inline, below, compact or on Alt), your own content, and native or custom window buttons that follow the theme.',
+  },
+  {
+    path: '/integrations/electron/useelectronwindow',
+    title: `useElectronWindow — ${SITE_NAME}`,
+    description: "The Electron window from Vue: maximized and focus state, taskbar and dock progress, badges, attention requests and the system accent color.",
+  },
+  {
     path: '/getting-started/i18n',
     title: `Internationalization (i18n) — ${SITE_NAME}`,
     description: pageIntro('I18nPage.vue').description,

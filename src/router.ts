@@ -23,6 +23,13 @@ const componentRoutes: RouteRecordRaw[] = Object.entries(componentPageModules).m
   }
 })
 
+// Integrations: src/pages/integrations/<integration>/<Name>.vue → /integrations/<integration>/<name>
+const integrationPageModules = import.meta.glob('./pages/integrations/*/*.vue')
+const integrationRoutes: RouteRecordRaw[] = Object.entries(integrationPageModules).map(([path, loader]) => {
+  const [, integration, name] = path.match(/\.\/pages\/integrations\/([^/]+)\/([^/]+)\.vue$/)!
+  return { path: `/integrations/${integration}/${name.toLowerCase()}`, component: loader as RouteRecordRaw['component'], meta: { title: `${name} · Electron` } }
+})
+
 // Same for the top-level Composables and Directives groups: src/pages/<group>/<name>.vue → /<group>/<name>.
 const groupPageModules = import.meta.glob('./pages/{composables,directives}/*.vue')
 const groupRoutes: RouteRecordRaw[] = Object.entries(groupPageModules).map(([path, loader]) => {
@@ -73,6 +80,12 @@ const router = createRouter({
       component: () => import('./pages/NuxtPage.vue'),
       meta: { title: 'Nuxt & SSR' },
     },
+    {
+      path: '/integrations/electron',
+      component: () => import('./pages/integrations/ElectronPage.vue'),
+      meta: { title: 'Electron setup' },
+    },
+    ...integrationRoutes,
     {
       path: '/getting-started/i18n',
       component: () => import('./pages/I18nPage.vue'),

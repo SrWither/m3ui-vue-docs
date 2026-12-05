@@ -10,6 +10,8 @@ export default defineConfig({
   // dev server finds it late and the first save fails on a stale chunk
   optimizeDeps: { include: ['pdf-lib'] },
   resolve: {
+    // one Vue and one library for the docs and @m3ui-vue/electron, also when either is linked locally
+    dedupe: ['vue', '@m3ui-vue/m3ui-vue'],
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
