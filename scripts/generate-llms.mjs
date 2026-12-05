@@ -391,7 +391,7 @@ for (const p of pages) {
 const otherFns = api.values.filter((v) => !pages.some((p) => apiName(p.name) === v.name))
 index.push('', '## Optional', '',
   `- [Full reference](${SITE_URL}/llms-full.txt): every page above in one file, plus the remaining functions (${otherFns.map((v) => v.name).join(', ')}), locale keys and theme tokens`,
-  `- [Example apps](${SITE_URL}/examples): full apps built with the library; source at https://github.com/SrWither/m3ui-vue-docs/tree/main/src/examples`)
+  `- [Example apps](${SITE_URL}/examples): full apps built with the library; source at https://github.com/m3ui-vue/m3ui-vue-docs/tree/main/src/examples`)
 
 full.push('## Other functions', '', ...otherFns.flatMap((v) => [`### ${v.name}`, '', ...(v.description ? [v.description, ''] : []), '```ts', v.signature, '```', '']))
 full.push('## Locale keys', '', `\`M3Locale\` (pass a partial object to \`createM3UI({ locale })\`; presets from \`${PKG}/locales\`: ${api.locale.presets.join(', ')}): ${api.locale.keys.join(', ')}`, '')

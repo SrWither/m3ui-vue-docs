@@ -15,7 +15,7 @@ export interface ExampleApp {
   component: () => Promise<{ default: Component }>
 }
 
-export const SOURCE_BASE = 'https://github.com/SrWither/m3ui-vue-docs/tree/main/src/examples'
+export const SOURCE_BASE = 'https://github.com/m3ui-vue/m3ui-vue-docs/tree/main/src/examples'
 
 export const examples: ExampleApp[] = [
   {

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  Live component docs and playground for <a href="https://github.com/SrWither/m3ui-vue">@m3ui-vue/m3ui-vue</a>, a Material Design 3 component library for Vue 3 + Tailwind CSS v4.
+  Live component docs and playground for <a href="https://github.com/m3ui-vue/m3ui-vue">@m3ui-vue/m3ui-vue</a>, a Material Design 3 component library for Vue 3 + Tailwind CSS v4.
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ---
 
-This is the source for the documentation site — one page per component with live, editable-looking previews and copyable code, plus getting-started/i18n guides and a full changelog. It's not the library itself; that lives in the separate [`m3ui-vue`](https://github.com/SrWither/m3ui-vue) repo and is consumed here via `@m3ui-vue/m3ui-vue`.
+This is the source for the documentation site — one page per component with live, editable-looking previews and copyable code, plus getting-started/i18n guides and a full changelog. It's not the library itself; that lives in the separate [`m3ui-vue`](https://github.com/m3ui-vue/m3ui-vue) repo and is consumed here via `@m3ui-vue/m3ui-vue`.
 
 ## Development
 

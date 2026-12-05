@@ -124,7 +124,7 @@ const history: TimelineItem[] = [
         </p>
         <div class="flex flex-wrap gap-2">
           <RouterLink to="/getting-started/setup"><MButton icon="rocket_launch">Get started</MButton></RouterLink>
-          <a href="https://github.com/SrWither/m3ui-vue" target="_blank" rel="noopener">
+          <a href="https://github.com/m3ui-vue/m3ui-vue" target="_blank" rel="noopener">
             <MButton variant="tonal" icon="code">Source on GitHub</MButton>
           </a>
         </div>
@@ -255,7 +255,7 @@ const history: TimelineItem[] = [
         <h2 class="mb-3 text-headline-medium font-medium text-on-tertiary-container">Free, for everyone</h2>
         <p class="mb-3 text-body-large text-on-tertiary-container/90">
           M3UI Vue is open source under the
-          <a href="https://github.com/SrWither/m3ui-vue/blob/main/LICENSE" target="_blank" rel="noopener" class="underline">MIT license</a>.
+          <a href="https://github.com/m3ui-vue/m3ui-vue/blob/main/LICENSE" target="_blank" rel="noopener" class="underline">MIT license</a>.
           Use it in personal, commercial or professional projects without paying anything, without signing up and
           without owing anything back: no fees, no paid tier, no requirement to credit it in your app or to contribute.
         </p>
@@ -266,7 +266,7 @@ const history: TimelineItem[] = [
         <p class="text-body-medium text-on-tertiary-container/80">
           It's a personal project, not a business, and it doesn't try to compete with other UI libraries. I made it
           public in case it's useful to others. Bug reports and ideas are welcome on
-          <a href="https://github.com/SrWither/m3ui-vue" target="_blank" rel="noopener" class="underline">GitHub</a>.
+          <a href="https://github.com/m3ui-vue/m3ui-vue" target="_blank" rel="noopener" class="underline">GitHub</a>.
         </p>
 
         <!-- Optional support: kept inside "Free" on purpose, it changes nothing about the above -->

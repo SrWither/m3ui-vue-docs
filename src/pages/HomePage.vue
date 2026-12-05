@@ -198,7 +198,7 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
           <router-link to="/components/buttons">
             <MButton variant="tonal" icon="widgets">Components</MButton>
           </router-link>
-          <a href="https://github.com/SrWither/m3ui-vue" target="_blank">
+          <a href="https://github.com/m3ui-vue/m3ui-vue" target="_blank">
             <MButton variant="outlined" icon="open_in_new">GitHub</MButton>
           </a>
         </MFlex>
@@ -373,7 +373,7 @@ const categories = sections.find((s) => s.title === 'Components')!.items.map((it
             <MIcon name="qr_code_2" :size="24" class="text-primary" />
             <h2 class="text-title-medium font-medium">Generate Codes</h2>
           </MFlex>
-          <MQRCode value="https://github.com/SrWither/m3ui-vue" :size="120" label="M3UI Vue on GitHub" />
+          <MQRCode value="https://github.com/m3ui-vue/m3ui-vue" :size="120" label="M3UI Vue on GitHub" />
           <MBarcode value="M3UI-VUE" format="CODE128" :height="50" :width="1.5" />
         </MCard>
       </MGrid>

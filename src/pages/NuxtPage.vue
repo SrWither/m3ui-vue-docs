@@ -152,8 +152,8 @@ const options: PropDef[] = [
         <strong>Server-side rendering and the Nuxt module are in beta.</strong> Every component renders on the server
         and is tested there, but real apps will find cases we haven't. If something breaks, renders differently on the
         server, or Vue warns about a hydration mismatch, please open an issue: on
-        <a href="https://github.com/SrWither/m3ui-vue-nuxt/issues" class="text-primary underline">m3ui-vue-nuxt</a> for
-        the module, or on <a href="https://github.com/SrWither/m3ui-vue/issues" class="text-primary underline">m3ui-vue</a>
+        <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt/issues" class="text-primary underline">m3ui-vue-nuxt</a> for
+        the module, or on <a href="https://github.com/m3ui-vue/m3ui-vue/issues" class="text-primary underline">m3ui-vue</a>
         for a component.
       </p>
     </MCard>
@@ -163,7 +163,7 @@ const options: PropDef[] = [
       <p class="text-body-medium text-on-surface">
         Server-side rendering needs <strong>@m3ui-vue/m3ui-vue 1.0.2</strong> or later, and rendering the user's theme on the server (cookies) <strong>1.0.3</strong> with <strong>@m3ui-vue/nuxt 0.2.0</strong>. The module's source and
         a playground app live in
-        <a href="https://github.com/SrWither/m3ui-vue-nuxt" class="text-primary underline">SrWither/m3ui-vue-nuxt</a>.
+        <a href="https://github.com/m3ui-vue/m3ui-vue-nuxt" class="text-primary underline">m3ui-vue/m3ui-vue-nuxt</a>.
       </p>
     </MCard>
 

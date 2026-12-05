@@ -47,7 +47,7 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
       <p class="max-w-prose text-body-large">
         Read the <MLink to="/setup">setup guide</MLink>, then check the
         <MLink href="https://m3.material.io">Material 3 guidelines</MLink> for the details behind each component,
-        or report a problem on <MLink href="https://github.com/SrWither/m3ui-vue/issues" icon="bug_report">GitHub</MLink>.
+        or report a problem on <MLink href="https://github.com/m3ui-vue/m3ui-vue/issues" icon="bug_report">GitHub</MLink>.
       </p>
     </ComponentDemo>
 
@@ -74,7 +74,7 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
   <MLink to=&quot;/about&quot; underline=&quot;none&quot;>About</MLink>
   <MLink to=&quot;/setup&quot; underline=&quot;none&quot;>Setup</MLink>
   <MLink to=&quot;/i18n&quot; underline=&quot;none&quot;>i18n</MLink>
-  <MLink href=&quot;https://github.com/SrWither/m3ui-vue&quot; underline=&quot;none&quot; icon=&quot;code&quot;>GitHub</MLink>
+  <MLink href=&quot;https://github.com/m3ui-vue/m3ui-vue&quot; underline=&quot;none&quot; icon=&quot;code&quot;>GitHub</MLink>
 </nav>
 
 <nav class=&quot;flex gap-6&quot;>
@@ -88,7 +88,7 @@ const linkSlots: SlotDef[] = [{ name: 'default', description: 'The link text' }]
           <MLink to="/about" underline="none">About</MLink>
           <MLink to="/setup" underline="none">Setup</MLink>
           <MLink to="/i18n" underline="none">i18n</MLink>
-          <MLink href="https://github.com/SrWither/m3ui-vue" underline="none" icon="code">GitHub</MLink>
+          <MLink href="https://github.com/m3ui-vue/m3ui-vue" underline="none" icon="code">GitHub</MLink>
         </nav>
         <nav class="flex flex-wrap gap-6 text-on-surface-variant">
           <MLink to="/colors" underline="hover" color="inherit">Colors</MLink>

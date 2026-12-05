@@ -301,7 +301,7 @@ const themeLabel = computed(() => {
         <!-- GitHub -->
         <MTooltip text="GitHub">
           <a
-            href="https://github.com/SrWither/m3ui-vue"
+            href="https://github.com/m3ui-vue/m3ui-vue"
             target="_blank"
             rel="noopener"
             class="flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/8"
@@ -556,7 +556,7 @@ const themeLabel = computed(() => {
 
             <!-- GitHub -->
             <a
-              href="https://github.com/SrWither/m3ui-vue"
+              href="https://github.com/m3ui-vue/m3ui-vue"
               target="_blank"
               rel="noopener"
               class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-body-medium text-on-surface transition-colors hover:bg-on-surface/8"
